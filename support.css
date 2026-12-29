@@ -80,6 +80,8 @@ body.wtc-open .wtc-btn{opacity:0; pointer-events:none}
 .wtc-chip{min-height:32px; padding:6px 9px; border:1px solid var(--wtc-line-2); border-radius:0; background:rgba(168,255,62,.03); color:var(--wtc-green-2); font:500 12px/1.1 var(--wtc-font); cursor:pointer; transition:background .15s, color .15s, border-color .15s; -webkit-tap-highlight-color:transparent}
 .wtc-chip:hover{background:var(--wtc-green); border-color:var(--wtc-green); color:#031000}
 .wtc-chip[disabled]{opacity:.5; cursor:default}
+.wtc-inline-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.wtc-inline-chips .wtc-chip{font-size:.95em}
 
 .wtc-form{display:flex; gap:8px; padding:8px 12px 9px; flex:none}
 .wtc-input{flex:1; min-width:0; height:42px; padding:0 10px; border:1px solid var(--wtc-line-2); border-radius:0; background:var(--wtc-black); color:var(--wtc-text); font:400 var(--wtc-input)/1.2 var(--wtc-font); text-shadow:none; -webkit-appearance:none; appearance:none}
