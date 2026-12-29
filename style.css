@@ -461,12 +461,14 @@ kbd{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.08em;paddin
   .setup-grid li:nth-child(3){padding-left:0;border-left:0}
   .setup-grid li:nth-child(3)::before{left:0}
 }
-@media(max-width:900px){
-  .topbar-in{justify-content:center}
-  .topbar .topbar-r{display:none}
+@media(max-width:1000px){
   .nav-links,.nav-dl{display:none}
   .nav-actions{gap:12px}
   .nav-menu{display:block}
+}
+@media(max-width:900px){
+  .topbar-in{justify-content:center}
+  .topbar .topbar-r{display:none}
   .section-head{grid-template-columns:1fr;gap:22px;align-items:start}
   .price-grid{grid-template-columns:1fr}
   .tier-featured{margin-top:8px}
