@@ -3,368 +3,676 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WT Assist — ESP &amp; aim control for War Thunder on macOS</title>
-<meta name="description" content="WT Assist is an external ESP + RAGE aim overlay for War Thunder on Apple Silicon. Real memory ESP for unspotted enemies, turret-aware fire control, drag-aware ballistics and terrain line of sight. Read-only, native, 37 Hz.">
+<title>WT Assist — ESP &amp; Aim Control for War Thunder on macOS</title>
+<meta name="description" content="External, read-only ESP and fire control for War Thunder on Apple Silicon. Unspotted enemies, turret-aligned aim, shell-aware ballistics, 164-map terrain LOS.">
 <link rel="canonical" href="https://wtassist.net/">
-<meta name="theme-color" content="#0c0d10">
+<meta name="theme-color" content="#090c0b">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wtassist.net/">
-<meta property="og:title" content="WT Assist — ESP &amp; aim control for War Thunder on macOS">
-<meta property="og:description" content="Real memory ESP for unspotted enemies, RAGE fire control that waits for your turret, drag-aware ballistics, 164-map terrain LOS. Native Apple Silicon, external and read-only.">
+<meta property="og:title" content="WT Assist — ESP &amp; Aim Control for War Thunder on macOS">
+<meta property="og:description" content="See every enemy, keep the lock. Native macOS ESP and RAGE fire control for War Thunder — read-only, turret-aligned, shell-aware, with 164-map terrain line of sight.">
 <meta property="og:image" content="https://wtassist.net/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WT Assist overlay in War Thunder on macOS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WT Assist — ESP &amp; aim control for War Thunder on macOS">
-<meta name="twitter:description" content="Real memory ESP for unspotted enemies, RAGE fire control, ballistics and terrain LOS. Native Apple Silicon.">
+<meta name="twitter:title" content="WT Assist — ESP &amp; Aim Control for War Thunder on macOS">
+<meta name="twitter:description" content="Native macOS ESP, turret-aligned fire control, shell-aware ballistics and terrain LOS for War Thunder. External and read-only.">
 <meta name="twitter:image" content="https://wtassist.net/assets/og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d10'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ff7a1a' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ff7a1a'/%3E%3Cpath d='M32 4v12M32 48v12M4 32h12M48 32h12' stroke='%23ff7a1a' stroke-width='4'/%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#0c0d10; --bg2:#121419; --panel:#15181f; --line:#232833; --line2:#2d3442;
-  --txt:#e9edf3; --mut:#8d97a8; --dim:#5f6878;
-  --acc:#ff7a1a; --acc2:#ffb03a; --red:#ff4b4b; --grn:#48d68a; --blu:#59a9ff;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-  --radius:14px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.62 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{max-width:100%}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-.mono{font-family:var(--mono)}
-.muted{color:var(--mut)}
-nav{position:sticky;top:0;z-index:30;background:rgba(12,13,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.4px;font-size:17px}
-.brand i{width:26px;height:26px;border-radius:50%;border:3px solid var(--acc);position:relative;display:inline-block}
-.brand i:after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--acc)}
-.brand small{font:600 11px/1 var(--mono);color:var(--mut);border:1px solid var(--line2);padding:4px 6px;border-radius:6px;margin-left:2px}
-.links{display:flex;gap:24px;font-size:14px;color:var(--mut)}
-.links a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--acc);color:#0c0d10;box-shadow:0 8px 28px rgba(255,122,26,.28)}
-.btn-primary:hover{background:var(--acc2)}
-.btn-ghost{border-color:var(--line2);background:var(--bg2);color:var(--txt)}
-.btn-ghost:hover{border-color:#41495a}
-.btn-sm{padding:8px 15px;font-size:13px;border-radius:9px}
-
-/* hero */
-header.hero{padding:76px 0 54px;background:
-  radial-gradient(800px 380px at 82% -5%,rgba(255,122,26,.13),transparent 62%),
-  radial-gradient(600px 340px at 0% 30%,rgba(89,169,255,.07),transparent 60%)}
-.hero-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:40px;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:9px;font:600 12.5px/1 var(--mono);color:var(--acc2);margin-bottom:20px}
-.tag b{width:7px;height:7px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 4px rgba(72,214,138,.15)}
-h1{font-size:56px;line-height:1.03;letter-spacing:-2px;margin:0 0 20px;font-weight:800}
-h1 span{color:var(--acc)}
-.lead{font-size:18.5px;color:#b7c0cf;margin:0 0 28px;max-width:545px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
-.hero-meta{display:flex;gap:22px;font:600 12.5px/1.5 var(--mono);color:var(--mut);flex-wrap:wrap}
-.hero-meta b{color:var(--txt);font-weight:700}
-.shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 90px rgba(0,0,0,.6);background:#000;margin:0}
-.shot img{display:block;width:100%;height:auto}
-.shot figcaption{font-size:12.5px;color:var(--mut);padding:10px 14px;background:var(--bg2);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
-.shot figcaption span{color:var(--dim);font-family:var(--mono);white-space:nowrap}
-
-section{padding:72px 0;border-top:1px solid var(--line)}
-.eyebrow{font:700 12px/1 var(--mono);letter-spacing:1.6px;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
-h2{font-size:36px;letter-spacing:-1.1px;line-height:1.12;margin:0 0 14px;font-weight:800}
-.sub{color:var(--mut);font-size:17px;max-width:660px;margin:0 0 38px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.card h3{margin:0 0 8px;font-size:17.5px;letter-spacing:-.2px}
-.card p{margin:0;color:var(--mut);font-size:14.5px}
-.card .n{font:700 12px/1 var(--mono);color:var(--acc);margin-bottom:16px;display:block}
-.card .big{font:800 24px/1.1 var(--mono);letter-spacing:-.5px;color:var(--txt);display:block;margin-bottom:8px}
-
-/* specs strip */
-.specs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
-.spec{padding:20px 22px;border-right:1px solid var(--line)}
-.spec:last-child{border-right:0}
-.spec b{display:block;font:800 21px/1.2 var(--mono);letter-spacing:-.5px;color:var(--acc2)}
-.spec small{display:block;color:var(--mut);font-size:12.5px;margin-top:5px}
-
-/* comparison */
-table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.cmp th,.cmp td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left}
-.cmp th{background:var(--bg2);font:700 12px/1.3 var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
-.cmp tr:last-child td{border-bottom:0}
-.cmp td:first-child{color:#cfd6e2}
-.cmp .yes{color:var(--grn);font-weight:700}
-.cmp .no{color:#7a4a4a}
-.cmp .us{background:rgba(255,122,26,.06);color:#fff;font-weight:600}
-.cmp td small{display:block;color:var(--mut);font-weight:400;font-size:12px}
-
-/* changelog */
-.log{font:13px/1.7 var(--mono);border-left:2px solid var(--line2);padding-left:20px;margin:0;list-style:none}
-.log li{margin-bottom:16px;color:var(--mut)}
-.log li b{color:var(--txt)}
-.log li i{color:var(--acc2);font-style:normal}
-
-/* steps */
-.steps{display:grid;gap:14px;margin-top:22px}
-.step{display:flex;gap:16px;align-items:flex-start}
-.step b{flex:0 0 30px;height:30px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--acc2);display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--mono)}
-.step p{margin:3px 0 0;color:var(--mut);font-size:14.5px}
-.step strong{color:var(--txt)}
-code{font:13px/1.5 var(--mono);background:#0a0b0e;border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:#cfd6e2}
-
-/* pricing */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-.tier{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column}
-.tier.pop{border-color:rgba(255,122,26,.6);background:linear-gradient(180deg,rgba(255,122,26,.09),var(--panel) 46%)}
-.badge{position:absolute;top:-11px;left:24px;background:var(--acc);color:#0c0d10;font:800 10.5px/1 var(--mono);letter-spacing:.8px;text-transform:uppercase;padding:5px 9px;border-radius:6px}
-.tier h3{margin:0 0 2px;font-size:15px;color:var(--mut);font-weight:600}
-.amount{font:800 42px/1.1 var(--mono);letter-spacing:-1.8px;margin:10px 0 2px}
-.amount small{font:600 13.5px/1 var(--mono);color:var(--mut);letter-spacing:0}
-.per{color:var(--mut);font-size:13px;min-height:20px;margin-top:4px}
-.tier ul{list-style:none;padding:0;margin:20px 0 24px;flex:1}
-.tier li{font-size:14px;color:#cfd6e2;margin-bottom:9px;padding-left:22px;position:relative}
-.tier li:before{content:"";position:absolute;left:2px;top:6px;width:8px;height:5px;border-left:2px solid var(--acc2);border-bottom:2px solid var(--acc2);transform:rotate(-45deg)}
-.tier .btn{width:100%}
-.note{text-align:center;color:var(--mut);font-size:13px;margin-top:20px}
-
-/* faq */
-.faq{display:grid;gap:10px;margin-top:6px}
-details{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px 20px}
-summary{cursor:pointer;font-weight:600;font-size:15px}
-details p{color:var(--mut);margin:10px 0 0;font-size:14.5px;max-width:780px}
-.quote{margin:34px 0 0;padding:22px 26px;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 var(--radius) var(--radius) 0;background:var(--panel);color:#b9c2d1;font-size:15px}
-.quote footer{color:var(--dim);font:600 12px/1 var(--mono);margin-top:10px}
-
-footer.site{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:13px}
-footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer.site a:hover{color:#fff}
-@media(max-width:900px){
-  .hero-grid,.grid2{grid-template-columns:1fr}.grid3,.price-grid{grid-template-columns:1fr}
-  .specs{grid-template-columns:1fr 1fr}.spec:nth-child(2){border-right:0}.spec:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  h1{font-size:40px}h2{font-size:29px}.links{display:none}.wrap{overflow-x:hidden}
-  .cmp{font-size:13px}.cmp th,.cmp td{padding:10px}
-}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23090c0b'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ff5c1c' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23c9f04f'/%3E%3Cpath d='M32 6v14M32 44v14M6 32h14M44 32h14' stroke='%23ff5c1c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"WT Assist","description":"External, read-only ESP and RAGE fire control overlay for War Thunder on macOS (Apple Silicon).","brand":{"@type":"Brand","name":"WT Assist"},"image":"https://wtassist.net/assets/og.jpg","url":"https://wtassist.net/","offers":[{"@type":"Offer","name":"Monthly","price":"19.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-monthly","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Yearly","price":"89.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-yearly","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Lifetime","price":"179.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-lifetime","availability":"https://schema.org/InStock"}]}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><i></i> WT ASSIST <small>v1.0.3</small></a>
-    <div class="links">
-      <a href="#features">Features</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-    </div>
-    <a class="btn btn-primary btn-sm" href="#pricing">Get access</a>
+<div class="topbar">
+  <div class="container topbar-in">
+    <span><i class="dot live"></i> External fire control for War Thunder</span>
+    <span class="topbar-r"><span>macOS 14+</span><i class="sep">/</i><span>Apple Silicon</span><i class="sep">/</i><a href="#changelog">v1.0.4</a></span>
   </div>
-</nav>
+</div>
 
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="tag"><b></b> MACOS · APPLE SILICON · EXTERNAL &amp; READ-ONLY</div>
-      <h1>See them first.<br><span>Keep the lock.</span></h1>
-      <p class="lead">WT Assist is a native macOS overlay for War Thunder ground battles: real ESP for unspotted enemies, a RAGE aimbot that waits for your turret before it fires, drag-aware ballistics and 164-map terrain line of sight.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#pricing">Choose a plan →</a>
-        <a class="btn btn-ghost" href="https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip" target="_blank" rel="noopener">⬇ Download launcher</a>
-      </div>
-      <div class="hero-meta">
-        <span><b>37 Hz</b> overlay loop</span>
-        <span><b>0</b> writes to game memory</span>
-        <span><b>1 Mac</b> per license key</span>
-      </div>
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a class="brand" href="#top" aria-label="WT Assist, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.5" fill="none" stroke="#ff5c1c" stroke-width="2"/><circle cx="16" cy="16" r="2.3" fill="#c9f04f"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#ff5c1c" stroke-width="2"/></svg>
+      <span class="brand-name">WT <em>ASSIST</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#systems">Systems</a>
+      <a href="#views">Field views</a>
+      <a href="#compare">Compare</a>
+      <a href="#setup">Setup</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-dl" href="https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip" target="_blank" rel="noopener">Download</a>
+      <a class="btn btn-primary btn-sm" href="#pricing">Get access <span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <figure class="shot">
-      <img src="assets/esp_battle.jpg" width="1720" height="720" alt="WT Assist overlay in War Thunder: 3D boxes with names, distance, reload and breech timers on enemy vehicles, radar panel and HUD">
-      <figcaption>Ground RB, real match <span>ESP · HUD · radar</span></figcaption>
-    </figure>
   </div>
 </header>
 
-<section id="features">
-  <div class="wrap">
-    <div class="eyebrow">What you get</div>
-    <h2>Not a screen-capture aimbot.<br>An overlay that reads the game.</h2>
-    <p class="sub">WT Assist reads the same memory the game uses — unit objects, the live camera and your selected shell — and draws in its own transparent window. Nothing is injected, nothing is hooked, nothing is written to War Thunder.</p>
-    <div class="grid3">
-      <div class="card"><span class="n">01 / ESP</span><h3>Every enemy, including unspotted</h3><p>Real unit objects give position, rotation and the exact 3D model box. Names, distance, speed, reload / breech / repair timers, spawn protection, X-ray module markers, aim direction and ghosts of recently lost targets.</p></div>
-      <div class="card"><span class="n">02 / AIM</span><h3>RAGE fire control that stays on target</h3><p>Hold one key. The aimbot locks the closest target in your FOV circle and never lets a closer enemy steal it. It leads moving vehicles, compensates drop, waits until your turret actually points at the target, checks the shot line and only fires when the shot is within 0.55 m.</p></div>
-      <div class="card"><span class="n">03 / BALLISTICS</span><h3>Your shell, your range</h3><p>Muzzle velocity follows the live shell selector (3BM42, 3BK18M, 3OF26, 3UBM22 …). Quadratic drag is integrated for time of flight and drop, with a trajectory preview and impact marker — and the LOCK marker shows exactly why it sits above the target.</p></div>
-      <div class="card"><span class="n">04 / TERRAIN</span><h3>No more shots into a ridge</h3><p>Heightfields from 164 map contour datasets give line of sight from your gun to the target, plus a full shot-line check against every vehicle on the field. The HUD shows <span class="mono">SHOT CLEAR</span> or <span class="mono">BLOCKED</span> before you pull the trigger.</p></div>
-      <div class="card"><span class="n">05 / OVERLAY</span><h3>Quiet, readable, click-through</h3><p>Resolution-scaled labels with dark pills and collision handling, corner brackets, radar, minimap markers, incoming-shell tracker, kill feed and an "ENEMY AIMING AT YOU" banner. Completely click-through — your mouse never leaves the game.</p></div>
-      <div class="card"><span class="n">06 / MENU</span><h3>Tune it without leaving the battle</h3><p>INSERT opens the in-game menu: aim point (Auto / LFP / Turret / Center), RAGE tolerance, FOV, gain, burst control, shell drag, toggles for every layer. Changes apply immediately and are saved for the next session.</p></div>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-reticle" aria-hidden="true"></div>
+  <div class="container hero-in">
+    <div class="hero-copy">
+      <p class="kicker"><span>External ESP + fire control</span><span class="slash">//</span><span>War Thunder · Ground Battles</span></p>
+      <h1><span class="line">See them first.</span><span class="line"><span class="hot">Keep the lock.</span></span></h1>
+      <p class="lead">A native macOS overlay that reads War Thunder from the outside. Every enemy on the field — including unspotted ones — with a fire-control lock that waits for your turret and accounts for your shell and the terrain in between.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#pricing">Choose a plan <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher <span class="arr" aria-hidden="true">↓</span></a>
+        <span class="note">v1.0.4 · Apple Silicon</span>
+      </div>
     </div>
+    <aside class="spec" aria-label="WT Assist at a glance">
+      <div class="spec-head"><span>Spec sheet</span><span>Live</span></div>
+      <dl>
+        <div><dt>Memory access</dt><dd>Read-only<em>0 writes to game</em></dd></div>
+        <div><dt>Overlay loop</dt><dd>37–39 Hz<em>measured</em></dd></div>
+        <div><dt>Camera stream</dt><dd>250 Hz<em>live matrices</em></dd></div>
+        <div><dt>Fire gate</dt><dd>0.55 m<em>turret-aligned</em></dd></div>
+      </dl>
+      <a class="spec-note" href="#changelog">
+        <span><span>Latest build</span><strong>v1.0.4 — 29 Dec 2026</strong></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+    </aside>
+  </div>
 
-    <div class="specs" style="margin-top:36px">
-      <div class="spec"><b>37 Hz</b><small>measured overlay loop (M-series)</small></div>
-      <div class="spec"><b>250 Hz</b><small>camera matrix stream</small></div>
-      <div class="spec"><b>164</b><small>maps with terrain LOS data</small></div>
-      <div class="spec"><b>10.4×</b><small>scope zoom, zoom-invariant aim</small></div>
-    </div>
+  <div class="container hero-visual">
+    <figure class="frame">
+      <div class="frame-bar">
+        <span class="lbl"><i class="dot"></i> Ground Realistic / live overlay</span>
+        <span class="meta">FIG. 01 — 1720 × 720</span>
+      </div>
+      <a class="frame-img" href="assets/esp_battle.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot: WT Assist overlay in a Ground Realistic battle">
+        <img src="assets/esp_battle.jpg" width="1720" height="720" alt="War Thunder battle with the WT Assist overlay: red 3D boxes, vehicle names, distances, reload and breech timers, radar panel and minimap markers over live gameplay">
+        <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span><span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
+        <span class="zoom-hint">Open full size ↗</span>
+      </a>
+      <figcaption>
+        <span><strong>One live view, every contact.</strong> 3D model boxes, reload and breech timers, radar and minimap markers — drawn over the game, never inside it.</span>
+        <span class="fig">External overlay / click-through</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="how">
-  <div class="wrap">
-    <div class="eyebrow">Screenshots</div>
-    <h2>Third person. Scope. Night battles.</h2>
-    <p class="sub">The aimbot projects with the game's live camera matrices, so it works at any zoom and in any view without re-calibration.</p>
-    <div class="grid2">
-      <figure class="shot">
-        <img src="assets/esp_third.jpg" width="1720" height="720" alt="WT Assist third-person overlay with enemy boxes, radar and HUD showing hull and turret slew">
-        <figcaption>Third person <span>HUD · hull / turret slew · shot line</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/scope.jpg" width="1720" height="720" alt="WT Assist in the gunner scope with boxes on distant vehicles and range labels">
-        <figcaption>Gunner scope <span>4.6× zoom · drop + lead solved</span></figcaption>
-      </figure>
-    </div>
-
-    <div class="grid2" style="margin-top:56px">
+<section class="telemetry" aria-label="Measured performance">
+  <div class="container telemetry-grid">
+    <div class="tele"><strong>37–39<span>Hz</span></strong><p>Measured overlay loop</p></div>
+    <div class="tele"><strong>250<span>Hz</span></strong><p>Camera matrix stream</p></div>
+    <div class="tele"><strong>164</strong><p>Maps with terrain LOS</p></div>
+    <div class="tele"><strong>10.4<span>×</span></strong><p>Scope zoom, aim invariant</p></div>
+    <div class="tele"><strong>0</strong><p>Writes to game memory</p></div>
+  </div>
+</section>
+<section class="section section-paper on-light" id="systems">
+  <div class="container">
+    <header class="section-head">
       <div>
-        <div class="eyebrow">Setup</div>
-        <h2 style="font-size:28px">From checkout to first shot in two minutes</h2>
-        <div class="steps">
-          <div class="step"><b>1</b><p><strong>Buy a plan.</strong> Your license key is shown on the receipt and in your Gumroad library.</p></div>
-          <div class="step"><b>2</b><p><strong>Install the launcher.</strong> Download the macOS zip, run <code>bash install.sh https://api.wtassist.net --with-deps</code> — it sets up Python and puts <strong>WT Assist.app</strong> on your Desktop.</p></div>
-          <div class="step"><b>3</b><p><strong>Register once.</strong> Open WT Assist.app, paste your key and pick a username + password. The launcher binds the key to your Mac and remembers you.</p></div>
-          <div class="step"><b>4</b><p><strong>Play.</strong> Start War Thunder. Hold your aim key to lock and fire, INSERT opens the menu, END quits.</p></div>
+        <p class="eyebrow"><span class="idx">01</span> What it reads</p>
+        <h2>Read the game.<br>Not the pixels.</h2>
+      </div>
+      <div class="section-intro">
+        <p>Screen-capture tools only work with <strong>what you can already see</strong>. WT Assist reads the same memory War Thunder uses — unit objects, live camera matrices and your selected shell — and draws in its own click-through window.</p>
+        <p>Nothing is injected. Nothing is hooked. Nothing is written to the game.</p>
+      </div>
+    </header>
+
+    <div class="systems-grid">
+      <article class="sys sys-a">
+        <div class="sys-top"><span class="sys-num">01</span><span class="sys-tag">ESP / All contacts</span></div>
+        <h3>Every enemy. Even the ones nobody has spotted.</h3>
+        <p>Positions come from War Thunder's live unit objects, not from what a screen-capture tool can see. In Realistic, that includes enemy vehicles nobody on your team has laid eyes on yet.</p>
+        <p><span class="em">Each contact is drawn as a 3D model box</span> with its name, distance, speed and the timers that decide the fight.</p>
+        <ul class="chips" aria-label="ESP data fields">
+          <li class="hot">Unspotted in Realistic</li>
+          <li>3D model box</li>
+          <li>Name</li>
+          <li>Distance</li>
+          <li>Speed</li>
+          <li>Reload timer</li>
+          <li>Breech timer</li>
+          <li>Repair timer</li>
+          <li>Spawn protection</li>
+          <li>X-ray</li>
+          <li>Ghosts</li>
+          <li>Aim direction</li>
+        </ul>
+      </article>
+
+      <article class="sys sys-b sys-dark">
+        <span class="rage-ring" aria-hidden="true"></span>
+        <div class="sys-top"><span class="sys-num">02</span><span class="sys-tag">RAGE fire control</span></div>
+        <h3>Hold one key. It fires only when the shot is real.</h3>
+        <p>The closest target in your FOV circle gets the lock, and a closer enemy can't steal it. RAGE leads moving vehicles, compensates drop, checks the line of fire and <span class="em">waits for your turret to actually point at the target</span> before releasing the shot.</p>
+        <div class="gate">
+          <div><strong>≤ 0.55 m</strong><span>Fire gate tolerance</span></div>
+          <ol aria-label="Fire sequence"><li>Lock</li><li>Lead</li><li>Align</li><li>Clear</li><li>Fire</li></ol>
         </div>
-        <p class="muted" style="font-size:13.5px;margin-top:20px">Requirements: macOS 14+ on Apple Silicon (M1–M4), War Thunder (Steam or standalone), Python 3.10+. One license = one Mac; free device reset via support.</p>
+      </article>
+
+      <article class="sys sys-c">
+        <div class="sys-top"><span class="sys-num">03</span><span class="sys-tag">Shell-aware ballistics</span></div>
+        <h3>The right shell. The right arc.</h3>
+        <p>Muzzle velocity follows your live shell selector. Quadratic drag is integrated for time of flight and drop, with a trajectory preview and impact marker on screen.</p>
+        <div class="shells" aria-label="Example shells read from the live selector">
+          <span>3BM42</span><span>3BK18M</span><span>3OF26</span><span>3UBM22</span><span>…</span>
+        </div>
+        <svg class="arc" viewBox="0 0 360 58" role="img" aria-label="Trajectory preview: an arcing flight path ending in an impact marker">
+          <line class="base" x1="0" y1="50" x2="360" y2="50"></line>
+          <path class="path" d="M10 48 Q 160 -8 300 36"></path>
+          <circle cx="300" cy="36" r="5" fill="none" stroke="#ff5c1c" stroke-width="1.5"></circle>
+          <circle cx="300" cy="36" r="1.8" fill="#c9f04f"></circle>
+          <text x="10" y="12">TRAJECTORY PREVIEW</text>
+          <text x="274" y="18">IMPACT</text>
+        </svg>
+      </article>
+
+      <article class="sys sys-d">
+        <div class="sys-top"><span class="sys-num">04</span><span class="sys-tag">Terrain line of sight</span></div>
+        <h3>No more shots into a ridge.</h3>
+        <p>Contour heightfields from 164 maps are checked from your gun to the target, alongside the full shot line against every vehicle on the field.</p>
+        <div class="los">
+          <span class="flag ok">Shot clear</span>
+          <span class="flag bad">Blocked</span>
+          <small>HUD call before you fire</small>
+        </div>
+      </article>
+
+      <article class="sys sys-e sys-hud">
+        <div class="sys-top"><span class="sys-num">05</span><span class="sys-tag">Tactical overlay</span></div>
+        <h3>Everything you need. Nothing you have to click.</h3>
+        <p>Resolution-scaled labels with collision handling, all inside a click-through window. Your mouse never leaves the fight.</p>
+        <span class="alert">Enemy aiming at you</span>
+        <div class="hud-list">
+          <span>Radar</span><span>Minimap markers</span><span>Incoming-shell tracker</span><span>Kill feed</span><span>Ghosts</span>
+        </div>
+      </article>
+
+      <article class="sys sys-wide sys-menu">
+        <div class="sys-top"><span class="sys-num">06</span><span class="sys-tag">Live menu / <kbd>Insert</kbd></span></div>
+        <div>
+          <h3>Change the setup without leaving the battle.</h3>
+          <p><kbd>Insert</kbd> opens the in-game panel. Set aim point (Auto / LFP / Turret / Center), RAGE tolerance, FOV, gain, burst control, shell drag and every layer toggle. <span class="em">Changes apply immediately</span> and are saved for the next session. <kbd>End</kbd> quits.</p>
+        </div>
+        <div class="menu-panel" aria-label="Live tuning options">
+          <div><span>Aim point</span><b>Auto · LFP · Turret · Center</b></div>
+          <div><span>Shell drag</span><b>Live model</b></div>
+          <div><span>RAGE tolerance</span><b>Range-aware</b></div>
+          <div><span>FOV / gain</span><b>On the fly</b></div>
+          <div><span>Burst control</span><b>On / off</b></div>
+          <div><span>X-ray / ghosts</span><b>Toggle</b></div>
+          <div><span>Radar + markers</span><b>Toggle</b></div>
+          <div><span>Saved config</span><b>Next session</b></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section section-dark" id="views">
+  <div class="container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow"><span class="idx">02</span> In the field</p>
+        <h2>Third person.<br>Scope. <span class="accent">Same lock.</span></h2>
       </div>
-      <div class="card" style="align-self:stretch">
-        <span class="n">UNDER THE HOOD</span>
-        <h3 style="margin-bottom:14px">Small footprint. Real engineering.</h3>
-        <ul style="list-style:none;padding:0;margin:0;font-size:14.5px;color:#c6cedc">
-          <li style="margin-bottom:10px"><span class="mono" style="color:var(--acc2)">read-only</span> — root helper streams VIEW/PROJ + unit objects to /tmp; the overlay runs as your normal user.</li>
-          <li style="margin-bottom:10px"><span class="mono" style="color:var(--acc2)">external input</span> — movement via normal Quartz mouse events; no driver, no kernel extension.</li>
-          <li style="margin-bottom:10px"><span class="mono" style="color:var(--acc2)">compiled runtime</span> — the launcher streams a compiled, encrypted payload after login; the app updates itself.</li>
-          <li style="margin-bottom:10px"><span class="mono" style="color:var(--acc2)">hardware license</span> — key bound to your Mac's hardware ID, HMAC-signed sessions, instant updates.</li>
-          <li><span class="mono" style="color:var(--acc2)">battle-tested</span> — 20k+ lines of macOS memory research for this exact game build, with a full offline test suite.</li>
-        </ul>
+      <div class="section-intro">
+        <p>Aim is projected through War Thunder's live camera matrices — a <strong>250 Hz stream</strong> — not screen coordinates. From third person to a 10.4× scope, the lock stays where it belongs: <strong>no per-view calibration</strong>.</p>
+        <p>Two real captures from live matches, exactly as the overlay draws them.</p>
       </div>
+    </header>
+
+    <div class="views-grid">
+      <figure class="frame">
+        <div class="frame-bar">
+          <span class="lbl"><i class="dot"></i> FIG. 02 / Third person</span>
+          <span class="meta">Hull + turret slew</span>
+        </div>
+        <a class="frame-img" href="assets/esp_third.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot: third-person overlay view">
+          <img src="assets/esp_third.jpg" width="1720" height="720" loading="lazy" alt="Third-person War Thunder view with WT Assist: enemy boxes at 963 to 1810 metres, radar, HUD and shot-line data">
+          <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span><span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
+          <span class="zoom-hint">Open full size ↗</span>
+        </a>
+        <figcaption>
+          <span><strong>Third person.</strong> Hull and turret slew, shot line, radar and minimap markers in one click-through overlay.</span>
+          <span class="fig">Live capture</span>
+        </figcaption>
+      </figure>
+
+      <figure class="frame">
+        <div class="frame-bar">
+          <span class="lbl"><i class="dot"></i> FIG. 03 / Gunner scope</span>
+          <span class="meta">4.6× zoom</span>
+        </div>
+        <a class="frame-img" href="assets/scope.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot: gunner scope overlay view">
+          <img src="assets/scope.jpg" width="1720" height="720" loading="lazy" alt="Gunner scope view in War Thunder with WT Assist: red enemy labels and brackets at range, radar, minimap markers and an ENEMY AIMING AT YOU alert">
+          <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span><span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
+          <span class="zoom-hint">Open full size ↗</span>
+        </a>
+        <figcaption>
+          <span><strong>Gunner scope.</strong> Shell drop and lead solved at zoom, with the enemy-aiming alert up top.</span>
+          <span class="fig">Live capture</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="sequence">
+      <div class="sequence-head">
+        <p class="eyebrow">Anatomy of a shot</p>
+        <p>What happens between holding the aim key and sending a round. No screen-watching. No guessing.</p>
+      </div>
+      <ol class="sequence-list">
+        <li><span class="seq-num">01 / ACQUIRE</span><h3>Acquire</h3><p>RAGE locks the <strong>closest enemy inside your FOV circle</strong> — not whoever happens to be nearest the crosshair.</p></li>
+        <li><span class="seq-num">02 / HOLD</span><h3>Keep</h3><p>Once locked, <strong>a closer target cannot steal it</strong> mid-engagement. The closest enemy at the moment of lock stays yours.</p></li>
+        <li><span class="seq-num">03 / SOLVE</span><h3>Solve</h3><p>Leads moving vehicles and compensates drop using the <strong>shell you actually have loaded</strong>, drag included.</p></li>
+        <li><span class="seq-num">04 / ALIGN</span><h3>Align</h3><p>Waits for the <strong>turret to point at the target</strong>, checks the shot line against terrain and vehicles, and reads <strong>SHOT CLEAR</strong>.</p></li>
+        <li><span class="seq-num">05 / RELEASE</span><h3>Fire</h3><p>Sends the shot only inside the <strong>0.55 m gate</strong>, using ordinary macOS Quartz mouse events. Hold the key to keep firing.</p></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section id="compare">
-  <div class="wrap">
-    <div class="eyebrow">Compare</div>
-    <h2>How it stacks up</h2>
-    <p class="sub">Most cheats on the market are Windows-only, or screen-capture overlays that only see what a human can see. WT Assist reads the game itself — on the Mac.</p>
-    <table class="cmp">
-      <tr><th></th><th>Screen-capture aimbot</th><th>Typical Windows overlay</th><th class="us" style="color:var(--acc2)">WT Assist</th></tr>
-      <tr><td>macOS / Apple Silicon, native</td><td class="no">—</td><td class="no">only via VM / Wine</td><td class="us yes">Yes</td></tr>
-      <tr><td>Unspotted enemies (Realistic)</td><td class="no">—</td><td class="yes">Yes</td><td class="us yes">Yes</td></tr>
-      <tr><td>Exact 3D model boxes + names + reload/breech</td><td class="no">—</td><td class="yes">Yes</td><td class="us yes">Yes</td></tr>
-      <tr><td>RAGE fire control with turret-aligned gate</td><td>partial</td><td>partial</td><td class="us yes">Yes <small>0.55 m tolerance, shot-line check</small></td></tr>
-      <tr><td>Drag-aware ballistics from live shell selector</td><td class="no">—</td><td>partial</td><td class="us yes">Yes</td></tr>
-      <tr><td>Terrain line of sight (164 maps)</td><td class="no">—</td><td>rare</td><td class="us yes">Yes</td></tr>
-      <tr><td>Read-only, no injection / no hooks</td><td class="yes">Yes</td><td class="no">in-process</td><td class="us yes">Yes <small>external Mach reads only</small></td></tr>
-      <tr><td>Self-updating launcher + hardware license</td><td class="no">—</td><td>varies</td><td class="us yes">Yes</td></tr>
-    </table>
+<section class="section section-paper on-light" id="compare">
+  <div class="container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow"><span class="idx">03</span> Compare</p>
+        <h2>Built outside the game.<br>Ahead of the field.</h2>
+      </div>
+      <div class="section-intro">
+        <p>Screen-capture aimbots only react to visible pixels. Typical Windows overlays inject into the game and were never native on macOS. <strong>WT Assist is neither.</strong></p>
+        <p>Native Apple Silicon. External memory reads. Fire control that understands turrets, shells and terrain.</p>
+      </div>
+    </header>
 
-    <div style="margin-top:52px">
-      <div class="eyebrow">Changelog</div>
-      <ul class="log">
-        <li><i>v1.0.3</i> · 29 Dec 2026 — <b>Fewer false "BLOCKED" shots.</b> Terrain clearance threshold calibrated (0.5 m, shell arc respected) so flat-ground targets are no longer held back by contour noise.</li>
-        <li><i>v1.0.2</i> · 29 Dec 2026 — <b>Steadier aim.</b> Screen-space fallback can no longer hijack the mouse during lock-grace frames; session kill counter in the HUD.</li>
-        <li><i>v1.0.1</i> · 29 Dec 2026 — <b>Faster first launch.</b> Payload now served from CDN; longer download timeout on slow connections.</li>
-        <li><i>v1.0.0</i> · 29 Dec 2026 — <b>First public release.</b> Lock discipline (a closer target no longer steals the lock), FOV-first acquisition, range-aware RAGE fire tolerance, auto weak-spot aim point, cached terrain LOS, launcher with hardware-bound licenses.</li>
-      </ul>
+    <div class="table-wrap">
+      <table class="compare">
+        <caption class="sr-only">WT Assist compared with screen-capture aimbots and typical Windows overlays</caption>
+        <thead>
+          <tr>
+            <th scope="col">Capability</th>
+            <th scope="col">Screen-capture aimbot</th>
+            <th scope="col">Typical Windows overlay</th>
+            <th scope="col" class="us">WT Assist <em>macOS</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Native on macOS / Apple Silicon</th>
+            <td data-label="Screen-capture aimbot"><span class="cell"><span class="mark no">No</span><small>not native</small></span></td>
+            <td data-label="Typical Windows overlay"><span class="cell"><span class="mark no">No</span><small>VM / Wine only</small></span></td>
+            <td class="us" data-label="WT Assist"><span class="cell"><span class="mark yes">Yes</span><small>Apple Silicon, M1–M4</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Sees unspotted enemies in Realistic</th>
+            <td data-label="Screen-capture aimbot"><span class="cell"><span class="mark no">No</span><small>pixels only</small></span></td>
+            <td data-label="Typical Windows overlay"><span class="cell"><span class="mark yes">Yes</span><small>unit objects</small></span></td>
+            <td class="us" data-label="WT Assist"><span class="cell"><span class="mark yes">Yes</span><small>every contact</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Exact 3D boxes + reload / breech / repair data</th>
+            <td data-label="Screen-capture aimbot"><span class="cell"><span class="mark no">No</span></span></td>
+            <td data-label="Typical Windows overlay"><span class="cell"><span class="mark yes">Yes</span></span></td>
+            <td class="us" data-label="WT Assist"><span class="cell"><span class="mark yes">Yes</span><small>live unit data</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Fire control waits for turret + shot line</th>
+            <td data-label="Screen-capture aimbot"><span class="cell"><span class="mark part">Partial</span></span></td>
+            <td data-label="Typical Windows overlay"><span class="cell"><span class="mark part">Partial</span></span></td>
+            <td class="us" data-label="WT Assist"><span class="cell"><span class="mark yes">Yes</span><small>0.55 m gate</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Drag-aware ballistics from live shell selector</th>
+            <td data-label="Screen-capture aimbot"><span class="cell"><span class="mark no">No</span></span></td>
+            <td data-label="Typical Windows overlay"><span class="cell"><span class="mark part">Partial</span></span></td>
+            <td class="us" data-label="WT Assist"><span class="cell"><span class="mark yes">Yes</span><small>3BM42, 3BK18M, 3OF26…</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Terrain line of sight (164 maps)</th>
+            <td data-label="Screen-capture aimbot"><span class="cell"><span class="mark no">No</span></span></td>
+            <td data-label="Typical Windows overlay"><span class="cell"><span class="mark part">Rare</span></span></td>
+            <td class="us" data-label="WT Assist"><span class="cell"><span class="mark yes">Yes</span><small>164 contour heightfields</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Read-only, no injection / no hooks</th>
+            <td data-label="Screen-capture aimbot"><span class="cell"><span class="mark yes">Yes</span><small>external capture</small></span></td>
+            <td data-label="Typical Windows overlay"><span class="cell"><span class="mark no">No</span><small>in-process</small></span></td>
+            <td class="us" data-label="WT Assist"><span class="cell"><span class="mark yes">Yes</span><small>external Mach reads</small></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Self-updating launcher + hardware-bound license</th>
+            <td data-label="Screen-capture aimbot"><span class="cell"><span class="mark no">No</span></span></td>
+            <td data-label="Typical Windows overlay"><span class="cell"><span class="mark part">Varies</span></span></td>
+            <td class="us" data-label="WT Assist"><span class="cell"><span class="mark yes">Yes</span><small>compiled C launcher</small></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-note">
+      <span>Typical tools in each category, not every product on the market.</span>
+      <span>Every feature above is in every WT Assist plan.</span>
+    </div>
+
+    <div class="proofs">
+      <div class="proof">
+        <span class="p-tag">Read-only by construction</span>
+        <h3>Zero writes. Zero injection.</h3>
+        <p>A root helper streams view/projection matrices and unit objects to <code>/tmp</code>. The overlay runs as your normal user in its own click-through window.</p>
+      </div>
+      <div class="proof">
+        <span class="p-tag">Normal Mac input</span>
+        <h3>Quartz events. No driver.</h3>
+        <p>Aim input uses ordinary macOS Quartz mouse events. No kernel extension, no virtual device, no modified game files.</p>
+      </div>
+      <div class="proof">
+        <span class="p-tag">One key, one Mac</span>
+        <h3>Compiled launcher. Self-updating.</h3>
+        <p>After login, the C launcher downloads an encrypted, compiled payload from the CDN, binds your key to this Mac's hardware ID and starts the helper and overlay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-dark" id="setup">
+  <div class="container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow"><span class="idx">04</span> Setup</p>
+        <h2>From checkout<br>to first shot.</h2>
+      </div>
+      <div class="section-intro">
+        <p>Four steps and one terminal command. No build tools, no config files to hand-edit, no waiting on a manual activation.</p>
+        <p>Your license key arrives instantly. The launcher installs itself and keeps the payload current.</p>
+      </div>
+    </header>
+
+    <ol class="setup-grid">
+      <li>
+        <div class="step-top"><span>Step 01</span><span class="step-glyph">/ Purchase</span></div>
+        <h3>Buy a plan</h3>
+        <p>Choose a plan on Gumroad. Your license key appears <strong>on the receipt and in your Gumroad library</strong>.</p>
+      </li>
+      <li>
+        <div class="step-top"><span>Step 02</span><span class="step-glyph">/ Install</span></div>
+        <h3>Run the installer</h3>
+        <p>Download the macOS zip and run the command below. It installs the Python dependencies and puts <strong>WT Assist.app</strong> on your Desktop.</p>
+      </li>
+      <li>
+        <div class="step-top"><span>Step 03</span><span class="step-glyph">/ Register</span></div>
+        <h3>Bind your Mac</h3>
+        <p>Open WT Assist.app, choose <strong>Register</strong>, paste your key and pick a username and password. The key is bound to this Mac's hardware ID.</p>
+      </li>
+      <li>
+        <div class="step-top"><span>Step 04</span><span class="step-glyph">/ Play</span></div>
+        <h3>Start War Thunder</h3>
+        <p>Hold your aim key to lock and fire. <strong>INSERT</strong> opens the live menu, <strong>END</strong> quits. Windowed and fullscreen both work.</p>
+      </li>
+    </ol>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span><i class="dot live"></i> Terminal / zsh</span>
+        <span>Puts WT Assist.app on your Desktop</span>
+      </div>
+      <div class="terminal-body">
+        <div class="cmd"><span class="prompt" aria-hidden="true">$</span><code id="install-cmd">bash install.sh https://api.wtassist.net --with-deps</code></div>
+        <button class="copy-btn" type="button" data-copy="install-cmd">Copy</button>
+      </div>
+    </div>
+
+    <div class="setup-meta">
+      <div><span>Requires</span><p>macOS 14+ · Apple Silicon (M1–M4) · War Thunder on Steam or standalone · Python 3.10+</p></div>
+      <div><span>Launcher</span><p><a href="https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip" target="_blank" rel="noopener">Download WTAssist-macOS.zip ↗</a> — latest build</p></div>
     </div>
   </div>
 </section>
 
-<section id="pricing">
-  <div class="wrap">
-    <div class="eyebrow">Pricing</div>
-    <h2>Pick your plan</h2>
-    <p class="sub">Every plan has every feature — no locked tiers. Prices in USD, checkout by Gumroad. One license per Mac.</p>
+<section class="section section-paper on-light" id="pricing">
+  <div class="container">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow"><span class="idx">05</span> Pricing</p>
+        <h2>One system.<br>Three terms.</h2>
+      </div>
+      <div class="section-intro">
+        <p>Every plan unlocks every system. <strong>No locked tiers, no feature matrix.</strong> Pick how long you want to play; the ESP, fire control, ballistics, terrain data and live menu are all included.</p>
+        <p>Prices in USD. Secure checkout and key delivery handled by Gumroad.</p>
+      </div>
+    </header>
+
     <div class="price-grid">
-      <div class="tier">
-        <h3>Monthly</h3>
-        <div class="amount">$19.99<small> / 30 days</small></div>
-        <div class="per">Try everything, renew only if you like it</div>
+      <article class="tier">
+        <div class="tier-head"><h3>Monthly</h3><span class="plan-idx">01 / 30 DAYS</span></div>
+        <div class="price"><span class="cur">$</span><span class="num">19.99</span><span class="per">/ 30 days</span></div>
+        <p class="sub">Billed every 30 days. <b>The full system from day one.</b></p>
         <ul>
-          <li>All ESP, aimbot, ballistics &amp; terrain features</li>
-          <li>1 Mac (hardware bound)</li>
-          <li>Launcher updates included</li>
-          <li>Support via GitHub issues / e-mail</li>
+          <li>All ESP, fire control, ballistics &amp; terrain LOS</li>
+          <li>1 Mac · hardware-bound license</li>
+          <li>Free device reset via support</li>
+          <li>Launcher updates &amp; support included</li>
         </ul>
-        <a class="btn btn-ghost" data-plan="monthly" href="#pricing">Get Monthly</a>
-      </div>
-      <div class="tier pop">
-        <div class="badge">BEST VALUE</div>
-        <h3>Yearly</h3>
-        <div class="amount">$89.99<small> / 365 days</small></div>
-        <div class="per">$7.50 per month — save 62%</div>
-        <ul>
-          <li>Everything in Monthly</li>
-          <li>12 months of updates &amp; support</li>
-          <li>Priority support</li>
-          <li>All new maps &amp; vehicles included</li>
-        </ul>
-        <a class="btn btn-primary" data-plan="yearly" href="#pricing">Get Yearly →</a>
-      </div>
-      <div class="tier">
-        <h3>Lifetime</h3>
-        <div class="amount">$179.99<small> once</small></div>
-        <div class="per">Pay once, keep it forever</div>
-        <ul>
-          <li>Everything in Yearly</li>
-          <li>Never expires — no renewals</li>
-          <li>Lifetime updates &amp; support</li>
-          <li>Cheaper than 9 months of Monthly</li>
-        </ul>
-        <a class="btn btn-ghost" data-plan="lifetime" href="#pricing">Get Lifetime</a>
-      </div>
-    </div>
-    <p class="note">Secure checkout via Gumroad · instant license key delivery · 24-hour trial keys on request</p>
-  </div>
-</section>
+        <a class="btn btn-ghost btn-block" href="https://simcolabs.gumroad.com/l/wt-assist-monthly" target="_blank" rel="noopener" data-plan="monthly">Get Monthly <span class="arr" aria-hidden="true">→</span></a>
+      </article>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="eyebrow">FAQ</div>
-    <h2>Good questions</h2>
-    <div class="faq" style="margin-top:26px">
-      <details open><summary>Which Macs and game versions are supported?</summary><p>macOS 14 or newer on Apple Silicon (M1–M4). War Thunder on Steam or the standalone launcher, Ground Battles (Realistic / Arcade). The overlay finds the game window in windowed and fullscreen mode. Windows and Linux versions are not available yet.</p></details>
-      <details><summary>Can I get banned?</summary><p>WT Assist is fully external: it reads memory from outside the game and moves your mouse with ordinary OS events — no injection, no hooks, no altered game files. That is the same footprint as the paid overlays, but as with any tool, use it at your own risk.</p></details>
-      <details><summary>How does the license work?</summary><p>One purchase = one key, bound to one Mac the first time you register in the launcher. Reinstalling is fine. New Mac? Ask support for a free one-time device reset, then log in again.</p></details>
-      <details><summary>What happens when my Monthly / Yearly plan ends?</summary><p>You keep your account and settings. Buy a new key and apply it to your account — the remaining time is added on top, never lost. Lifetime never expires.</p></details>
-      <details><summary>Why is there no free version?</summary><p>Every feature is in every paid plan and the launcher is the same for everyone — no feature-limited demo that feels worse than the real thing. We hand out 24-hour trial keys on request so you can test it in a real battle first.</p></details>
-      <details><summary>Do I need to type my Mac password?</summary><p>Only macOS's own dialog for the memory reader can appear when you launch. The overlay itself runs as a normal user.</p></details>
-      <details><summary>Refunds?</summary><p>Digital license keys: a refund is offered within 24 hours if the launcher cannot run on your Mac and support cannot fix it.</p></details>
+      <article class="tier tier-featured">
+        <span class="tier-flag">Best value</span>
+        <div class="tier-head"><h3>Yearly</h3><span class="plan-idx">02 / 365 DAYS</span></div>
+        <div class="price"><span class="cur">$</span><span class="num">89.99</span><span class="per">/ 365 days</span></div>
+        <p class="sub"><b>$7.50 a month — save 62%</b><span class="save">VS MONTHLY</span><br>Billed once for the year.</p>
+        <ul>
+          <li>All ESP, fire control, ballistics &amp; terrain LOS</li>
+          <li>1 Mac · hardware-bound license</li>
+          <li>Free device reset via support</li>
+          <li>Launcher updates &amp; support included</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener" data-plan="yearly">Get Yearly <span class="arr" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="tier">
+        <div class="tier-head"><h3>Lifetime</h3><span class="plan-idx">03 / ONE-TIME</span></div>
+        <div class="price"><span class="cur">$</span><span class="num">179.99</span><span class="per">/ one-time</span></div>
+        <p class="sub">One payment. <b>No renewals, no expiry.</b></p>
+        <ul>
+          <li>All ESP, fire control, ballistics &amp; terrain LOS</li>
+          <li>1 Mac · hardware-bound license</li>
+          <li>Free device reset via support</li>
+          <li>Lifetime launcher updates &amp; support</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" target="_blank" rel="noopener" data-plan="lifetime">Get Lifetime <span class="arr" aria-hidden="true">→</span></a>
+      </article>
     </div>
-    <div class="quote">
-      "It doesn't feel like an overlay trying to guess pixels. It waits for the turret, it checks if the ridge is in the way, and it fires the shell that is actually loaded."
-      <footer>— WT Assist, design notes</footer>
+
+    <div class="price-foot">
+      <p><strong>Every plan includes every feature.</strong> One license covers one Mac; if you move computers, support handles a free device reset.</p>
+      <p class="meta">Gumroad checkout · Instant key delivery<br>24-hour trial keys on request — <a href="https://github.com/dr1vr/wtassist/issues" target="_blank" rel="noopener">ask via support ↗</a></p>
     </div>
   </div>
 </section>
+<section class="section section-dark" id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-intro">
+        <p class="eyebrow"><span class="idx">06</span> FAQ</p>
+        <h2>Straight<br>answers.</h2>
+        <p>Everything else worth knowing before you enter a key. More questions? <a href="https://github.com/dr1vr/wtassist/issues" target="_blank" rel="noopener">Ask on GitHub ↗</a></p>
+        <div class="trial">
+          <div class="t-top"><span>24-hour trial key</span><span>On request</span></div>
+          <h3>Test it in a real battle first.</h3>
+          <p>No free tier, no cut-down demo. Ask support for a 24-hour key and run the full system in live matches before you buy.</p>
+          <a href="https://github.com/dr1vr/wtassist/issues" target="_blank" rel="noopener">Request a trial key <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
 
-<footer class="site">
-  <div class="wrap">
-    <div>© 2026 WT Assist. Not affiliated with or endorsed by Gaijin Entertainment. War Thunder is a trademark of Gaijin Entertainment.</div>
-    <div><a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/dr1vr/wtassist/issues" target="_blank" rel="noopener">Support</a></div>
+      <div class="faq-list">
+        <details open>
+          <summary><span class="q-num">01</span> Which Macs and game versions are supported?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p>macOS 14 or newer on Apple Silicon (M1–M4). War Thunder through Steam or the standalone launcher, Ground Battles in Realistic and Arcade. The overlay finds the game window in both windowed and fullscreen mode. There is no Windows or Linux build yet.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">02</span> Can I get banned?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p>Any third-party tool carries some risk, and nobody can honestly promise otherwise. WT Assist keeps its footprint small: it reads memory from outside the game, writes nothing, injects nothing, hooks nothing and moves the mouse with normal macOS events. <strong>Use it at your own risk.</strong></p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">03</span> How does the license work?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p>One purchase is one key, bound to one Mac the first time you register in the launcher. Reinstalling is fine. Moving to a new Mac? Support handles a <strong>free device reset</strong>, then you log in again.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">04</span> What happens when a Monthly or Yearly plan ends?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p>Your account and settings stay. Buy a new key and apply it to the same account — <strong>remaining time is added on top</strong>, never lost. Lifetime simply never expires.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">05</span> Why is there no free version?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p>Every feature ships in every paid plan, and the launcher is the same for everyone. A feature-limited demo would feel worse than the real thing. Instead, we hand out <strong>24-hour trial keys on request</strong> so you can test the full system first.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">06</span> Do I need to type my Mac password?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p>Only macOS's own dialog for the memory reader can appear when you launch. The overlay itself runs as your normal user.</p></div>
+        </details>
+        <details>
+          <summary><span class="q-num">07</span> What about refunds?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer"><p>Digital license keys: a refund is offered within <strong>24 hours</strong> if the launcher cannot run on your Mac and support cannot fix it.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="releases" id="changelog" aria-labelledby="releases-title">
+  <div class="container">
+    <div class="releases-head">
+      <div>
+        <p class="eyebrow"><span class="idx">07</span> Release log</p>
+        <h2 id="releases-title">Shipped. Fixed. Current.</h2>
+      </div>
+      <p>Every public build since launch, with what changed. The current version is <strong>v1.0.4</strong>.</p>
+    </div>
+    <div class="release-grid">
+      <article class="release current">
+        <div class="rel-top"><span class="rel-ver">v1.0.4</span><span class="rel-date">29 DEC 2026</span><span class="rel-latest">Latest</span></div>
+        <h3>Fresh lock, cleaner edges</h3>
+        <p>Releasing the aim key forgets the target, so the next press locks what is under your crosshair. Controller history resets between targets, the RAGE settle state can no longer crash on a first frame, and off-screen enemy indicators now render.</p>
+      </article>
+      <article class="release">
+        <div class="rel-top"><span class="rel-ver">v1.0.3</span><span class="rel-date">29 DEC 2026</span></div>
+        <h3>Fewer false BLOCKED calls</h3>
+        <p>Terrain clearance threshold calibrated to 0.5 m, with the shell arc respected, so flat-ground targets are no longer held back by contour noise.</p>
+      </article>
+      <article class="release">
+        <div class="rel-top"><span class="rel-ver">v1.0.2</span><span class="rel-date">29 DEC 2026</span></div>
+        <h3>Steadier lock, live kill count</h3>
+        <p>Screen-space fallback can no longer hijack the mouse during lock-grace frames. A session kill counter now sits in the HUD.</p>
+      </article>
+      <article class="release">
+        <div class="rel-top"><span class="rel-ver">v1.0.1</span><span class="rel-date">29 DEC 2026</span></div>
+        <h3>Faster first launch</h3>
+        <p>The compiled payload is now served from the CDN, with a longer download timeout on slow connections.</p>
+      </article>
+      <article class="release">
+        <div class="rel-top"><span class="rel-ver">v1.0.0</span><span class="rel-date">29 DEC 2026</span></div>
+        <h3>First public release</h3>
+        <p>Lock discipline, FOV-first acquisition, range-aware RAGE tolerance, auto weak-spot aim, 164-map terrain LOS and the hardware-bound launcher.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <div>
+        <p class="eyebrow">Ready when you are</p>
+        <h2>See them first.<br><span class="accent">Keep the lock.</span></h2>
+      </div>
+      <div class="footer-side">
+        <div class="footer-actions">
+          <a class="btn btn-primary" href="#pricing">Choose a plan <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher <span class="arr" aria-hidden="true">↓</span></a>
+        </div>
+        <p>One license = one Mac <span>/</span> Free device reset<br>24-hour trial keys on request</p>
+      </div>
+    </div>
+
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="WT Assist, back to top">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.5" fill="none" stroke="#ff5c1c" stroke-width="2"/><circle cx="16" cy="16" r="2.3" fill="#c9f04f"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#ff5c1c" stroke-width="2"/></svg>
+          <span class="brand-name">WT <em>ASSIST</em></span>
+        </a>
+        <p>External, read-only ESP and fire control for War Thunder on Apple Silicon.</p>
+        <span class="ver"><i class="dot live"></i> v1.0.3 · macOS 14+ · M1–M4</span>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="#systems">Systems</a>
+          <a href="#views">Field views</a>
+          <a href="#compare">Compare</a>
+          <a href="#setup">Setup</a>
+        </div>
+        <div class="footer-col">
+          <h3>Plans</h3>
+          <a href="https://simcolabs.gumroad.com/l/wt-assist-monthly" target="_blank" rel="noopener">Monthly ↗</a>
+          <a href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Yearly ↗</a>
+          <a href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" target="_blank" rel="noopener">Lifetime ↗</a>
+          <a href="#pricing">Compare terms</a>
+        </div>
+        <div class="footer-col">
+          <h3>Support</h3>
+          <a href="#faq">FAQ</a>
+          <a href="#changelog">Changelog</a>
+          <a href="https://github.com/dr1vr/wtassist/issues" target="_blank" rel="noopener">GitHub issues ↗</a>
+          <a href="https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher ↓</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-legal">
+      <span>© 2026 WT Assist. Not affiliated with or endorsed by Gaijin Entertainment. War Thunder is a trademark of Gaijin Entertainment.</span>
+      <span><a href="#top">Back to top ↑</a></span>
+    </div>
   </div>
 </footer>
 
 <script>
-// Gumroad checkout links
-var CHECKOUT = {
-  monthly:  "https://simcolabs.gumroad.com/l/wt-assist-monthly",
-  yearly:   "https://simcolabs.gumroad.com/l/wt-assist-yearly",
-  lifetime: "https://simcolabs.gumroad.com/l/wt-assist-lifetime"
-};
-document.querySelectorAll("[data-plan]").forEach(function (a) {
-  var url = CHECKOUT[a.getAttribute("data-plan")] || "#pricing";
-  a.setAttribute("href", url);
-  if (url.indexOf("http") === 0) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+document.querySelectorAll("[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var el = document.getElementById(btn.getAttribute("data-copy"));
+    if (!el) return;
+    var text = el.textContent.trim();
+    var done = function (ok) {
+      btn.textContent = ok ? "Copied" : "Select + copy";
+      window.setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-100px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
 });
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"WT Assist","description":"External ESP and RAGE aim overlay for War Thunder on macOS (Apple Silicon)","brand":{"@type":"Brand","name":"WT Assist"},"offers":[{"@type":"Offer","name":"Monthly","price":"19.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-monthly","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Yearly","price":"89.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-yearly","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Lifetime","price":"179.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-lifetime","availability":"https://schema.org/InStock"}]}
 </script>
 </body>
 </html>
