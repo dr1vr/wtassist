@@ -6,11 +6,11 @@
 
   var BEACON = 'https://api.wtassist.net/hit?p=support';
   var GUIDE = 'guide.html';
-  var ISSUES = 'https://github.com/dr1vr/wtassist/issues';
+  var ISSUES = 'https://wtassist.net/forum.html#/c/support';
   var MONTHLY = 'https://simcolabs.gumroad.com/l/wt-assist-monthly';
   var YEARLY = 'https://simcolabs.gumroad.com/l/wt-assist-yearly';
   var LIFETIME = 'https://simcolabs.gumroad.com/l/wt-assist-lifetime';
-  var ZIP = 'https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip';
+  var ZIP = 'https://wtassist.net/download/WTAssist-macOS.zip';
 
   function ext(href, label) {
     return '<a href="' + href + '" target="_blank" rel="noopener">' + label + '</a>';
@@ -18,11 +18,11 @@
   var A_MONTH = ext(MONTHLY, 'Monthly — $19.99 (30 days)');
   var A_YEAR = ext(YEARLY, 'Yearly — $89.99 (365 days, best value)');
   var A_LIFE = ext(LIFETIME, 'Lifetime — $179.99 (one payment)');
-  var A_ISSUES = ext(ISSUES, 'github.com/dr1vr/wtassist/issues');
+  var A_ISSUES = ext(ISSUES, 'wtassist.net/forum');
   var A_ZIP = ext(ZIP, 'Download the launcher zip');
 
   /* The one honest line about reaching a person. Used everywhere a human is mentioned. */
-  var HUMAN_LINE = 'A human answers on GitHub (' + A_ISSUES + ') — usually within a day.';
+  var HUMAN_LINE = 'A human answers on the forum (' + A_ISSUES + ' → Support &amp; Bug Reports) — usually within a day.';
   var HUMAN_HTML =
     '<p>' + HUMAN_LINE + '</p>' +
     '<p>For a technical issue, include your Mac model, macOS version and the exact error. The <a href="' + GUIDE + '">field guide</a> covers install, controls, tuning and fixes in the meantime.</p>';
@@ -49,7 +49,7 @@
     { id: 'pricing', chip: 'Pricing', keywords: ['price', 'prices', 'pricing', 'cost', 'costs', 'how much', 'how much money', 'how much is it', 'how much does it cost', 'what does it cost', 'money', 'plan', 'plans', 'buy', 'purchase', 'order', 'get access', 'get a key', 'yearly', 'monthly', 'lifetime', 'subscription', 'subscribe', 'term', 'terms', 'discount', 'cheap', 'dollars', 'usd', 'fee', 'fees', 'rate', 'rates', 'gumroad', 'how to buy', 'where to buy', '~deal', '~offer', '~sale', '~tier', 'preis', 'kosten', 'wie viel'], answer:
       '<p>Three terms, same full system. Prices in USD, license key delivered instantly by Gumroad:</p>' +
       '<p>' + A_MONTH + '<br>' + A_YEAR + '<br>' + A_LIFE + '</p>' +
-      '<p>No free version. 24-hour trial keys are on request. <a href="index.html#pricing">Compare plans</a></p>' },
+      '<p>No free version. 24-hour trial keys are on request in the forum. <a href="index.html#pricing">Compare plans</a></p>' },
 
     { id: 'requirements', chip: 'Mac requirements', keywords: ['requirements', 'requirement', 'mac requirements', 'system requirements', 'mac', 'macs', 'macbook', 'imac', 'mac mini', 'mac studio', 'mac pro', 'apple silicon', 'm1', 'm2', 'm3', 'm4', 'macos', 'sonoma', 'sequoia', 'specs', 'specifications', 'intel', 'windows', 'linux', 'pc', 'windows support', 'work on windows', 'works on windows', 'does it work on windows', 'war thunder', 'steam', 'standalone', 'ground battles', 'ground battle', 'ground rb', 'realistic', 'arcade', 'fullscreen', 'windowed', 'compatible', 'compatibility', 'work on mac', 'works on mac', 'apple', '~spec', '~system', '~game', '~mode', '~modes', '~plane', '~planes', '~naval', '~ship', '~ships', '~tank', '~tanks', '~need', '~needs', '~pc', '~display', '~resolution'], answer:
       '<p>macOS 14 (Sonoma) or newer on Apple Silicon — M1, M2, M3 or M4. No Intel, Windows or Linux build.</p>' +
@@ -64,7 +64,7 @@
 
     { id: 'license', keywords: ['hwid', 'license', 'licence', 'license key', 'licence key', 'my key', 'the key', 'key work', 'how does the license work', 'how does the licence work', 'how does license work', 'how does licence work', 'how do licenses work', 'bind', 'binds', 'bound', 'binding', 'device', 'devices', 'device reset', 'reset', 'transfer', 'another mac', 'other mac', 'different mac', 'new mac', 'second mac', 'next mac', 'two macs', '2 macs', 'one mac', '1 mac', 'per mac', 'mac per key', 'one key', 'one license', 'one licence', 'same key', 'hardware id', 'hardware', 'move mac', 'moved mac', 'switch mac', 'use it on', 'use on another', 'another computer', 'another laptop', 'reinstall', 'reinstalling', 'key', 'keys', 'one computer', 'two computers', 'another pc'], answer:
       '<p>One key covers one Mac. It binds to your Mac\'s hardware ID (HWID) at first registration; reinstalling on the same Mac is fine.</p>' +
-      '<p>Moving to another Mac? Support resets the device once, free — open an issue at ' + A_ISSUES + ', then log in again through the launcher. No new purchase needed.</p>' },
+      '<p>Moving to another Mac? Support resets the device once, free — post in Support &amp; Bug Reports at ' + A_ISSUES + ', then log in again through the launcher. No new purchase needed.</p>' },
 
     { id: 'updates', keywords: ['update', 'updates', 'updated', 'updating', 'upgrade', 'upgrades', 'new version', 'latest version', 'latest build', 'version', 'versions', 'changelog', 'change log', 'release notes', 'patch', 'patches', 'auto update', 'auto-update', 'new build', 'current version', 'what version', 'new update', 'game update'], answer:
       '<p>Updates come through the launcher: each start checks for the current build, downloads it, verifies it and runs it. No reinstall and no manual patches. The current version is v1.0.11.</p>' +
@@ -75,7 +75,7 @@
       '<p>No tool can promise zero ban risk — any third-party tool carries some. Use it at your own risk. <a href="' + GUIDE + '#overview">How it works</a></p>' },
 
     { id: 'trial', chip: 'Trial key', keywords: ['free', 'trial', 'trial key', 'trial keys', 'trials', 'demo', 'try', 'try it', 'try before you buy', 'sample', '24 hour', '24h', '24 h', 'test key', 'test it', 'free version', 'free tier', 'no free', 'free trial', 'tester', 'kostenlos', 'gratis'], answer:
-      '<p>No free tier or cut-down demo — every paid plan ships the complete system. 24-hour trial keys are on request: open an issue at ' + A_ISSUES + ' and ask for one.</p>' +
+      '<p>No free tier or cut-down demo — every paid plan ships the complete system. 24-hour trial keys are on request: ask in the forum\'s Support &amp; Bug Reports board at ' + A_ISSUES + '.</p>' +
       '<p>Plans: ' + ext(MONTHLY, 'Monthly $19.99') + ' · ' + ext(YEARLY, 'Yearly $89.99') + ' · ' + ext(LIFETIME, 'Lifetime $179.99') + '</p>' },
 
     { id: 'controls', keywords: ['control', 'controls', 'hotkey', 'hotkeys', 'keybind', 'keybinds', 'key binding', 'key bindings', 'bindings', 'shortcut', 'shortcuts', 'insert', 'f8', 'end', 'aim key', 'aim button', 'aim bind', 'menu', 'quit', 'toggle', 'keyboard', 'which keys', 'what keys', 'key mapping', 'how to aim', 'how do i aim', 'how to shoot', 'how to fire', 'how to lock', 'buttons'], answer:
@@ -90,7 +90,7 @@
       '<p>Third person is best for spotting and choosing a target; the gunner scope is best for long-range and weak-spot shots. Terrain line of sight follows your current view, so switch views if a ridge blocks the shot. <a href="' + GUIDE + '#aim-points">Aim points and views</a></p>' },
 
     { id: 'refunds', keywords: ['refund', 'refunds', 'refunded', 'money back', 'guarantee', 'cancel', 'cancellation', 'chargeback', 'charge back', 'doesnt work', 'does not work', 'not working', 'wont run', 'wont start', 'wont open', 'wont launch', 'broken', 'crash', 'crashes', 'crashing', 'error', 'errors', 'stuck', 'troubleshoot', 'troubleshooting', 'fix', 'fixes', 'problem', 'problems', 'failed', 'fails', 'failing', 'bug', 'bugs', 'not launching', 'not starting'], answer:
-      '<p>If the launcher cannot run on your Mac and support cannot fix it, a refund is offered within 24 hours. Open an issue at ' + A_ISSUES + ' with your Mac model, macOS version and the exact error.</p>' +
+      '<p>If the launcher cannot run on your Mac and support cannot fix it, a refund is offered within 24 hours. Post in Support &amp; Bug Reports at ' + A_ISSUES + ' with your Mac model, macOS version and the exact error.</p>' +
       '<p>Checkout and key delivery are handled by Gumroad.</p>' },
 
     { id: 'expiry', keywords: ['expire', 'expires', 'expired', 'expiry', 'expiration', 'lapse', 'lapses', 'auto-renew', 'auto renew', 'renew', 'renews', 'renewal', 'renewals', 'stack', 'stacks', 'stacking', 'remaining time', 'time left', 'when does it end', 'when plan ends', 'plan ends', 'after it ends', 'runs out', 'run out', 'end of plan', 'how long does it last', 'how long is the license', 'how long is the licence', 'how long is the key', 'valid for'], answer:
@@ -105,7 +105,7 @@
       '<p>Checkout, payment and key delivery are handled by Gumroad. As soon as payment clears, your license key is on the receipt and in your Gumroad library — nothing else to wait for.</p>' +
       '<p>Apply it in the launcher under Register. <a href="' + GUIDE + '#install">Install steps</a></p>' },
 
-    { id: 'human', keywords: ['human', 'real person', 'live person', 'person', 'someone', 'talk to someone', 'talk to a human', 'speak to someone', 'speak to a human', 'talk to a person', 'contact', 'contact you', 'contact support', 'support', 'agent', 'representative', 'customer service', 'email', 'e-mail', 'github', 'github issues', 'issue', 'issues', 'open an issue', 'leave a message', 'message a human'], answer: HUMAN_HTML }
+    { id: 'human', keywords: ['human', 'real person', 'live person', 'person', 'someone', 'talk to someone', 'talk to a human', 'speak to someone', 'speak to a human', 'talk to a person', 'contact', 'contact you', 'contact support', 'support', 'agent', 'representative', 'customer service', 'email', 'e-mail', 'github', 'github issues', 'issue', 'issues', 'open an issue', 'leave a message', 'message a human', 'forum', 'forums', 'support forum', 'support board', 'bug report', 'bug reports', 'report a bug'], answer: HUMAN_HTML }
   ];
 
   /* Chips: the five most-asked topics (used in the quick bar and in the "not sure" reply). */
@@ -234,7 +234,7 @@
         '<input class="wtc-input" id="wtc-input" name="q" type="text" inputmode="text" enterkeyhint="send" maxlength="400" placeholder="Type a question…" autocomplete="off" autocapitalize="sentences" spellcheck="false">' +
         '<button type="submit" class="wtc-send" id="wtc-send">Send</button>' +
       '</form>' +
-      '<p class="wtc-foot">Scripted answers, instant. A human answers on GitHub within a day.</p>' +
+      '<p class="wtc-foot">Scripted answers, instant. A human answers on the forum within a day.</p>' +
     '</section>';
   document.body.appendChild(root);
 

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Status &amp; Patch Watch — WT Assist for War Thunder on macOS</title>
+<meta name="description" content="WT Assist status: undetected, v1.0.12, tested against War Thunder 2.53.0.47 on macOS 14+ Apple Silicon. Patch watch, release history and how launcher updates work.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://wtassist.net/status.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wtassist.net/status.html">
+<meta property="og:title" content="WT Assist Status — undetected · v1.0.12 · patch watch">
+<meta property="og:description" content="All systems normal. External, read-only overlay tested against War Thunder 2.53.0.47 on Apple Silicon. Patch watch, release history, update FAQ.">
+<meta property="og:image" content="https://wtassist.net/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WT Assist overlay in War Thunder on macOS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WT Assist Status — undetected · v1.0.12 · patch watch">
+<meta name="twitter:description" content="All systems normal. Tested against War Thunder 2.53.0.47 on Apple Silicon. Last checked 29 Dec 2026, 21:50 CET.">
+<meta name="twitter:image" content="https://wtassist.net/assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23040605'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ff5c1c' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23a8ff3e'/%3E%3Cpath d='M32 6v12M32 46v12M6 32h12M46 32h12' stroke='%23a8ff3e' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="support.css">
+<link rel="stylesheet" href="crt.css">
+<style>
+/* status / patch watch page — shares the CRT skin and window frame with index.html */
+.st-hero{padding:clamp(26px,4vw,50px) clamp(16px,3.2vw,42px);display:flex;flex-direction:column;gap:14px}
+.cmd{margin:0;font-size:24px;color:var(--soft)}
+h1{font-size:clamp(42px,7.2vw,84px);line-height:.94;color:var(--green);text-shadow:0 0 16px rgb(61 255 116/.3);overflow-wrap:anywhere}
+.cur{display:inline-block;width:.42em;height:.7em;margin-left:.1em;vertical-align:-.04em;background:var(--orange);box-shadow:0 0 14px rgb(255 157 46/.5);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.also{color:var(--soft);font-size:22px;line-height:1.3;max-width:48em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:9px;max-width:100%;border:2px solid var(--line-2);padding:2px 12px;font-size:21px;line-height:1.25;color:var(--hi);overflow-wrap:anywhere}
+.chip.ok{border-color:var(--orange);color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
+.dot{width:9px;height:9px;background:var(--green);box-shadow:0 0 8px var(--green);flex:none;animation:blink 1.6s steps(1) infinite}
+
+/* what we test */
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.checks li{display:flex;gap:12px;border:2px solid var(--line);border-left:2px solid var(--orange);padding:14px 16px;font-size:22px;line-height:1.3;color:var(--soft)}
+.checks li::before{content:"[ok]";color:var(--orange);flex:none;text-shadow:0 0 7px rgb(255 157 46/.36)}
+.checks b{color:var(--hi)}
+
+/* patch watch table */
+.table-wrap{margin-top:4px;border:2px solid var(--line);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.ptable{width:100%;min-width:780px;border-collapse:collapse;font-size:21px;line-height:1.28}
+.ptable caption{text-align:left;padding:8px 12px;color:var(--hi);border-bottom:2px solid var(--line);font-size:22px}
+.ptable caption::before{content:"> ";color:var(--orange)}
+.ptable th,.ptable td{padding:10px 12px;text-align:left;border-top:2px solid rgb(20 100 44/.6);vertical-align:top}
+.ptable thead th{border-top:0;color:var(--orange);font-size:22px;white-space:nowrap}
+.ptable tbody th{font-weight:400;color:var(--hi);white-space:nowrap}
+.ptable td{color:var(--soft);white-space:nowrap}
+.ptable td:last-child{white-space:normal}
+.ptable tr.row-now th,.ptable tr.row-now td{background:rgb(255 157 46/.08);color:var(--hi)}
+.ptable tr.row-now td:last-child{color:var(--orange)}
+.now-tag{display:inline-block;margin-left:8px;font-size:18px;color:var(--orange);vertical-align:.08em}
+.sub{margin-top:14px;color:var(--dim);font-size:21px;line-height:1.32;max-width:52em}
+.sub a{color:var(--orange);text-underline-offset:3px}
+.sub a:hover{color:var(--green)}
+
+/* release history */
+.rels{margin-top:6px;border-top:2px solid var(--line)}
+.rels li{display:grid;grid-template-columns:minmax(92px,124px) minmax(0,1fr);gap:4px 20px;padding:11px 4px;border-bottom:2px solid var(--line);font-size:22px;line-height:1.3;color:var(--soft)}
+.rels .ver{color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36);white-space:nowrap}
+.rels li.latest .ver{color:var(--green);text-shadow:0 0 9px rgb(61 255 116/.35)}
+.rels li.latest p{color:var(--hi)}
+.rels b{color:var(--hi)}
+
+/* how updates work + patch notes list */
+.opts div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:2px solid var(--line);font-size:24px;line-height:1.28}
+.opts div:last-child{border-bottom:2px solid var(--line)}
+.opts dt{color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
+.opts dd{color:var(--soft)}
+.opts dd b{color:var(--hi)}
+.opts a{color:var(--orange);text-underline-offset:3px}
+.opts a:hover{color:var(--green)}
+.cmdline{display:block;margin-top:14px;padding:10px 14px;border:2px solid var(--line);font:21px/1.4 VT323,ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--hi);background:#000;max-width:44em}
+.next{margin-top:16px;color:var(--soft);font-size:22px;line-height:1.32;max-width:50em}
+.next a{color:var(--orange);text-underline-offset:3px}
+.next a:hover{color:var(--green)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:58em}
+.faq dt{font-size:27px;line-height:1.12;margin-bottom:4px;color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
+.faq dd{color:var(--soft);line-height:1.3}
+.faq a{color:var(--orange);text-underline-offset:3px}
+.faq a:hover{color:var(--green)}
+
+/* final call to action */
+.cta-win{margin-top:4px}
+.cta-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px 34px;align-items:center;padding:clamp(22px,3.4vw,38px) clamp(16px,3vw,36px)}
+.cta-in h2{font-size:clamp(34px,4vw,46px);margin-bottom:10px}
+.cta-in p{color:var(--soft);font-size:22px;line-height:1.3;max-width:34em}
+.cta-final{display:flex;flex-direction:column;gap:10px}
+.cta-final .btn.main{width:100%}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.cta-row .btn{flex:1 1 150px}
+
+@media(max-width:860px){
+  .checks{grid-template-columns:minmax(0,1fr)}
+  .cta-in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  .opts div{grid-template-columns:minmax(0,1fr);font-size:22px}
+}
+@media(max-width:600px){
+  .hero .bar span:last-child,.cta-win .bar span:last-child{display:none}
+}
+@media(max-width:560px){
+  .rels li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cta-row{flex-direction:column}
+  .cta-row .btn{width:100%;flex:1 1 auto}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://wtassist.net/status.html#page","name":"WT Assist Status & Patch Watch","url":"https://wtassist.net/status.html","description":"WT Assist status: undetected, v1.0.12, tested against War Thunder 2.53.0.47 on macOS 14+ Apple Silicon. Patch watch, release history and update FAQ.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"WT Assist","url":"https://wtassist.net/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Status","item":"https://wtassist.net/status.html"}]},{"@type":"FAQPage","@id":"https://wtassist.net/status.html#faq","mainEntity":[{"@type":"Question","name":"Is WT Assist undetected right now?","acceptedAnswer":{"@type":"Answer","text":"The status is UNDETECTED for War Thunder 2.53.0.47 with build v1.0.12, last checked 29 Dec 2026, 21:50 CET. WT Assist is an external, read-only overlay: no injection, no hooks, no writes to the game. Any third-party tool still carries risk, and nobody can promise otherwise."}},{"@type":"Question","name":"A game patch just landed. Can I still play?","acceptedAnswer":{"@type":"Answer","text":"The status line at the top of the status page is the answer. All systems normal means the current build has been verified on the new patch. If it changes to updating, the ETA and details are posted in Announcements on the forum."}},{"@type":"Question","name":"How do I update WT Assist?","acceptedAnswer":{"@type":"Answer","text":"Nothing to download by hand. The launcher checks, downloads and verifies the current build on every start. No reinstall, and license keys stay valid. The latest version is v1.0.12."}}]}]}
+</script>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="index.html" aria-label="WT Assist, home"><span class="o" aria-hidden="true">&gt;</span>wtassist</a>
+  <nav aria-label="Main">
+    <a href="index.html">home</a>
+    <a href="guide.html">guide</a>
+    <a href="holdover.html">calculator</a>
+    <a href="forum.html">forum</a>
+    <a href="status.html" aria-current="page">status</a>
+    <a class="cta-link" href="index.html#pricing">get access</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="wrap hero" aria-labelledby="h1">
+  <div class="win">
+    <div class="bar"><span>wtassist — status &amp; patch watch</span><span>macOS 14+ · Apple Silicon</span></div>
+    <div class="st-hero">
+      <p class="cmd"><span class="o">$</span> wtassist --status</p>
+      <h1 id="h1">All systems normal<span class="cur" aria-hidden="true"></span></h1>
+      <p class="also">External, read-only overlay tested against War Thunder 2.53.0.47 on macOS 14+ Apple Silicon. Checked after every game patch, in live Ground Battles.</p>
+      <ul class="chips" aria-label="Current status">
+        <li class="chip ok"><span class="dot" aria-hidden="true"></span>UNDETECTED</li>
+        <li class="chip">v1.0.12</li>
+        <li class="chip">last checked: 29 Dec 2026, 21:50 CET</li>
+        <li class="chip">War Thunder 2.53.0.47 — tested</li>
+        <li class="chip">overlay 37–40 Hz</li>
+        <li class="chip">camera stream 250 Hz</li>
+      </ul>
+    </div>
+    <div class="stat"><span>[2] status*</span><span>v1.0.12 · exit 0</span></div>
+  </div>
+</section>
+
+<section class="wrap" id="tested">
+  <h2>wtassist --tested</h2>
+  <p class="lede">What "tested" means here: the current build was run in live Ground Battles on the game version above, on Apple Silicon, before this page was stamped.</p>
+  <ul class="checks">
+    <li><span><b>External, read-only overlay.</b> No injection, no hooks, no writes to the game. It reads game state from outside and uses normal macOS mouse events.</span></li>
+    <li><span><b>macOS 14+ Apple Silicon</b> (M1–M4), tested after each game patch. Windowed and fullscreen both work.</span></li>
+    <li><span><b>ESP and timers:</b> every enemy boxed in 3D, range, reload and breech timers, radar and minimap markers.</span></li>
+    <li><span><b>Ballistics and line of sight:</b> drop and lead for the loaded shell, terrain checks from 164 maps.</span></li>
+    <li><span><b>RAGE fire control:</b> lock, hold, turret wait and fire gate inside 0.55 m.</span></li>
+    <li><span><b>Loop rates:</b> overlay 37–40 Hz, camera stream 250 Hz. Read-only means low risk, not zero risk: any third-party tool carries some.</span></li>
+  </ul>
+</section>
+
+<section class="wrap" id="patches">
+  <h2>wtassist --patches</h2>
+  <p class="lede">Patch watch. Every War Thunder patch gets a fresh check; until it passes, the status at the top of this page reads "updating".</p>
+  <div class="table-wrap" role="region" aria-label="Patch watch" tabindex="0">
+    <table class="ptable">
+      <caption>Game build → WT Assist build</caption>
+      <thead><tr><th scope="col">War Thunder build</th><th scope="col">WT Assist build</th><th scope="col">Verified</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr class="row-now"><th scope="row">2.53.0.47<span class="now-tag">← current</span></th><td>v1.0.12</td><td>29 Dec 2026, 21:50 CET</td><td>verified · undetected</td></tr>
+        <tr><th scope="row">earlier 2.53 builds</th><td>v1.0.9 – v1.0.11</td><td>29 Dec 2026</td><td>verified with the build of the day</td></tr>
+        <tr><th scope="row">earlier 2.5x builds</th><td>v1.0.0 – v1.0.8</td><td>29 Dec 2026</td><td>verified with the build of the day</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">Only 2.53.0.47 is named in the current check. Older rows are grouped by build line and list the WT Assist version that was current when that build was tested. Full notes per build are in the <a href="#releases">release history</a> below.</p>
+</section>
+
+<section class="wrap" id="releases">
+  <h2>wtassist --releases</h2>
+  <p class="lede">Release history, latest first. One line per public build; every build below shipped on 29 Dec 2026 and arrives through the launcher.</p>
+  <ol class="rels">
+    <li class="latest"><span class="ver">v1.0.12</span><p><b>29 Dec 2026</b> — faster line of sight in 300+ unit lobbies, missile fire cadence, exact trigger-frame tolerance, cleaner far labels.</p></li>
+    <li><span class="ver">v1.0.11</span><p>projection audit, retina and window-capture safe, tiny far boxes.</p></li>
+    <li><span class="ver">v1.0.10</span><p>smoothed lead velocity, telemetry v2, wreck fix, air aim point.</p></li>
+    <li><span class="ver">v1.0.9</span><p>spawn-protection RAGE, SAM aiming, terminal skin.</p></li>
+    <li><span class="ver">v1.0.7</span><p>reload-aware RAGE, LOCK label, 3D air lead.</p></li>
+    <li><span class="ver">v1.0.6</span><p>far labels: names and ranges stay readable at long distance.</p></li>
+    <li><span class="ver">v1.0.5</span><p>loop guard: the overlay recovers by itself instead of stalling.</p></li>
+    <li><span class="ver">v1.0.4</span><p>crash fix, lock resets when you release the aim key, edge dots for off-screen targets.</p></li>
+    <li><span class="ver">v1.0.3</span><p>launch-day build, superseded the same day by v1.0.4.</p></li>
+    <li><span class="ver">v1.0.2</span><p>launch-day build, superseded the same day by v1.0.3.</p></li>
+    <li><span class="ver">v1.0.1</span><p>first patch to the public release, superseded the same day.</p></li>
+    <li><span class="ver">v1.0.0</span><p>first public release: installer, launcher and license server.</p></li>
+  </ol>
+</section>
+
+<section class="wrap" id="updates">
+  <h2>wtassist --updates</h2>
+  <p class="lede">How updates work. You install once; after that the launcher keeps you on the current build.</p>
+  <dl class="opts">
+    <div><dt>on every start</dt><dd>The launcher asks the license server for the current build, <b>downloads it and verifies it</b> before War Thunder launches with it.</dd></div>
+    <div><dt>no reinstall</dt><dd>No zip to download again, no manual patches, no config files to edit. The first install is the last one.</dd></div>
+    <div><dt>keys stay valid</dt><dd>Monthly, yearly and lifetime keys carry over to every new build. One key still covers one Mac, with one free device reset.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="if-broken">
+  <h2>wtassist --if-broken</h2>
+  <p class="lede">If a game patch breaks something, the page says so before you buy or play. No silent failures.</p>
+  <dl class="opts">
+    <div><dt>status changes</dt><dd>The line at the top of this page switches from "All systems normal" to <b>updating</b>, with the build being tested and an ETA for the fix.</dd></div>
+    <div><dt>eta posted</dt><dd>The ETA is an honest estimate, not a promise. If it slips, the number is updated here and in the release thread.</dd></div>
+    <div><dt>forum thread</dt><dd>What broke, what is being changed and when the new build is expected are posted in <a href="forum.html#/c/announcements">Announcements</a> on the forum. Questions go in <a href="forum.html#/c/support">Support &amp; Bug Reports</a>.</dd></div>
+  </dl>
+  <code class="cmdline"><span class="o">$</span> wtassist --status
+updating · new game patch · ETA 2 h
+thread: forum → Announcements</code>
+</section>
+
+<section class="wrap" id="faq">
+  <h2>wtassist --faq</h2>
+  <dl class="faq">
+    <div><dt>Is WT Assist undetected right now?</dt><dd>Status is <b>UNDETECTED</b> for War Thunder 2.53.0.47 with build v1.0.12, last checked 29 Dec 2026, 21:50 CET. WT Assist is an external, read-only overlay: no injection, no hooks, no writes to the game. Any third-party tool still carries risk, and nobody can promise otherwise.</dd></div>
+    <div><dt>A game patch just landed. Can I still play?</dt><dd>The status line at the top of this page is the answer. "All systems normal" means the current build has been verified on the new patch. If it changes to "updating", the ETA and details are in <a href="forum.html#/c/announcements">Announcements</a> on the forum.</dd></div>
+    <div><dt>How do I update?</dt><dd>Nothing to download by hand. On every start the launcher checks, downloads and verifies the current build: no reinstall, and your key stays valid. The latest version is <b>v1.0.12</b>.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="start">
+  <div class="win cta-win">
+    <div class="bar"><span>wtassist --start</span><span>status checked 29 Dec 2026, 21:50 CET</span></div>
+    <div class="cta-in">
+      <div>
+        <h2>Undetected. Updated. Go.</h2>
+        <p>v1.0.12 is live and verified on War Thunder 2.53.0.47. Every plan ships the full system, updates arrive through the launcher, and 24-hour trial keys are on request in the forum.</p>
+      </div>
+      <div class="cta-final">
+        <a class="btn main" href="index.html#pricing">Get access</a>
+        <div class="cta-row">
+          <a class="btn" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download</a>
+          <a class="btn" href="forum.html">Forum</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="changelog"><div class="wrap">
+  <p class="rel"><span class="o">releases</span> <b>v1.0.12</b> latest: faster LOS at 300+ units, missile fire cadence, exact trigger-frame tolerance · <b>v1.0.11</b> projection audit, retina/window-capture safe, tiny far boxes · <b>v1.0.10</b> smoothed lead velocity, richer telemetry, wreck fix · <b>v1.0.9</b> spawn-protection RAGE, SAM aiming, terminal skin · <b>v1.0.7</b> reload-aware RAGE, LOCK label, 3D air lead · <b>v1.0.6</b> far labels · <b>v1.0.5</b> loop guard</p>
+  <div class="foot"><span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment. <span class="o">v1.0.12</span></span><nav aria-label="Footer"><a href="index.html">home</a><a href="index.html#pricing">pricing</a><a href="guide.html">guide</a><a href="holdover.html">calculator</a><a href="forum.html">forum</a><a href="status.html">status</a><a href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">gumroad</a><a href="forum.html#/c/support">support</a></nav></div>
+</div></footer>
+
+<script src="support.js" defer></script>
+<img src="https://api.wtassist.net/hit?p=status" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy">
+</body>
+</html>
