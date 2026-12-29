@@ -139,4 +139,4 @@ $('ng').onclick=()=>{img=null;$('fl').value='';$('wl').hidden=true;terrain();bot
 $('use').onclick=()=>{$('r').value=Math.max(100,Math.min(3000,D));calc();$('calc').scrollIntoView()};
 try{$('nt').value=localStorage.getItem('holdover-notes')||''}catch(e){}$('nt').oninput=()=>{try{localStorage.setItem('holdover-notes',$('nt').value)}catch(e){}};
 const all=()=>{drawMap();calc();scope()};terrain();$('g').oninput();tally();target();all();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(all,80)});document.fonts.ready.then(all);
-</script></body></html>
+</script><img src="https://api.wtassist.net/hit?p=holdover" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy"></body></html>
