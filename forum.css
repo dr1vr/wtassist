@@ -173,41 +173,110 @@ textarea.inp{min-height:150px;resize:vertical;display:block}
 .form .fmsg.ok{color:var(--green)}
 .md-help{font-size:19px;color:var(--dim);line-height:1.35}
 
-/* thread view */
-.thread-head{padding:14px var(--pad) 12px;border-bottom:1px solid var(--line)}
-.thread-head h1{font-size:clamp(30px,3.6vw,42px);line-height:1.05;color:var(--hi);overflow-wrap:anywhere}
-.thread-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:20px;color:var(--dim)}
-.thread-meta .badge{font-size:17px}
-.posts{display:grid}
-.post{display:grid;grid-template-columns:170px minmax(0,1fr);border-top:1px solid var(--line)}
-.post:first-child{border-top:0}
-.post .pa{background:var(--deep);padding:12px 12px;border-right:1px solid var(--line);font-size:20px;line-height:1.25;display:flex;flex-direction:column;gap:4px;min-width:0}
-.post .pa .nm{font-size:23px;color:var(--hi);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
-.post .pa .meta{color:var(--dim)}
-.post .pb{padding:12px 16px 16px;min-width:0}
-.post .pmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:19px;color:var(--dim);margin-bottom:8px}
-.post .pmeta a{text-decoration:none;color:var(--dim)}
-.post .pmeta a:hover{color:var(--orange)}
-.post .body{font:15.5px/1.6 var(--mono);color:var(--hi);overflow-wrap:anywhere;text-shadow:none}
-.post.op .pb{background:linear-gradient(180deg,rgb(61 255 116/.045),transparent 70%)}
-.locked-note{padding:10px 14px;border-top:2px solid var(--line);color:var(--orange);font-size:21px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
-@media(max-width:620px){
-  .post{grid-template-columns:minmax(0,1fr)}
-  .post .pa{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}
-  .post .pa .nm{font-size:22px}
-  .post .pb{padding:10px 12px 14px}
+/* thread view — standalone window-card posts, identicon author column, reply window (Claude mockup layout) */
+.thread-view{display:grid;gap:18px;width:100%;max-width:1080px;margin-inline:auto}
+.thread-view h2::before{content:none} /* window titles here are plain "#1, 3h ago" / "Reply to this thread", no "$ " prompt */
+.thread-view .crumbs{margin-bottom:0;gap:0 10px;font-size:21px}
+.thread-view .crumbs a{color:var(--green);min-height:44px;text-decoration:none}
+.thread-view .crumbs a:last-child{color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
+.thread-view .crumbs a:hover{color:var(--hi)}
+.thread-view .win{border:1px solid var(--line);background:#000}
+.thread-view .win>header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--deep);border-bottom:1px solid var(--line);padding:5px 14px}
+.thread-view .win>header h2{font-size:22px;line-height:1.3;color:inherit;text-shadow:0 0 9px rgb(61 255 116/.3);margin:0}
+.thread-view .win>header::after{content:"";flex:none;width:52px;height:12px;background:linear-gradient(var(--line-2),var(--line-2)) 0 100%/12px 2px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 20px 0/12px 12px no-repeat,linear-gradient(var(--orange),var(--orange)) 40px 0/12px 12px no-repeat}
+.thread-view .badge{font-size:19px;line-height:1.15;padding:0 7px;border-width:1px}
+.thread-view .badge.b-admin{background:var(--orange);border-color:var(--orange);color:#000;text-shadow:none}
+.thread-view .badge.b-mod{color:var(--orange);border-color:var(--orange)}
+.thread-view .badge.b-member{color:var(--green);border-color:var(--green)}
+.thread-view .badge.b-vip{color:var(--orange);border-color:var(--orange);background:rgb(255 157 46/.12)}
+.thread-view .badge.b-you{color:var(--green);border-color:var(--line-2);background:rgb(61 255 116/.1)}
+
+.th-head h1{font-size:clamp(32px,4.6vw,46px);line-height:1;color:var(--green);text-shadow:0 0 14px rgb(61 255 116/.4);overflow-wrap:anywhere}
+.th-head h1 .tag{margin-right:.25em}
+.thread-meta{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:12px;font-size:21px;color:var(--green)}
+.thread-meta .badge{font-size:19px;line-height:1.15;padding:0 7px;border-width:1px}
+.thread-meta .b-admin{background:var(--orange);border-color:var(--orange);color:#000;text-shadow:none}
+.thread-meta .b-mod,.thread-meta .b-vip{color:var(--orange);border-color:var(--orange)}
+.thread-meta .dim{color:var(--dim)}
+
+.posts{display:grid;gap:16px}
+.post{background:#000}
+.post>.pmeta{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--deep);border-bottom:1px solid var(--line);padding:5px 14px}
+.post>.pmeta h2{font-size:22px;line-height:1.3;color:var(--green);text-shadow:0 0 9px rgb(61 255 116/.3);margin:0}
+.post>.pmeta::after{content:"";flex:none;width:52px;height:12px;background:linear-gradient(var(--line-2),var(--line-2)) 0 100%/12px 2px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 20px 0/12px 12px no-repeat,linear-gradient(var(--orange),var(--orange)) 40px 0/12px 12px no-repeat}
+.post>.pmeta time{font:inherit;color:inherit}
+.post>.pmeta .editnote{color:var(--dim);font-size:19px}
+.post.mod{border-color:var(--orange)}
+.post.mod>.pmeta{background:#1d0f02;border-color:var(--orange);color:var(--orange);text-shadow:0 0 9px rgb(255 157 46/.35)}
+.post.mod>.pmeta h2{color:var(--orange);text-shadow:0 0 9px rgb(255 157 46/.35)}
+.post.mod .pa{border-color:#7a4511}
+.post>.pbody{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.post .pa{padding:16px 14px;border-right:1px solid var(--line);display:grid;gap:6px;justify-items:start;align-content:start;min-width:0}
+.face{display:block;flex:none;width:64px;height:64px;border:1px solid var(--line);background:var(--deep)}
+.face .fg{fill:var(--green)}.face .fo{fill:var(--orange)}
+.post .who-txt{display:grid;gap:6px;justify-items:start;min-width:0;max-width:100%}
+.post .pa .nm{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px;max-width:100%;font-size:24px;line-height:1.1;color:var(--green);overflow-wrap:anywhere}
+.post .pa .pbadges{display:flex;flex-wrap:wrap;gap:5px}
+.post .pa .meta{font-size:20px;line-height:1.2;color:var(--dim)}
+.post .pb{padding:16px clamp(14px,2.4vw,26px) 12px;display:grid;gap:14px;align-content:start;min-width:0}
+.post .acts{display:flex;gap:8px;margin-top:2px}
+.post .acts .reply-btn{min-height:44px;padding:0 16px;border-width:1px;border-color:var(--line);color:var(--dim)}
+.post .acts .reply-btn:hover{color:#000;border-color:var(--green)}
+
+.thread-view .note-in{padding:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;color:var(--green)}
+.thread-view .note-acts{display:flex;flex-wrap:wrap;gap:8px}
+.thread-view .locked-note{padding:12px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--orange);border-color:var(--line)}
+.thread-view>.pager{border:1px solid var(--line);background:#000}
+.reply-form{padding:14px;display:grid;gap:10px}
+.reply-form label{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;font-size:22px;color:var(--green)}
+.reply-form label .hint{font-size:19px;line-height:1.25;color:var(--dim)}
+.reply-form label .hint .badge{vertical-align:middle}
+.reply-form textarea{display:block;width:100%;min-height:130px;resize:vertical;padding:10px 12px;background:var(--deep);border:1px solid var(--line);color:var(--green);font:22px/1.3 VT323,ui-monospace,Menlo,Consolas,monospace;caret-color:var(--orange);text-shadow:none}
+.reply-form textarea::placeholder{color:var(--dim);opacity:1}
+.reply-form textarea:focus{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.reply-form .send{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.reply-form #replyCount{font-size:20px}
+.reply-form .fmsg{font-size:21px;line-height:1.25;color:var(--orange)}
+.reply-form .fmsg.ok{color:var(--green)}
+.reply-form .fmsg:empty{display:none}
+.reply-form .send .fbtn{margin-left:auto}
+.reply-form .send .fbtn.o{border-width:1px;min-height:44px;padding:0 18px}
+
+@media(max-width:640px){
+  .thread-view{gap:14px}
+  .post>.pbody{grid-template-columns:minmax(0,1fr)}
+  .post .pa{grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line)}
+  .post.mod .pa{border-color:#7a4511}
+  .face{width:44px;height:44px}
+  .post .who-txt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .post .pa .meta{justify-self:end;font-size:19px}
+  .post .pb{padding:12px 14px;gap:12px}
+  .post .acts .reply-btn{padding:0 18px}
+}
+@media(max-width:480px){
+  .thread-view .win>header h2,.post>.pmeta h2{font-size:21px}
+  .thread-meta{gap:4px 12px;font-size:20px}
+  .thread-view .crumbs{font-size:20px}
 }
 
-/* markdown output (safe subset rendered by forum.js) */
-.md p{margin:0 0 .7em}
-.md p:last-child{margin-bottom:0}
-.md blockquote{margin:0 0 .7em;padding:2px 12px;border-left:3px solid var(--orange);color:var(--soft);background:rgb(255 157 46/.06)}
-.md pre{margin:0 0 .7em;padding:8px 10px;border:1px solid var(--line);background:#020604;overflow-x:auto;font:inherit;font-size:14.5px;line-height:1.5}
-.md code{font:inherit;color:var(--green);background:rgb(61 255 116/.09);padding:0 3px}
-.md pre code{background:none;padding:0}
-.md a{color:var(--orange);text-underline-offset:3px;overflow-wrap:anywhere}
-.md a:hover{color:var(--green)}
-.md strong{font-weight:700;color:#fff}
+/* markdown output (safe subset rendered by forum.js: escape first, then format) */
+.md{font:22px/1.32 VT323,ui-monospace,Menlo,Consolas,monospace;color:var(--green);overflow-wrap:anywhere;text-shadow:none}
+.md>:last-child{margin-bottom:0}
+.md p{margin:0 0 .65em}
+.thread-view .md p,.thread-view .md ul,.thread-view .md ol,.thread-view .md blockquote{max-width:72ch}
+.md ul,.md ol{margin:0 0 .65em;padding:0;display:grid;gap:.12em}
+.md li{position:relative;padding-left:1.2em}
+.md ul li::before{content:"-";position:absolute;left:.15em;color:var(--orange)}
+.md ol{counter-reset:mdli}
+.md ol li{counter-increment:mdli}
+.md ol li::before{content:counter(mdli) ".";position:absolute;left:0;color:var(--orange)}
+.md blockquote{margin:0 0 .65em;padding:3px 12px;border-left:2px solid var(--orange);color:var(--soft);background:rgb(255 157 46/.06)}
+.md pre{margin:0 0 .65em;padding:10px 12px;max-width:100%;border:1px solid var(--line);background:var(--deep);color:var(--green);overflow-x:auto;font:20px/1.3 VT323,ui-monospace,Menlo,Consolas,monospace}
+.md code{font:inherit;color:var(--orange);background:rgb(255 157 46/.09);padding:0 4px;overflow-wrap:anywhere}
+.md pre code{display:block;padding:0;background:none;color:var(--green);white-space:pre;overflow-wrap:normal}
+.md a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.md a:hover{color:var(--orange)}
+.md strong{font-weight:700;color:var(--hi)}
 .md em{font-style:italic}
 .md .mention{color:var(--orange)}
 
@@ -250,7 +319,6 @@ textarea.inp{min-height:150px;resize:vertical;display:block}
   .boards h3 a{display:inline-flex;align-items:center;min-height:44px}
   .boards .last a{padding:8px 0;margin:-8px 0}
   .tbl td.tt a{display:inline-block;padding:9px 0;margin:-9px 0}
-  .post .pmeta a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-9px -8px -9px 0}
   .post .body a{padding:8px 0}
 }
 /* keep the shared support chat button and panel clear of the fixed status bar */

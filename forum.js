@@ -59,6 +59,7 @@
     });
     s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+    s = s.replace(/(^|[\s(])@([A-Za-z0-9_-]{3,20})(?![A-Za-z0-9_-])/g, '$1<span class="mention">@$2</span>');
     s = s.replace(/\u0002(\d+)\u0003/g, function (m, i) { return slots[+i]; });
     return s;
   }
@@ -69,17 +70,32 @@
       blocks.push('<pre><code>' + esc(code.replace(/\n$/, '')) + '</code></pre>');
       return '\u0002' + (blocks.length - 1) + '\u0003';
     });
-    var out = [], para = [], quote = [];
+    var out = [], para = [], quote = [], list = null, m;
     function flushPara() { if (para.length) { out.push('<p>' + para.map(inlineMd).join('<br>') + '</p>'); para = []; } }
     function flushQuote() { if (quote.length) { out.push('<blockquote>' + quote.map(inlineMd).join('<br>') + '</blockquote>'); quote = []; } }
+    function flushList() {
+      if (!list) return;
+      out.push('<' + list.tag + '>' + list.items.map(function (it) { return '<li>' + inlineMd(it) + '</li>'; }).join('') + '</' + list.tag + '>');
+      list = null;
+    }
+    function flushAll() { flushPara(); flushQuote(); flushList(); }
     text.split('\n').forEach(function (line) {
-      var m;
-      if (/^\s*$/.test(line)) { flushPara(); flushQuote(); return; }
-      if ((m = line.match(/^\s*\u0002(\d+)\u0003\s*$/))) { flushPara(); flushQuote(); out.push(blocks[+m[1]]); return; }
-      if ((m = line.match(/^\s*>\s?(.*)$/))) { flushPara(); quote.push(m[1]); return; }
-      flushQuote(); para.push(line);
+      if (/^\s*$/.test(line)) { flushAll(); return; }
+      if ((m = line.match(/^\s*\u0002(\d+)\u0003\s*$/))) { flushAll(); out.push(blocks[+m[1]]); return; }
+      if ((m = line.match(/^\s*>\s?(.*)$/))) { flushPara(); flushList(); quote.push(m[1]); return; }
+      if ((m = line.match(/^\s*[-*+]\s+(.*)$/))) {
+        flushPara(); flushQuote();
+        if (!list || list.tag !== 'ul') { flushList(); list = { tag: 'ul', items: [] }; }
+        list.items.push(m[1]); return;
+      }
+      if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) {
+        flushPara(); flushQuote();
+        if (!list || list.tag !== 'ol') { flushList(); list = { tag: 'ol', items: [] }; }
+        list.items.push(m[1]); return;
+      }
+      flushQuote(); flushList(); para.push(line);
     });
-    flushPara(); flushQuote();
+    flushAll();
     return out.join('');
   }
 
@@ -101,6 +117,24 @@
   }
   function isStaff(u) { return !!u && (u.role === 'admin' || u.role === 'mod'); }
   function isVip() { return !!state.user && (state.user.vip === 1 || state.user.vip === true || isStaff(state.user)); }
+  /* thread-view role badge: admin filled orange, mod orange, everyone else member green; VIP added on top */
+  function postBadges(role, vip) {
+    var h = role === 'admin' ? '<span class="badge b-admin">admin</span>'
+      : role === 'mod' ? '<span class="badge b-mod">mod</span>'
+      : '<span class="badge b-member">member</span>';
+    return h + (vip ? '<span class="badge b-vip">VIP</span>' : '');
+  }
+  /* mirrored 8x8 pixel identicon seeded by username (same algorithm as Claude's thread-view mockup) */
+  function identicon(username) {
+    var s = String(username || ''), h = 2166136261, g = '', o = '', i, x, y, v, d;
+    for (i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    for (y = 1; y < 7; y++) for (x = 1; x < 4; x++) {
+      h = Math.imul(h ^ (h >>> 13), 1540483477); v = (h >>> 9) & 7;
+      if (v < 4) { d = 'M' + x + ' ' + y + 'h1v1h-1zM' + (7 - x) + ' ' + y + 'h1v1h-1z'; if (v) g += d; else o += d; }
+    }
+    return '<svg class="face" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' +
+      (g ? '<path class="fg" d="' + g + '"/>' : '') + (o ? '<path class="fo" d="' + o + '"/>' : '') + '</svg>';
+  }
 
   var KNOWN = {
     announcements: { name: 'Announcements', description: 'Releases, updates and status notes.' },
@@ -546,44 +580,83 @@
     wireComposer(form, '');
     say(idleMsg(), '0:new');
   }
-  /* ---------- thread view ---------- */
+  /* ---------- thread view (window-card posts, identicon author column, reply window) ---------- */
+  var REPLY_MAX = 2000;
+  function threadPostHTML(p, n, logged, page) {
+    var mine = logged && p.author === state.user.username;
+    var staff = p.role === 'admin' || p.role === 'mod';
+    return '<article class="win post' + (staff ? ' mod' : '') + (n === 1 && page === 1 ? ' op' : '') + '" id="p' + p.id + '">' +
+      '<header class="pmeta"><h2>#' + n + ', <time title="' + esc(longTime(p.created_at)) + '">' + esc(ago(p.created_at)) + '</time>' +
+      (p.edited_at ? ' <span class="editnote" title="' + esc(longTime(p.edited_at)) + '">· edited ' + esc(ago(p.edited_at)) + '</span>' : '') + '</h2></header>' +
+      '<div class="pbody">' +
+      '<div class="pa">' + identicon(p.author) +
+      '<div class="who-txt"><span class="nm">' + esc(p.author) + (mine ? ' <span class="badge b-you">you</span>' : '') + '</span>' +
+      '<span class="pbadges">' + postBadges(p.role, p.vip) + '</span></div>' +
+      '<span class="meta">' + num(p.author_posts) + (p.author_posts === 1 ? ' post' : ' posts') + '</span></div>' +
+      '<div class="pb"><div class="body md">' + md(p.body) + '</div>' +
+      '<div class="acts"><button type="button" class="fbtn sm reply-btn" data-reply="' + esc(p.author) + '" aria-label="Reply to ' + esc(p.author) + '">Reply</button></div></div>' +
+      '</div></article>';
+  }
+  /* per-post Reply button: quote the author in the reply box (when logged in) and bring it into view */
+  function replyTo(name) {
+    var ta = $('#replyBody', app);
+    if (ta) {
+      var mention = '@' + name + ' ', v = ta.value, sep = v && !/\s$/.test(v) ? '\n' : '';
+      if (v.indexOf(mention) < 0) {
+        if (v.length + sep.length + mention.length <= REPLY_MAX) ta.value = v + sep + mention;
+        else if (v.length + mention.length <= REPLY_MAX) ta.value = v + mention;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      try { ta.scrollIntoView({ block: 'center' }); } catch (e) {}
+      ta.focus({ preventScroll: true });
+      return;
+    }
+    var box = $('.login-note', app) || $('.locked-note', app);
+    if (!box) return;
+    try { box.scrollIntoView({ block: 'center' }); } catch (e) {}
+    var f = $('button, a', box); if (f) f.focus({ preventScroll: true });
+  }
   function paintThread(d, id, pageArg) {
     var t = d.thread || {}, posts = d.posts || [], pages = d.pages || 1, page = d.page || pageArg || 1;
     var slug = t.category_slug || '', cname = t.category_name || (KNOWN[slug] && KNOWN[slug].name) || slug || 'Board';
-    var logged = !!state.user, short = splitTitle(t.title).text;
-    if (short.length > 34) short = short.slice(0, 33) + '…';
-    var base = (page - 1) * 20;
-    var postHTML = posts.map(function (p, i) {
-      var n = base + i + 1, mine = logged && p.author === state.user.username;
-      return '<article class="post' + (i === 0 && page === 1 ? ' op' : '') + '" id="p' + p.id + '">' +
-        '<div class="pa"><span class="nm">' + esc(p.author) + (mine ? ' <span class="badge b-you">you</span>' : '') + '</span>' +
-        '<span>' + badges(p.role, p.vip) + '</span>' +
-        '<span class="meta">' + num(p.author_posts) + (p.author_posts === 1 ? ' post' : ' posts') + '</span><span class="meta">#' + n + '</span></div>' +
-        '<div class="pb"><div class="pmeta"><span>#' + n + ' · <time title="' + esc(longTime(p.created_at)) + '">' + esc(ago(p.created_at)) + '</time>' + (p.edited_at ? ' · edited ' + esc(ago(p.edited_at)) : '') + '</span>' +
-        '<a href="#/t/' + id + '?page=' + page + '" aria-label="Post ' + n + ' on page ' + page + '">#' + n + '</a></div>' +
-        '<div class="body md">' + md(p.body) + '</div></div></article>';
-    }).join('') || '<p class="loading">No posts in this thread yet.</p>';
+    var logged = !!state.user, base = (page - 1) * 20;
+    var postsHTML = posts.map(function (p, i) { return threadPostHTML(p, base + i + 1, logged, page); }).join('') ||
+      '<div class="win"><p class="loading">No posts in this thread yet.</p></div>';
     var foot;
-    if (t.locked) foot = '<div class="locked-note"><span>[locked] This thread is locked. New replies are closed.</span></div>';
-    else if (logged) foot = '<form class="form" id="replyForm" novalidate><label for="replyBody">Reply as ' + esc(state.user.username) + ' ' + badges(state.user.role, state.user.vip) +
-      '<span class="hint">Up to 8000 characters. **bold**, *italic*, `code`, &gt; quotes and links. One post per 20 seconds.</span></label>' +
-      '<textarea class="inp" id="replyBody" name="body" maxlength="8000" required placeholder="Add to the thread…"></textarea>' +
-      '<div class="row"><button class="fbtn o" type="submit">Post reply</button><span class="fmsg" role="status" id="replyMsg"></span></div></form>';
-    else foot = '<div class="locked-note"><span>Log in to reply.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="fbtn sm" data-act="login">Login</button><button type="button" class="fbtn sm" data-act="register">Register</button></span></div>';
-    app.innerHTML = crumbs([{ label: 'Forum home', href: '#/' }, { label: cname, href: slug ? '#/c/' + slug : '#/' }, { label: short }]) +
-      '<article class="win" aria-labelledby="thH"><div class="whead"><h2>thread #' + id + '</h2><span class="dim" style="font-size:20px;margin-left:auto">' + esc(cname) + '</span></div>' +
-      '<div class="thread-head"><h1 id="thH">' + titleHTML(t.title) + '</h1><p class="thread-meta"><span>by <b>' + esc(t.author || 'unknown') + '</b> ' + badges(t.role, t.vip) + '</span>' +
-      '<span title="' + esc(longTime(t.created_at)) + '">' + esc(ago(t.created_at)) + '</span><span>' + num(t.replies) + (t.replies === 1 ? ' reply' : ' replies') + '</span><span>' + num(t.views) + (t.views === 1 ? ' view' : ' views') + '</span>' +
+    if (t.locked) {
+      foot = '<div class="win locked-note"><span class="or">[locked]</span><span>This thread is locked. New replies are closed.</span></div>';
+    } else if (logged) {
+      foot = '<section class="win reply-win" aria-labelledby="replyH"><header><h2 id="replyH">Reply to this thread</h2></header>' +
+        '<form class="reply-form" id="replyForm" novalidate>' +
+        '<label for="replyBody">Your reply<span class="hint" id="replyHint">Reply as ' + esc(state.user.username) + ' ' + badges(state.user.role, state.user.vip) +
+        ' · **bold**, *italic*, `code`, &gt; quotes, links · one post per 20 s</span></label>' +
+        '<textarea id="replyBody" name="body" maxlength="' + REPLY_MAX + '" required placeholder="Ask a question or add a tip" aria-describedby="replyHint replyCount"></textarea>' +
+        '<div class="send"><span class="dim" id="replyCount">' + REPLY_MAX + ' characters left</span><span class="fmsg" role="status" id="replyMsg"></span>' +
+        '<button class="fbtn o" type="submit">Post reply</button></div></form></section>';
+    } else {
+      foot = '<section class="win login-note" aria-labelledby="loginH"><header><h2 id="loginH">Reply to this thread</h2></header>' +
+        '<div class="note-in"><span>Log in to reply.</span><span class="note-acts"><button type="button" class="fbtn sm" data-act="login">Login</button>' +
+        '<button type="button" class="fbtn sm o" data-act="register">Register</button></span></div></section>';
+    }
+    app.innerHTML = '<div class="thread-view">' +
+      crumbs([{ label: 'Forum', href: '#/' }, { label: cname, href: slug ? '#/c/' + slug : '#/' }]) +
+      '<div class="th-head"><h1 id="thH">' + titleHTML(t.title) + '</h1><p class="thread-meta"><span>by <b>' + esc(t.author || 'unknown') + '</b> ' + badges(t.role, t.vip) + '</span>' +
+      '<span>' + num(t.replies) + (t.replies === 1 ? ' reply' : ' replies') + '</span><span>' + num(t.views) + (t.views === 1 ? ' view' : ' views') + '</span>' +
+      '<span class="dim" title="' + esc(longTime(t.created_at)) + '">' + esc(ago(t.created_at)) + '</span>' +
       (t.pinned ? '<span class="or">[pinned]</span>' : '') + (t.locked ? '<span class="or">[locked]</span>' : '') + '</p></div>' +
-      '<div class="posts">' + postHTML + '</div>' +
-      pagerHTML(page, pages, function (p) { return '#/t/' + id + (p > 1 ? '?page=' + p : ''); }) + foot + '</article>';
-    say(idleMsg(), '0:home/' + (slug || 'board') + '/t' + id + (page > 1 ? '?page=' + page : ''));
-    var form = $('#replyForm', app);
+      '<div class="posts">' + postsHTML + '</div>' +
+      pagerHTML(page, pages, function (p) { return '#/t/' + id + (p > 1 ? '?page=' + p : ''); }) + foot + '</div>';
+    say(idleMsg(), '1:thread*');
+    var form = $('#replyForm', app), ta = $('#replyBody', app), count = $('#replyCount', app);
+    if (ta && count) {
+      var left = function () { count.textContent = Math.max(0, REPLY_MAX - ta.value.length) + ' characters left'; };
+      ta.addEventListener('input', left); left();
+    }
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ta = $('#replyBody', form), msg = $('#replyMsg', form), btn = $('button[type=submit]', form), body = ta.value.trim();
+      var msg = $('#replyMsg', form), btn = $('button[type=submit]', form), body = ta.value.trim();
       if (!body) { setMsg(msg, 'Write a reply first.'); ta.focus(); return; }
-      if (body.length > 8000) { setMsg(msg, 'Replies are limited to 8000 characters.'); ta.focus(); return; }
+      if (body.length > REPLY_MAX) { setMsg(msg, 'Replies are limited to ' + REPLY_MAX + ' characters.'); ta.focus(); return; }
       btn.disabled = true; setMsg(msg, 'Posting …', true);
       api('/reply', { method: 'POST', body: { thread_id: id, body: body } }).then(function (r) {
         toast('Reply posted.');
@@ -605,7 +678,7 @@
     }
   }
   function renderThread(id, page, seq) {
-    if (!state.threadId || state.threadId !== id) { app.innerHTML = loadingHTML('thread #' + id); say('Loading the thread …', '0:thread/' + id); }
+    if (!state.threadId || state.threadId !== id) { app.innerHTML = loadingHTML('thread #' + id); say('Loading the thread …', '1:thread*'); }
     state.threadId = id;
     api('/thread?id=' + id + '&page=' + page).then(function (d) {
       if (seq !== state.seq) return;
@@ -640,6 +713,7 @@
   function onClick(e) {
     var t = e.target; if (!t || !t.closest) return;
     var a = t.closest('[data-act]'); if (a) { act(a.dataset.act, a); return; }
+    var rp = t.closest('[data-reply]'); if (rp) { replyTo(rp.dataset.reply); return; }
     var sw = t.closest('[data-switch]');
     if (sw) { showAuthTab(sw.dataset.switch); setMsg($('#loginMsg'), ''); setMsg($('#regMsg'), ''); var sf = $(sw.dataset.switch === 'register' ? '#regUser' : '#loginUser'); if (sf) sf.focus(); return; }
     var tab = t.closest('#authModal [role=tab]');
