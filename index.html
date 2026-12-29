@@ -2,400 +2,387 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>WT Assist — ESP, aim control and ballistics for War Thunder on macOS</title>
+<meta name="description" content="WT Assist is an external, read-only ESP, ballistics and fire-control overlay for War Thunder ground battles on Apple Silicon Macs. Every enemy boxed in 3D, drop and lead solved for the loaded shell, terrain line of sight on 164 maps, optional RAGE fire control. From $19.99.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WT Assist — ESP &amp; Aim Control Overlay for War Thunder on macOS</title>
-<meta name="description" content="WT Assist is an external, read-only ESP and aim-control overlay for War Thunder Ground Battles on Apple Silicon Macs: 3D boxes, timers and range, shell-aware drop and lead, terrain line of sight and optional RAGE fire control. From $19.99, instant license key via Gumroad.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0b0c0b">
 <link rel="canonical" href="https://wtassist.net/">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="WT Assist">
 <meta property="og:url" content="https://wtassist.net/">
-<meta property="og:title" content="WT Assist — See them first. Keep the lock.">
-<meta property="og:description" content="External, read-only ESP and aim-control overlay for War Thunder Ground Battles on Apple Silicon. Every enemy, the drop, the lead, the line. From $19.99, instant key via Gumroad.">
+<meta property="og:title" content="WT Assist — ESP, aim control and ballistics for War Thunder on macOS">
+<meta property="og:description" content="External, read-only ESP, shell ballistics and fire control for War Thunder ground battles on macOS. Every enemy boxed in 3D, drop and lead solved for the loaded shell, terrain line of sight on 164 maps. From $19.99.">
 <meta property="og:image" content="https://wtassist.net/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WT Assist overlay in War Thunder on macOS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WT Assist — See them first. Keep the lock.">
-<meta name="twitter:description" content="External, read-only ESP and aim-control overlay for War Thunder Ground Battles on Apple Silicon. From $19.99.">
+<meta name="twitter:title" content="WT Assist — ESP, aim control and ballistics for War Thunder on macOS">
+<meta name="twitter:description" content="External, read-only ESP, shell ballistics and fire control for War Thunder ground battles on macOS. From $19.99.">
 <meta name="twitter:image" content="https://wtassist.net/assets/og.jpg">
-<link rel="stylesheet" href="support.css">
-<link rel="stylesheet" href="crt.css">
-<link rel="stylesheet" href="forum.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Saira+Extra+Condensed:wght@600;800&display=swap">
 <style>
-/* homepage-only rules (shared CRT skin, header, window frame, footer and chat widget live in crt.css) */
-.hero{padding-top:14px}
-.panes{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
-.say{padding:clamp(26px,4vw,50px) clamp(16px,3.2vw,42px);display:flex;flex-direction:column;justify-content:center}
-.cmd{margin:0 0 10px;font-size:24px;color:var(--soft)}
-h1{font-size:clamp(44px,5.6vw,72px);line-height:.94;color:var(--green);margin-bottom:18px;text-shadow:0 0 16px rgb(61 255 116/.3)}
-.cur{display:inline-block;width:.42em;height:.7em;margin-left:.1em;vertical-align:-.04em;background:var(--orange);box-shadow:0 0 14px rgb(255 157 46/.5);animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.what{font-size:clamp(25px,2.3vw,29px);line-height:1.2;color:var(--hi);text-shadow:0 0 9px rgb(61 255 116/.32);max-width:27em;margin-bottom:10px}
-.also{color:var(--soft);font-size:22px;line-height:1.3;max-width:34em;margin-bottom:24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.prices{margin-top:14px;font-size:21px;color:var(--soft);line-height:1.35}
-.prices a{color:var(--orange);text-underline-offset:3px}
-.prices a:hover{color:var(--green)}
-.log{border-left:2px solid var(--line);padding:clamp(22px,3vw,36px) clamp(16px,2.6vw,32px);font:clamp(17px,4.4vw,21px)/1.32 VT323,ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-.trust{display:flex;flex-wrap:wrap;gap:4px 26px;padding:12px 2px 0;font-size:21px;line-height:1.3;color:var(--hi)}
-.trust li{display:flex;gap:8px;align-items:baseline}
-.trust li::before{content:"[+]";color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
-.trust li.status-chip{align-items:center;gap:8px;border:2px solid var(--orange);padding:1px 10px;color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
-.trust li.status-chip::before{content:none}
-.status-chip .dot{width:9px;height:9px;background:var(--green);box-shadow:0 0 8px var(--green);flex:none;animation:blink 1.6s steps(1) infinite}
-.status-chip a{display:inline-flex;align-items:center;gap:8px;min-height:36px;color:inherit;text-decoration:none}
-.status-chip a:hover{color:var(--green)}
-/* captures */
-.shots{display:grid;gap:26px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-.shots figure{margin:0}
-.shot{border:2px solid var(--green);box-shadow:0 0 30px rgb(61 255 116/.12);background:#000}
-.shot .bar{font-size:20px;align-items:center}
-.shot img{display:block;width:100%;height:auto;filter:saturate(.9) contrast(1.03)}
-.shots figcaption{padding:6px 2px 0;color:var(--soft);font-size:21px;line-height:1.25}
-
-/* feature list + terms list */
-.opts div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:2px solid var(--line);font-size:26px;line-height:1.28}
-.opts div:last-child{border-bottom:2px solid var(--line)}
-.opts dt{color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
-.opts dd{color:var(--soft)}
-.opts dd b{color:var(--hi)}
-.opts a{color:var(--orange);text-underline-offset:3px}
-.opts a:hover{color:var(--green)}
-.sub{margin-top:14px;color:var(--dim);font-size:21px}
-
-/* how it works */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:step}
-.steps li{border:2px solid var(--line);border-top:2px solid var(--green);padding:16px 16px 18px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(180deg,rgb(61 255 116/.05),transparent 45%)}
-.step-n{font-size:21px;color:var(--soft)}
-.steps p{color:var(--soft);font-size:22px;line-height:1.3}
-.steps p b{color:var(--hi)}
-.steps a{color:var(--orange);text-underline-offset:3px}
-.steps a:hover{color:var(--green)}
-.step-link{margin-top:auto;padding-top:4px;font-size:22px;text-decoration:none;color:var(--orange)}
-.cmdline{display:block;padding:8px 12px;border:2px solid var(--line);font:21px/1.35 VT323,ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--hi);background:#000}
-/* pricing */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.card{border:2px solid var(--green);display:flex;flex-direction:column;background:#000}
-.card.hi{border-color:var(--orange);box-shadow:0 0 32px rgb(255 157 46/.22)}
-.card h3{background:var(--green);color:#000;text-shadow:none;padding:2px 16px;font-size:24px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.card.hi h3{background:var(--orange)}
-.card h3 span{font-size:19px;letter-spacing:.04em}
-.card>div{padding:18px 16px 16px;display:flex;flex-direction:column;flex:1;gap:8px}
-.price{font-size:clamp(54px,6vw,74px);line-height:.92;color:var(--orange);text-shadow:0 0 10px rgb(255 157 46/.36)}
-.price small{font-size:.36em;vertical-align:.5em;color:var(--soft);text-shadow:none;margin-left:4px}
-.term{color:var(--hi);font-size:23px;line-height:1.22}
-.per{color:var(--soft);font-size:21px;line-height:1.25}
-.inc{border-top:2px solid var(--line);margin-top:4px;padding-top:10px;display:grid;gap:5px;font-size:21px;line-height:1.25;color:var(--soft)}
-.inc li{display:flex;gap:8px}
-.inc li::before{content:"+";color:var(--orange);flex:none}
-.card .btn{margin-top:auto;width:100%}
-.card>div>.btn{margin-top:14px}
-.card .inc+.btn{margin-top:auto}
-.card>div>.inc{flex:1 0 auto}
-.note{margin-top:16px;color:var(--soft);font-size:21px;line-height:1.32;max-width:56em}
-.note a{color:var(--orange);text-underline-offset:3px}
-.table-wrap{margin-top:26px;border:2px solid var(--line);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.cmp{width:100%;min-width:620px;border-collapse:collapse;font-size:21px;line-height:1.25}
-.cmp caption{text-align:left;padding:8px 12px;color:var(--hi);border-bottom:2px solid var(--line);font-size:22px}
-.cmp caption::before{content:"> ";color:var(--orange)}
-.cmp th,.cmp td{padding:9px 12px;text-align:left;border-top:2px solid rgb(20 100 44/.6);vertical-align:top}
-.cmp thead th{border-top:0;color:var(--orange);font-size:23px;white-space:nowrap}
-.cmp tbody th{color:var(--soft);font-weight:400;width:40%}
-.cmp td{color:var(--hi);white-space:nowrap}
-.cmp .hi{background:rgb(255 157 46/.08);color:var(--orange);border-left:2px solid rgb(255 157 46/.4);border-right:2px solid rgb(255 157 46/.4)}
-
-/* final call to action */
-.cta-win{margin-top:4px}
-.cta-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px 34px;align-items:center;padding:clamp(22px,3.4vw,38px) clamp(16px,3vw,36px)}
-.cta-in h2{font-size:clamp(34px,4vw,46px);margin-bottom:10px}
-.cta-in p{color:var(--soft);font-size:22px;line-height:1.3;max-width:34em}
-.cta-final{display:flex;flex-direction:column;gap:10px}
-.cta-final .btn.main{width:100%}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px}
-.cta-row .btn{flex:1 1 150px}
-
-/* faq */
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 46px}
-.faq dt{font-size:27px;line-height:1.12;margin-bottom:4px;color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
-.faq dd{color:var(--soft);line-height:1.3}
-.faq a{color:var(--orange);text-underline-offset:3px}
-.faq a:hover{color:var(--green)}
-.faq-more{margin-top:22px;color:var(--hi);font-size:22px}
-.faq-more a{color:var(--orange);text-underline-offset:3px}
-@media(max-width:860px){
-  .panes{grid-template-columns:minmax(0,1fr)}
-  .log{border-left:0;border-top:2px solid var(--line)}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .cta-in{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:820px){
-  .cards{grid-template-columns:minmax(0,1fr)}
-  .pair{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:720px){
-  .faq{grid-template-columns:minmax(0,1fr);gap:22px}
-  .opts div{grid-template-columns:minmax(0,1fr);font-size:24px}
-}
-.nb{white-space:nowrap}
-@media(max-width:600px){
-  .hero .bar span:last-child,.cta-win .bar span:last-child{display:none}
-}
-@media(max-width:480px){
-  .trust{font-size:20px;gap:4px 18px}
-  .cta-row{flex-direction:column}
-  .cta-row .btn{width:100%;flex:1 1 auto}
-}
+:root{--bg:#0b0c0b;--p:#131513;--p2:#1b1e1a;--line:#31362e;--hi:#454c40;--ink:#dce1d5;--dim:#9ba392;--g:#a8ff1e;--a:#f4b41a;--r:#ff6a4a;--disp:"Saira Extra Condensed","Arial Narrow",Impact,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;color-scheme:dark;color:var(--ink);font:14px/1.55 var(--mono);overflow-x:clip;background:var(--bg) repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 1px 4px)}
+a{color:inherit;text-decoration:none}a:hover{color:var(--g)}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.w{width:min(1320px,100% - 32px);margin-inline:auto}
+.panel{border:1px solid var(--line);background:var(--p)}
+.bar{display:flex;align-items:center;gap:6px 14px;min-height:42px;padding:4px 12px;background:linear-gradient(#262b23,#191c17);border-bottom:1px solid var(--line);box-shadow:inset 0 1px #ffffff12}
+.bar h2,.bar h3{font:800 23px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.bar span{margin-left:auto;color:var(--dim);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--hi);background:var(--p2);font:800 22px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.btn:hover{border-color:var(--g);color:var(--g)}
+.btn.go{background:var(--g);border-color:var(--g);color:#0b0c0b;box-shadow:inset 0 -4px #6fae0c}.btn.go:hover{background:#c4ff63;color:#0b0c0b}
+.g{color:var(--g)}.a{color:var(--a)}.r{color:var(--r)}.d{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://wtassist.net/#software","name":"WT Assist","applicationCategory":"GameApplication","operatingSystem":"macOS 14+ (Apple Silicon M1–M4)","softwareVersion":"1.0.12","description":"External, read-only ESP and aim-control overlay for War Thunder Ground Battles on Apple Silicon Macs.","url":"https://wtassist.net/","image":"https://wtassist.net/assets/og.jpg","offers":[{"@type":"Offer","name":"Monthly","price":"19.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-monthly","availability":"https://schema.org/InStock","description":"30 days of access."},{"@type":"Offer","name":"Yearly","price":"89.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-yearly","availability":"https://schema.org/InStock","description":"365 days of access. Best value."},{"@type":"Offer","name":"Lifetime","price":"179.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-lifetime","availability":"https://schema.org/InStock","description":"One payment, no expiry."}]},{"@type":"FAQPage","@id":"https://wtassist.net/#faq","mainEntity":[{"@type":"Question","name":"What is WT Assist?","acceptedAnswer":{"@type":"Answer","text":"WT Assist is a macOS ESP and aim-control overlay for War Thunder Ground Battles, built for Apple Silicon. It shows every enemy in 3D (unspotted included), solves drop and lead for your loaded shell, checks terrain line of sight on 164 maps and can hold the lock and fire with optional RAGE fire control."}},{"@type":"Question","name":"Which Macs and game versions are supported?","acceptedAnswer":{"@type":"Answer","text":"macOS 14 or newer on Apple Silicon (M1–M4). War Thunder Ground Battles through Steam or the standalone launcher, Realistic or Arcade. Windowed and fullscreen both work. No Windows, Linux or Intel build."}},{"@type":"Question","name":"Can I get banned?","acceptedAnswer":{"@type":"Answer","text":"Any third-party tool carries risk, and nobody can promise otherwise. WT Assist reads from outside: writes nothing, injects nothing, hooks nothing, uses normal macOS mouse events. Use it at your own risk."}},{"@type":"Question","name":"How does the license work?","acceptedAnswer":{"@type":"Answer","text":"One key, one Mac, bound at first registration. Reinstalling is fine. Moving Macs? Support resets the device once, free, then you log in again through the launcher."}},{"@type":"Question","name":"Is there a free version?","acceptedAnswer":{"@type":"Answer","text":"No free tier and no cut-down demo. Every plan ships the whole system. 24-hour trial keys are on request in the forum."}},{"@type":"Question","name":"What happens when a plan ends?","acceptedAnswer":{"@type":"Answer","text":"Monthly and yearly simply lapse. Your account and settings stay; apply a new key to the same account and remaining time stacks. Lifetime does not expire."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://wtassist.net/#software","name":"WT Assist","url":"https://wtassist.net/","description":"External, read-only ESP, shell ballistics and fire-control overlay for War Thunder ground battles on macOS.","applicationCategory":"GameApplication","operatingSystem":"macOS 14 or later, Apple Silicon M1–M4","image":"https://wtassist.net/assets/og.jpg","offers":[{"@type":"Offer","name":"Monthly","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://simcolabs.gumroad.com/l/wt-assist-monthly","description":"30 days, cancel anytime"},{"@type":"Offer","name":"Yearly","price":"89.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://simcolabs.gumroad.com/l/wt-assist-yearly","description":"365 days, $7.50 per month, save 62%"},{"@type":"Offer","name":"Lifetime","price":"179.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://simcolabs.gumroad.com/l/wt-assist-lifetime","description":"One payment, no expiry"}]},{"@type":"FAQPage","@id":"https://wtassist.net/#faq","mainEntity":[{"@type":"Question","name":"What does \"undetected\" mean here?","acceptedAnswer":{"@type":"Answer","text":"WT Assist is external and read-only: it reads the game from outside, with no injection, hooks or writes to the game. That keeps the risk low, not zero. Current build status is on the status page (https://wtassist.net/status.html)."}},{"@type":"Question","name":"Which Macs are supported?","acceptedAnswer":{"@type":"Answer","text":"macOS 14 or later on Apple Silicon (M1–M4), War Thunder via Steam or standalone, and Python 3.10+ for the one-time dependency setup. The setup guide (https://wtassist.net/guide.html) covers the details."}},{"@type":"Question","name":"How do I get my licence key?","acceptedAnswer":{"@type":"Answer","text":"It arrives instantly on your Gumroad receipt and in your Gumroad library. Open WT Assist.app and choose Register to activate it."}},{"@type":"Question","name":"Can I move my key to another Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes. A key covers one Mac at a time; free device resets are handled in the forum (https://wtassist.net/forum.html)."}},{"@type":"Question","name":"What happens when my plan ends?","acceptedAnswer":{"@type":"Answer","text":"The key expires. Renew or choose lifetime if you want to keep going. There is no auto-renewal."}},{"@type":"Question","name":"Do you offer refunds or trials?","acceptedAnswer":{"@type":"Answer","text":"There is no free tier. 24-hour trial keys are available on request in the forum (https://wtassist.net/forum.html), and refunds are available within 24 hours if WT Assist cannot run on your Mac."}}]}]}
 </script>
 </head>
 <body>
 
-<header class="wrap top">
-  <a class="brand" href="#top"><span class="o" aria-hidden="true">&gt;</span>wtassist</a>
-  <nav aria-label="Main"><a href="#features">what it does</a><a href="#setup">how it works</a><a href="#pricing">pricing</a><a href="guide.html">guide</a><a href="forum.html">forum</a><a href="status.html">status</a><a href="#faq">faq</a><a class="cta-link" href="#pricing">get access</a></nav>
-</header>
+<style>
+.tick{overflow:hidden;background:var(--g);color:#0b0c0b;font-weight:700;white-space:nowrap;border-bottom:1px solid #000}
+.tick a{display:block;color:inherit}.tick a:hover{color:inherit}
+.tick div{display:inline-flex;animation:tk 48s linear infinite}
+.tick:hover div{animation-play-state:paused}
+.tick span{padding:5px 28px}
+@keyframes tk{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:9;background:#0f110f;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:stretch;min-height:52px}
+.logo{display:flex;align-items:center;gap:10px;font:800 28px/1 var(--disp);color:#fff;margin-right:22px;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+nav{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+nav a{display:flex;align-items:center;padding:0 15px;border-left:1px solid var(--line);white-space:nowrap}
+nav a:last-child{border-right:1px solid var(--line)}
+nav a:hover{background:var(--p2)}
+.me{display:flex;align-items:center;padding-left:16px;color:var(--dim);white-space:nowrap}
+@media(max-width:1140px){.me{display:none}}
+@media(max-width:600px){header .w{flex-wrap:wrap}.logo{height:48px}nav{flex:0 0 calc(100% + 32px);margin-inline:-16px;border-top:1px solid var(--line)}nav a{flex:1 0 auto;justify-content:center;height:44px;padding:0 11px;font-size:13px}nav a:first-child{border-left:0}html{scroll-padding-top:104px}}
+</style>
+<div class="tick"><a href="status.html" aria-label="Status: undetected, build 1.0.12, updated today"><div aria-hidden="true" id="tk"><span>STATUS: UNDETECTED · BUILD 1.0.12 · UPDATED TODAY</span><span>PRIVATE CUSTOMERS' LOUNGE · OPENS WITH YOUR LICENCE KEY · FREE TOOLS: HOLDOVER / SHELLS / RANGFINDER</span></div></a></div>
+<header><div class="w">
+<a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M1 10V1h9M24 1h9v9M33 24v9h-9M10 33H1v-9" fill="none" stroke="#f4b41a" stroke-width="2"/><path d="M6 10l4 14 3.500-9 3.500 9 4-14M18 10h11M24.500 10v14" fill="none" stroke="#a8ff1e" stroke-width="3"/></svg>WT ASSIST</a>
+<nav aria-label="Main"><a href="forum.html">Threads</a><a href="#boards">Boards</a><a href="#screens">Screens</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="guide.html">Guide</a><a href="status.html">Status</a><a href="holdover.html">Tools</a></nav>
+<a class="me" href="forum.html">Browsing as guest — log in on the forum</a>
+</div></header>
 
-<main id="top">
+<style>
+.hero{position:relative;border-bottom:1px solid var(--line);background:radial-gradient(70% 90% at 78% 40%,#26321599,#0000 70%),repeating-linear-gradient(90deg,#ffffff06 0 1px,#0000 1px 44px),repeating-linear-gradient(0deg,#ffffff06 0 1px,#0000 1px 44px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:36px;align-items:center;padding-block:38px 42px}
+h1{font:800 clamp(92px,11.4vw,164px)/.76 var(--disp);text-transform:uppercase;color:#fff;letter-spacing:-.01em;margin:0 0 26px -4px}
+h1 b{display:block;font-weight:800;color:#0000;-webkit-text-stroke:2px var(--g)}
+.tag{font:600 27px/1.12 var(--disp);color:#fff;margin-bottom:12px}
+.hero p.d{max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
+.app{border:1px solid var(--hi);background:#0a0b0a;box-shadow:0 0 0 4px #000,0 24px 60px #000c}
+.app .bar{min-height:34px;font-weight:700}
+.app .bar i{width:11px;height:11px;border:1px solid var(--a);background:var(--a)}
+.app .bar i+i{background:none;margin-left:-8px}
+.view{display:grid;grid-template-columns:minmax(0,1fr) 196px}
+canvas{display:block;width:100%;height:clamp(300px,33vw,438px)}
+.menu{border-left:1px solid var(--line);background:var(--p);padding:12px;display:flex;flex-direction:column;gap:2px}
+.menu strong{font:800 21px/1 var(--disp);color:var(--a);text-transform:uppercase;margin-bottom:6px}
+.menu label{display:flex;align-items:center;gap:10px;min-height:34px;cursor:pointer}
+.menu label:hover{color:var(--g)}
+.menu input[type=checkbox]{appearance:none;width:16px;height:16px;margin:0;border:1px solid var(--hi);background:#000;flex:none}
+.menu input:checked{background:var(--g);box-shadow:inset 0 0 0 3px #000;border-color:var(--g)}
+.menu .fov{display:block;border-top:1px solid var(--line);margin-top:auto;padding-top:10px}
+.menu output{float:right;color:var(--g)}
+input[type=range]{appearance:none;width:100%;height:28px;background:none;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:#000;border:1px solid var(--hi)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:20px;margin-top:-7px;background:var(--a);border:1px solid #000}
+input[type=range]::-moz-range-track{height:8px;background:#000;border:1px solid var(--hi)}
+input[type=range]::-moz-range-thumb{width:12px;height:20px;border-radius:0;background:var(--a)}
+.key{display:flex;flex-wrap:wrap;gap:2px 20px;padding:7px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+@media(max-width:960px){.hero .w{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:28px}h1{font-size:clamp(84px,25vw,190px)}h1 b{display:inline}}
+@media(max-width:600px){h1 b{display:block}h1{margin-bottom:20px}.cta .btn{flex:1 1 140px;padding:0 10px}.view{grid-template-columns:minmax(0,1fr)}canvas{height:270px}.menu{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.menu strong,.menu .fov{grid-column:1/-1}.menu label{min-height:44px}}
+</style>
+<section class="hero" id="top"><div class="w">
+<div>
+<h1>WT <b>Assist</b></h1>
+<p class="tag">ESP, shell ballistics and fire control for War Thunder ground battles on macOS.</p>
+<p class="d">Every enemy boxed in 3D, drop and lead solved for the shell you have loaded, terrain line of sight on 164 maps, optional RAGE fire control. External and read-only: nothing is injected, hooked or written to the game.</p>
+<div class="cta"><a class="btn go" href="#pricing">Get access</a><a class="btn" href="forum.html">Enter forum</a></div>
+<p class="d" style="font-size:13px">macOS 14+ · Apple Silicon M1–M4 · War Thunder via Steam or standalone · 37–40 Hz overlay loop</p>
+</div>
+<div class="app">
+<div class="bar"><i></i><i></i>wt_assist.exe<span>overlay preview</span></div>
+<div class="view"><canvas id="cv" role="img" aria-label="Wireframe training range with bot figures, outlined by the overlay"></canvas>
+<div class="menu"><strong>Visuals</strong>
+<label><input type="checkbox" id="o-box" checked>Boxes</label>
+<label><input type="checkbox" id="o-bone" checked>Skeleton</label>
+<label><input type="checkbox" id="o-hp" checked>Health</label>
+<label><input type="checkbox" id="o-name" checked>Name, range</label>
+<label><input type="checkbox" id="o-line">Snaplines</label>
+<label><input type="checkbox" id="o-radar" checked>Radar</label>
+<label class="fov" for="o-fov">FOV <output id="fovv" for="o-fov">80</output><input type="range" id="o-fov" min="55" max="110" value="80"></label>
+</div></div>
+<div class="key"><span class="g">Green: in the open</span><span class="a">Amber: behind cover</span></div>
+</div>
+</div></section>
 
-<section class="wrap hero" aria-labelledby="h1">
-  <div class="win">
-    <div class="bar"><span>wtassist — War Thunder on macOS</span><span>macOS 14+ · Apple Silicon</span></div>
-    <div class="panes">
-      <div class="say">
-        <p class="cmd"><span class="o">$</span> wtassist --about</p>
-        <h1 id="h1">See them first.<br>Keep the lock.<span class="cur" aria-hidden="true"></span></h1>
-        <p class="what">macOS ESP and aim-control overlay for War Thunder Ground Battles. Built for Apple Silicon.</p>
-        <p class="also">Every enemy boxed in 3D, unspotted included. Drop, lead and terrain line of sight solved for the shell you have loaded. Optional RAGE fire control. Read-only: nothing is written to the game.</p>
-        <div class="cta"><a class="btn main" href="#pricing">Get access</a><a class="btn" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher</a></div>
-        <p class="prices"><span class="o">$</span> <span class="nb">Monthly $19.99</span> · <span class="nb">Yearly $89.99 <b>(best value)</b></span> · <span class="nb">Lifetime $179.99</span> · <span class="nb"><a href="#pricing">compare plans</a></span></p>
-      </div>
-      <pre class="log"><code style="font:inherit"><span class="o">$</span> wtassist status
-overlay 38 Hz · camera 250 Hz
-164 maps · license ok
+<style>
+.stats{border-bottom:1px solid var(--line);background:#000}
+.stats .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-inline:1px solid var(--line)}
+.stats .w>div{padding:14px 18px 12px;border-left:1px solid var(--line)}.stats .w>div:first-child{border-left:0}
+.stats b{display:block;font:800 clamp(38px,4.6vw,60px)/.9 var(--disp);color:var(--a);font-variant-numeric:tabular-nums}
+.stats .w>div:last-child b{color:var(--g)}
+@media(max-width:600px){.stats .w{grid-template-columns:1fr 1fr}.stats .w>div{padding:12px 14px}.stats .w>div:nth-child(3){border-left:0}.stats .w>div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section class="stats" aria-label="Forum statistics and current build"><div class="w">
+<div><b id="s-m">4</b>members</div><div><b id="s-t">24</b>threads</div><div><b id="s-p">64</b>posts</div><div><b id="s-b">1.0.12</b>current build</div>
+</div></section>
 
-<span class="o">$</span> wtassist shot
-T-72B 3BK18M 905 m/s · 620 m
-drop +2.4 m · lead 0.8 m · CLEAR
-
-<span class="o">$</span> wtassist --rage
-hold aim · lock T-72B · gate 0.55 m
-<span class="d">shot sent</span>
-
-You still have to aim the first one.</code></pre>
-    </div>
-    <div class="stat"><span>[0] wtassist*</span><span>v1.0.12 · exit 0</span></div>
-  </div>
-  <ul class="trust" aria-label="What every purchase includes">
-    <li class="status-chip"><a href="status.html"><span class="dot" aria-hidden="true"></span>STATUS: UNDETECTED · v1.0.12 · updated 29 Dec 2026 →</a></li>
-    <li>Instant license key via Gumroad</li>
-    <li>1 Mac per key</li>
-    <li>Free device reset</li>
-    <li>Updates via launcher</li>
-    <li>Private customers' forum (Insider Lounge) — included</li>
-    <li>24-hour trial keys on request</li>
-  </ul>
-  <p class="prices"><span class="o">$</span> free tools: <a href="holdover.html">holdover</a> · <a href="shells.html">shells</a><a href="arcade.html">arcade</a> · <a href="arcade.html">arcade</a></p>
+<style>
+.hub{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:16px;padding-block:16px}
+.col{display:grid;gap:16px;align-content:start}
+.tools{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);background:#0e100e}
+.tools button{min-height:44px;padding:0 14px;border:0;border-right:1px solid var(--line);background:none;color:var(--dim)}
+.tools button:hover{color:var(--g)}
+.tools button[aria-pressed=true]{color:#0b0c0b;background:var(--a);font-weight:700}
+.tools input,.say input{flex:1 1 180px;min-height:44px;padding:0 12px;border:0;background:none;font-size:16px}
+.tools input::placeholder,.say input::placeholder{color:var(--dim)}
+.th{display:grid;grid-template-columns:82px minmax(0,1fr) 62px 72px 152px;gap:0 12px;align-items:center;width:100%;padding:7px 12px;border:0;border-bottom:1px solid #23271f;background:none;text-align:left}
+#tl li:nth-child(even) .th{background:#171a16}
+a.th:hover{background:#20251c!important}a.th:hover .tt{color:var(--g)}
+.th.hd{color:var(--dim);font-size:13px;background:#0e100e}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.tt{display:block;font-weight:700;color:#f0f3ea;overflow-wrap:anywhere}
+.by{display:block;color:var(--dim);font-size:13px}
+.lbl{font-weight:700;white-space:nowrap}
+.pin{color:var(--a);font-size:13px;font-weight:400}
+.pre{padding:12px 14px 14px 106px;border-bottom:1px solid var(--line);border-left:0;background:#000;color:var(--ink);max-width:none}
+.pre p{max-width:72ch}
+.none{padding:22px 12px;color:var(--dim)}
+.bd{display:grid;grid-template-columns:30px minmax(0,1fr) 74px 84px minmax(0,220px);gap:0 12px;align-items:center;padding:10px 12px;border-bottom:1px solid #23271f}
+a.bd:hover{background:#20251c}
+.bd:last-child{border-bottom:0}.bd svg{width:26px;height:26px}
+.bd strong{font:800 21px/1.1 var(--disp);color:#fff;letter-spacing:.01em}
+.last{font-size:13px;color:var(--dim)}.last em{display:block;font-style:normal;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th .last{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th .l{padding-left:12px;border-left:1px solid #23271f}
+.row{display:flex;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px solid #23271f}
+.row:last-child{border:0}.row>span:last-child{margin-left:auto;text-align:right;font-size:13px}
+.av{width:32px;height:32px;flex:none;border:1px solid var(--hi);image-rendering:pixelated}
+.row small{display:block;font-size:13px;color:var(--dim)}
+.led{width:8px;height:8px;background:var(--g);flex:none;box-shadow:0 0 8px var(--g)}.led.a{background:var(--a);box-shadow:none}.led.r{background:var(--r);box-shadow:none}
+#sb{height:236px;overflow-y:auto;padding:8px 12px;font-size:13px;background:#0a0b0a;scrollbar-color:var(--hi) #0000}
+#sb li{padding:2px 0;overflow-wrap:anywhere}
+.say{display:flex;border-top:1px solid var(--line)}.say button{min-width:64px;border:0;border-left:1px solid var(--line);background:var(--p2);color:var(--g);font-weight:700}
+.clrow{padding:7px 12px;border-bottom:1px solid #23271f;font-size:13px}
+.clrow:last-child{border-bottom:0}.clrow p{margin-top:2px}.clrow .d{font-size:12px}
+@media(max-width:1060px){.hub{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.tw{font-style:normal}
+@media(max-width:760px){.tw{display:none}.th .rp::after{content:" replies";display:block;color:var(--dim);font-size:13px}.th{grid-template-columns:minmax(0,1fr) 64px}.th .lbl{grid-column:1/-1}.th .v,.th .l,.th.hd{display:none}.pre{padding-left:14px}.bd{grid-template-columns:30px minmax(0,1fr) 78px}.bd .t,.bd .last{display:none}}
+@media(max-width:600px){.side{grid-template-columns:minmax(0,1fr)}.tools button{flex:1;padding:0 6px}.tools input{flex:1 0 100%;border-top:1px solid var(--line)}.bar span{font-size:13px}}
+</style>
+<main class="w hub">
+<div class="col">
+<section class="panel" id="threads">
+<div class="bar"><h2>Latest threads</h2><span id="tc"></span></div>
+<div class="tools"><button data-f="" aria-pressed="true">All</button><button data-f="Release" aria-pressed="false">Release</button><button data-f="Guide" aria-pressed="false">Guide</button><button data-f="Help" aria-pressed="false">Help</button><input id="q" type="search" placeholder="Filter by title or author" aria-label="Filter threads by title or author"></div>
+<div class="th hd"><span>Tag</span><span>Thread</span><span class="n">Replies</span><span class="n v">Views</span><span class="l">Last post</span></div>
+<ul id="tl"></ul>
 </section>
-
-<section class="wrap" id="views">
-  <span id="captures" class="anchor" aria-hidden="true"></span>
-  <h2>wtassist --captures</h2>
-  <p class="lede">Unfiltered captures from War Thunder Ground Battles. Every contact boxed in 3D with name, range, reload and breech timers. The drop, the lead and the line, drawn where you aim.</p>
-  <div class="shots">
-    <figure>
-      <div class="shot"><div class="bar"><span>capture_01.jpg</span><span>1720x720</span></div><img src="assets/esp_battle.jpg" width="1720" height="720" alt="War Thunder ground battle with the WT Assist overlay: enemy vehicles boxed in 3D with names, ranges, reload and breech timers, radar and minimap markers." loading="lazy" decoding="async"></div>
-      <figcaption>Ground battle. Every contact boxed: name, range, reload, breech.</figcaption>
-    </figure>
-    <div class="pair">
-      <figure>
-        <div class="shot"><div class="bar"><span>capture_02.jpg</span><span>1720x720</span></div><img src="assets/esp_third.jpg" width="1720" height="720" alt="Third-person view in War Thunder with WT Assist: RAGE held, yellow RAGE ring and lock bracket on a PzH 2000, enemy tanks labelled with range and reload timers, SHOT CLEAR on the status line, radar and minimap markers." loading="lazy" decoding="async"></div>
-        <figcaption>Third person. RAGE held, lock bracket on the target, SHOT CLEAR, markers on radar and minimap.</figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><div class="bar"><span>capture_03.jpg</span><span>1720x720</span></div><img src="assets/scope.jpg" width="1720" height="720" alt="Gunner scope view with WT Assist: drop scale and lock bracket on a T-72AV at zoom, every contact boxed with range and reload timers, radar and minimap markers." loading="lazy" decoding="async"></div>
-        <figcaption>Gunner scope. Drop scale and lock bracket at zoom, every contact boxed with timers.</figcaption>
-      </figure>
-    </div>
-  </div>
+<section class="panel" id="boards">
+<div class="bar"><h2>Boards</h2><span><i class="tw">threads / </i>posts</span></div>
+<div id="bl"></div>
 </section>
-
-<section class="wrap" id="features">
-  <span id="systems" class="anchor" aria-hidden="true"></span>
-  <h2>wtassist --help</h2>
-  <p class="lede">Four systems, one job: put the shot on target before the other tank finds you.</p>
-  <dl class="opts">
-    <div><dt>overlay</dt><dd>Every enemy, unspotted included. 3D boxes, range, reload and breech timers. 37–40 Hz, click-through.</dd></div>
-    <div><dt>ballistics</dt><dd>Drop and lead solved for the shell you have loaded. Muzzle velocity comes from the live shell selector.</dd></div>
-    <div><dt>terrain los</dt><dd>Line of sight from 164 maps. Says when a ridge or a vehicle is in the way, before you fire.</dd></div>
-    <div><dt>rage</dt><dd>Optional fire control. Holds the lock, waits for the turret, fires inside 0.55&nbsp;m. Release the aim key to take over.</dd></div>
-  </dl>
-  <p class="sub">Read-only: nothing is written to the game. <kbd>INSERT</kbd> opens the menu, <kbd>F8</kbd> toggles ESP, <kbd>END</kbd> quits. <a href="guide.html#controls" style="color:var(--orange)">All controls</a></p>
-</section>
-
-<section class="wrap" id="setup">
-  <span id="how" class="anchor" aria-hidden="true"></span>
-  <h2>wtassist --how</h2>
-  <p class="lede">From checkout to your first battle in three steps. No config files to edit.</p>
-  <ol class="steps">
-    <li>
-      <p class="step-n"><span class="o">01</span> // buy</p>
-      <h3>Pick a plan, get the key</h3>
-      <p>Choose Monthly, Yearly or Lifetime on Gumroad. Checkout and key delivery are handled by Gumroad: the key is on your receipt and in your library straight away.</p>
-      <a class="step-link" href="#pricing">See plans and prices →</a>
-    </li>
-    <li>
-      <p class="step-n"><span class="o">02</span> // install</p>
-      <h3>Run the installer</h3>
-      <p><a href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download the launcher zip</a> and unzip it. Open Terminal in that folder and run:</p>
-      <code class="cmdline"><span class="o">$</span> bash install.sh https://api.wtassist.net --with-deps</code>
-      <p>It installs the dependencies and puts WT Assist.app on your Desktop.</p>
-    </li>
-    <li>
-      <p class="step-n"><span class="o">03</span> // play</p>
-      <h3>Register and start War Thunder</h3>
-      <p>Open WT Assist.app, choose Register and paste your license key. Start War Thunder and accept the macOS password prompt for the read-only reader.</p>
-      <p><kbd>INSERT</kbd> menu · <kbd>aim key</kbd> hold to lock · <kbd>F8</kbd> ESP on/off · <kbd>END</kbd> quit</p>
-      <a class="step-link" href="guide.html#install">Full install guide →</a>
-    </li>
-  </ol>
-</section>
-
-<section class="wrap" id="pricing">
-  <span id="compare" class="anchor" aria-hidden="true"></span>
-  <h2>wtassist --pricing</h2>
-  <p class="lede">One system, three terms. Every plan includes the complete overlay, and only the length changes. Prices in USD; checkout and instant key delivery by Gumroad.</p>
-  <div class="cards">
-    <article class="card">
-      <h3>monthly</h3>
-      <div>
-        <p class="price">$19.99</p>
-        <p class="term">30 days of access</p>
-        <p class="per">Renews only when you buy another key.</p>
-        <ul class="inc"><li>Full system: ESP, ballistics, 164-map LOS, RAGE, menu</li><li>1 Mac per key, free device reset</li><li>Updates via launcher</li></ul>
-        <a class="btn" href="https://simcolabs.gumroad.com/l/wt-assist-monthly" target="_blank" rel="noopener">Buy monthly</a>
-      </div>
-    </article>
-    <article class="card hi">
-      <h3>yearly <span>★ best value</span></h3>
-      <div>
-        <p class="price">$89.99</p>
-        <p class="term">365 days of access</p>
-        <p class="per">About $7.50 a month. Saves 62% against monthly.</p>
-        <ul class="inc"><li>Full system: ESP, ballistics, 164-map LOS, RAGE, menu</li><li>1 Mac per key, free device reset</li><li>Updates via launcher</li></ul>
-        <a class="btn main" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Buy yearly</a>
-      </div>
-    </article>
-    <article class="card">
-      <h3>lifetime</h3>
-      <div>
-        <p class="price">$179.99</p>
-        <p class="term">One payment, no expiry</p>
-        <p class="per">No renewals, ever. About 9 months of monthly.</p>
-        <ul class="inc"><li>Full system: ESP, ballistics, 164-map LOS, RAGE, menu</li><li>1 Mac per key, free device reset</li><li>Updates via launcher</li></ul>
-        <a class="btn" href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" target="_blank" rel="noopener">Buy lifetime</a>
-      </div>
-    </article>
-  </div>
-  <div class="table-wrap" role="region" aria-label="Plan comparison" tabindex="0">
-    <table class="cmp">
-      <caption>What's included in each plan</caption>
-      <thead><tr><th scope="col"> </th><th scope="col">Monthly</th><th scope="col" class="hi">Yearly · best value</th><th scope="col">Lifetime</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Price (USD)</th><td>$19.99</td><td class="hi">$89.99</td><td>$179.99</td></tr>
-        <tr><th scope="row">Access</th><td>30 days</td><td class="hi">365 days</td><td>No expiry</td></tr>
-        <tr><th scope="row">Cost per month</th><td>$19.99</td><td class="hi">about $7.50</td><td>one payment</td></tr>
-        <tr><th scope="row">Renewal</th><td>manual</td><td class="hi">manual</td><td>none</td></tr>
-        <tr><th scope="row">Full system: ESP, ballistics, 164-map LOS, RAGE, live menu</th><td>included</td><td class="hi">included</td><td>included</td></tr>
-        <tr><th scope="row">Radar, minimap markers and warnings</th><td>included</td><td class="hi">included</td><td>included</td></tr>
-        <tr><th scope="row">License: 1 Mac per key, free device reset</th><td>included</td><td class="hi">included</td><td>included</td></tr>
-        <tr><th scope="row">Updates via launcher</th><td>included</td><td class="hi">included</td><td>included</td></tr>
-        <tr><th scope="row">Private customers' forum (Insider Lounge)</th><td>included</td><td class="hi">included</td><td>included</td></tr>
-        <tr><th scope="row">24-hour trial key on request</th><td>yes</td><td class="hi">yes</td><td>yes</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">All sales are final once a key is delivered, with one safety net: if the launcher cannot run on your Mac and support cannot fix it, a refund is offered within 24 hours. No free version; 24-hour trial keys are on request in <a href="forum.html#/c/support">Support &amp; Bug Reports</a> on the forum.</p>
-</section>
-
-<section class="wrap" id="guarantee">
-  <h2>wtassist --terms</h2>
-  <p class="lede">The small print, in plain text. No auto-renewals, no hidden tiers, no surprise charges.</p>
-  <dl class="opts">
-    <div><dt>instant key</dt><dd>Gumroad delivers the license key on the receipt and in your library as soon as payment clears. Apply it in the launcher under Register.</dd></div>
-    <div><dt>1 mac per key</dt><dd>Bound to your Mac's hardware ID at first registration. Reinstalling is fine. Moving Macs? One free device reset via <a href="forum.html#/c/support">a thread in Support &amp; Bug Reports</a>, then log in again.</dd></div>
-    <div><dt>updates</dt><dd>The launcher checks, downloads and verifies the current build on every start. No reinstall, no manual patches. Latest version: <b>v1.0.12</b>.</dd></div>
-    <div><dt>no free version</dt><dd>No free tier and no cut-down demo: every paid plan is the complete system. 24-hour trial keys are on request in the forum's <a href="forum.html#/c/support">Support &amp; Bug Reports</a> board.</dd></div>
-    <div><dt>refunds</dt><dd>If it does not work on your Mac, write within 24 hours of purchase and you get your money back. No questions asked. Open a thread in Support &amp; Bug Reports with your Mac model, macOS version and the exact error.</dd></div>
-    <div><dt>privacy</dt><dd>No accounts on our servers, no cookies, no ad trackers: just an anonymous page-view count. Your license email is used for support only. Gumroad handles the payment, so the card details never reach us.</dd></div>
-    <div><dt>fair warning</dt><dd>Any third-party tool carries ban risk, and nobody can promise otherwise. WT Assist reads from outside, writes nothing, injects nothing and hooks nothing. Use it at your own risk.</dd></div>
-  </dl>
-</section>
-
-<section class="wrap" id="community">
-  <h2>wtassist --community</h2>
-  <p class="lede">Reports, guides and builds from the forum. Public boards are open to read; posting takes a free account, and The Insider Lounge opens with your licence key.</p>
-  <div class="win strip" id="forum-strip">
-    <div class="bar"><span>wtassist.net/forum.html — latest threads</span><span id="strip-state">loading…</span></div>
-    <div class="in">
-      <ul class="strip-list" id="strip-list" aria-label="Latest public threads">
-        <li><span><span class="tag Release">[Release]</span><a href="forum.html#/c/announcements">WT Assist 1.0.12 release notes</a></span><span class="sm">pinned · wtassist</span></li>
-        <li><span><span class="tag Guide">[Guide]</span><a href="forum.html#/c/announcements">First match checklist</a></span><span class="sm">guide · wtassist</span></li>
-        <li><span><span class="tag Help">[Help]</span><a href="forum.html#/c/support">RAGE not firing? What to check first</a></span><span class="sm">support · wtassist</span></li>
-      </ul>
-      <div class="strip-foot">
-        <p class="cnt" id="strip-counts">Forum members and post counts load with the live feed.</p>
-        <a class="btn main" href="forum.html">Open the forum</a>
-        <a class="btn" href="forum.html#/c/insiders">Customers' lounge</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="faq">
-  <h2>wtassist --faq</h2>
-  <dl class="faq">
-    <div><dt>What is WT Assist?</dt><dd>A macOS ESP and aim-control overlay for War Thunder Ground Battles, built for Apple Silicon. It boxes every enemy in 3D (even unspotted ones in Realistic), solves drop and lead for your loaded shell, checks terrain line of sight, and can hold the lock and fire with optional RAGE fire control. <a href="guide.html#overview">Read the field guide</a>.</dd></div>
-    <div><dt>Which Macs and game versions are supported?</dt><dd>macOS 14 or newer on Apple Silicon (M1–M4). War Thunder Ground Battles through Steam or the standalone launcher, Realistic or Arcade. Windowed and fullscreen both work. No Windows, Linux or Intel build.</dd></div>
-    <div><dt>Can I get banned?</dt><dd>Any third-party tool carries risk, and nobody can promise otherwise. WT Assist reads from outside: writes nothing, injects nothing, hooks nothing, uses normal macOS mouse events. Use it at your own risk.</dd></div>
-    <div><dt>How does the license work?</dt><dd>One key, one Mac, bound at first registration. Reinstalling is fine. Moving Macs? Support resets the device once, free, then you log in again through the launcher.</dd></div>
-    <div><dt>Is there a free version?</dt><dd>No free tier and no cut-down demo. Every plan ships the whole system. 24-hour trial keys are on request via <a href="forum.html#/c/support">the forum</a>.</dd></div>
-    <div><dt>What happens when a plan ends?</dt><dd>Monthly and yearly simply lapse. Your account and settings stay; apply a new key to the same account and remaining time stacks. Lifetime does not expire.</dd></div>
-  </dl>
-  <p class="faq-more">Still unsure? Open the <b>Support</b> chat at the bottom right for instant answers, read the <a href="guide.html">field guide</a>, or <a href="forum.html#/c/support">post in Support &amp; Bug Reports</a> (reply within a day).</p>
-</section>
-
-<section class="wrap" id="start">
-  <div class="win cta-win">
-    <div class="bar"><span>wtassist --start</span><span>instant key via Gumroad</span></div>
-    <div class="cta-in">
-      <div>
-        <h2>Pick a plan. Key in seconds.</h2>
-        <p>Yearly is the best value: $89.99 for 365 days, about $7.50 a month. One Mac per key, free device reset, updates via launcher. 24-hour trial keys on request.</p>
-      </div>
-      <div class="cta-final">
-        <a class="btn main" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Get yearly — $89.99</a>
-        <div class="cta-row">
-          <a class="btn" href="#pricing">Compare plans</a>
-          <a class="btn" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+</div>
+<div class="col side">
+<section class="panel"><div class="bar"><h3>Staff online</h3><span class="g">2 of 4 online</span></div><div id="st"></div></section>
+<section class="panel"><div class="bar"><h3>Module status</h3><span>1.0.12</span></div><div id="ms"></div></section>
+<section class="panel"><div class="bar"><h3>Shoutbox</h3><span>be brief</span></div><ul id="sb" tabindex="0" aria-label="Shoutbox messages"></ul><form class="say" id="sf"><input id="shout" maxlength="120" autocomplete="off" placeholder="Say something" aria-label="Your shout"><button>Send</button></form></section>
+<section class="panel"><div class="bar"><h3>Changelog</h3><span><a href="status.html">full history →</a></span></div><ul id="cl"></ul></section>
+</div>
 </main>
 
-<footer id="changelog"><div class="wrap">
-  <p class="rel"><span class="o">releases</span> <b>v1.0.12</b> latest: faster LOS at 300+ units, missile fire cadence, exact trigger-frame tolerance · <b>v1.0.11</b> projection audit, retina/window-capture safe, exact far boxes · <b>v1.0.10</b> smoothed lead velocity, richer telemetry, wreck fix · <b>v1.0.9</b> spawn-protection RAGE, SAM aiming, terminal skin · <b>v1.0.7</b> reload-aware RAGE, LOCK label, 3D air lead · <b>v1.0.6</b> far labels · <b>v1.0.5</b> loop guard</p>
-  <div class="foot"><span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment. <span class="o">v1.0.12</span></span><nav aria-label="Footer"><a href="#pricing">pricing</a><a href="guide.html">guide</a><a href="holdover.html">calculator</a><a href="forum.html">forum</a><a href="status.html">status</a><a href="shells.html">shells</a><a href="arcade.html">arcade</a><a href="download.html">download</a><a href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">gumroad</a><a href="forum.html#/c/support">support</a></nav></div>
-</div></footer>
+<style>
+.sec{padding-block:26px}
+.ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-bottom:14px}
+.ttl h2{font:800 clamp(40px,5vw,60px)/.95 var(--disp);text-transform:uppercase;color:#fff}
+.shots{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.shot{display:flex;flex-direction:column}.shot:first-child{grid-row:1/3}
+.ph{position:relative;flex:1;min-height:178px;display:grid;place-content:center;justify-items:center;text-align:center;padding:26px;background:linear-gradient(to top right,#0000 calc(50% - 1px),#31362e 50%,#0000 calc(50% + 1px)),linear-gradient(to bottom right,#0000 calc(50% - 1px),#31362e 50%,#0000 calc(50% + 1px)),#0a0b0a}
+.ph.hasimg{display:block;padding:0;aspect-ratio:16/9;min-height:0;overflow:hidden;background:#0a0b0a}
+.ph.hasimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot:first-child .ph{min-height:420px}
+.shot:first-child .ph.hasimg{min-height:0;aspect-ratio:auto}
+.ph::before{content:"";position:absolute;inset:12px;border:1px dashed var(--hi)}
+.ph.hasimg::before{display:none}
+.ph b,.ph span{position:relative;background:#0a0b0a;padding:2px 12px}
+.ph b{font:800 32px/1.05 var(--disp);color:var(--a);text-transform:uppercase}
+.shot p{padding:9px 12px;border-top:1px solid var(--line)}
+@media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}.shot:first-child{grid-row:auto}.shot:first-child .ph{min-height:0}.ph.hasimg{aspect-ratio:16/9}}
+</style>
+<section class="w sec" id="screens">
+<div class="ttl"><h2>Screens</h2><p class="d">Three captures from the live overlay in War Thunder.</p></div>
+<div class="shots">
+<div class="panel shot"><div class="ph hasimg"><img src="assets/esp_battle.jpg" alt="WT Assist overlay in a War Thunder ground battle: every enemy vehicle boxed in 3D with name, range and health, including unspotted vehicles" width="1720" height="720"></div><p>Every enemy boxed — including unspotted vehicles in Realistic</p></div>
+<div class="panel shot"><div class="ph hasimg"><img src="assets/esp_third.jpg" alt="RAGE fire control holding a lock in third-person view, with the lock ring, lead and drop marker on the target" width="1720" height="720"></div><p>RAGE held: lock, lead, drop, fires inside 0.55 m</p></div>
+<div class="panel shot"><div class="ph hasimg"><img src="assets/scope.jpg" alt="Gunner scope view with WT Assist range labels and drop markers scaled for the current zoom" width="1720" height="720"></div><p>Gunner scope: zoom-invariant up to 10.4x</p></div>
+</div></section>
 
-<script src="forum.js" defer></script>
+<style>
+.price{border-block:1px solid var(--line);background:#000}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{display:flex;flex-direction:column;background:var(--p)}
+.card.top{border-color:var(--a);background:#1b1910}
+.card .bar h3{font-size:27px}.card.top .bar{background:var(--a);box-shadow:none}.card.top .bar *{color:#0b0c0b}.card.top .bar span{font-weight:700}
+.amt{padding:18px 16px 14px;border-bottom:1px solid var(--line)}
+.amt b{display:block;font:800 clamp(62px,7vw,92px)/.82 var(--disp);color:#fff;margin-bottom:10px}
+.card.top .amt b{color:var(--a)}
+.card li{display:flex;gap:10px;padding:8px 16px;border-bottom:1px solid #2a2e26}
+.card li::before{content:"+";color:var(--g);font-weight:700}.card li.x{color:var(--dim)}.card li.x::before{content:"-";color:var(--r)}
+.card .btn{margin:auto 16px 16px}.card ul{margin-bottom:16px}
+#buy{margin-top:14px;color:var(--dim);font-size:13px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="price sec" id="pricing"><div class="w">
+<div class="ttl"><h2>Pick a key</h2><p class="d">Same full system on every plan. You only pick how long.</p></div>
+<div class="cards">
+<div class="panel card"><div class="bar"><h3>Monthly</h3><span>30 days</span></div><div class="amt"><b>$19.99</b>30 days, cancel anytime</div><ul><li>Full system: ESP + timers, RAGE fire control, ballistics, 164-map terrain LOS, live menu</li><li>1 Mac per key, free device reset</li><li>Updates via launcher</li><li>Private forum (Insider Lounge) with your key</li><li>24-hour trial keys on request in the forum</li></ul><a class="btn" href="https://simcolabs.gumroad.com/l/wt-assist-monthly" target="_blank" rel="noopener">Get monthly</a></div>
+<div class="panel card top"><div class="bar"><h3>Yearly</h3><span>best pick</span></div><div class="amt"><b>$89.99</b>365 days · $7.50/month · save 62%</div><ul><li>Full system: ESP + timers, RAGE fire control, ballistics, 164-map terrain LOS, live menu</li><li>Best value: 62% cheaper than monthly</li><li>1 Mac per key, free device reset</li><li>Updates via launcher</li><li>Private forum (Insider Lounge) with your key</li></ul><a class="btn go" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Get yearly</a></div>
+<div class="panel card"><div class="bar"><h3>Lifetime</h3><span>no expiry</span></div><div class="amt"><b>$179.99</b>one payment, no expiry</div><ul><li>Full system: ESP + timers, RAGE fire control, ballistics, 164-map terrain LOS, live menu</li><li>One payment, no renewals</li><li>1 Mac per key, free device reset</li><li>Updates via launcher</li><li>Private forum (Insider Lounge) with your key</li></ul><a class="btn" href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" target="_blank" rel="noopener">Get lifetime</a></div>
+</div><p id="buy" role="status">Instant key via Gumroad · secure checkout · USD · one key = one Mac</p></div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:16px 32px}
+details{border-bottom:1px solid var(--line)}details:last-child{border:0}
+summary{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;font-weight:700;color:#f0f3ea;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:"[+]";color:var(--g);flex:none}details[open] summary::before{content:"[-]";color:var(--a)}
+summary:hover{background:var(--p2)}details p{padding:0 14px 16px 50px;max-width:76ch}details p a{color:var(--g);text-decoration:underline;text-underline-offset:2px}
+footer{border-top:1px solid var(--line);background:#000;padding-block:26px;margin-top:10px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:24px}
+.ft h3{font:800 21px/1 var(--disp);color:var(--a);text-transform:uppercase;margin-bottom:6px}
+.ft li a,.ft li{display:block;padding:3px 0}
+.end{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 24px;font-size:13px;color:var(--dim)}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}details p{padding-left:14px}.ft li a{padding:10px 0}footer{padding-bottom:76px}}
+</style>
+<section class="w sec faq" id="faq">
+<div class="ttl" style="display:block"><h2>Read before you post</h2><p class="d" style="margin-top:10px">Asking any of these in Help gets you a link back here.</p></div>
+<div class="panel">
+<details open><summary>What does "undetected" mean here?</summary><p>WT Assist is external and read-only: it reads the game from outside, with no injection, hooks or writes to the game. That keeps the risk low, not zero. Current build status is on the <a href="status.html">status page</a>.</p></details>
+<details><summary>Which Macs are supported?</summary><p>macOS 14 or later on Apple Silicon (M1–M4), War Thunder via Steam or standalone, and Python 3.10+ for the one-time dependency setup. The <a href="guide.html">setup guide</a> covers the details.</p></details>
+<details><summary>How do I get my licence key?</summary><p>It arrives instantly on your Gumroad receipt and in your Gumroad library. Open WT Assist.app and choose Register to activate it.</p></details>
+<details><summary>Can I move my key to another Mac?</summary><p>Yes. A key covers one Mac at a time; free device resets are handled in the <a href="forum.html#/c/support">forum</a>.</p></details>
+<details><summary>What happens when my plan ends?</summary><p>The key expires. Renew or choose lifetime if you want to keep going. There is no auto-renewal.</p></details>
+<details><summary>Do you offer refunds or trials?</summary><p>There is no free tier. 24-hour trial keys are available on request in the <a href="forum.html">forum</a>, and refunds are available within 24 hours if WT Assist cannot run on your Mac.</p></details>
+</div></section>
+
+<footer><div class="w"><div class="ft">
+<div><a class="logo" href="#top">WT ASSIST</a><p class="d" style="max-width:44ch;margin-top:8px">WT Assist — ESP and fire control for War Thunder ground battles on macOS. Read-only, external, built for Apple Silicon.</p></div>
+<div><h3>Forum</h3><ul><li><a href="forum.html">Forum</a></li><li><a href="forum.html">Latest threads</a></li><li><a href="forum.html">All boards</a></li><li><a href="status.html">Status</a></li></ul></div>
+<div><h3>Product</h3><ul><li><a href="download.html">Download</a></li><li><a href="guide.html">Guide</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#screens">Screens</a></li></ul></div>
+<div><h3>Free tools</h3><ul><li><a href="holdover.html">Holdover calculator</a></li><li><a href="shells.html">Shells reference</a></li><li><a href="arcade.html">Rangefinder game</a></li><li><a href="status.html">Status</a></li></ul></div>
+<div><h3>House rules</h3><ul class="d"><li>No key sharing</li><li>Bug reports with build number</li><li>Keep it civil</li></ul></div>
+</div><div class="end"><span>WT Assist · build 1.0.12 · © 2026 · not affiliated with Gaijin Entertainment · War Thunder is a trademark of Gaijin Entertainment.</span></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('en-US'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('tk').innerHTML=$('tk').innerHTML.repeat(12);
+
+/* threads */
+const C={Release:'g',Guide:'a',Help:'r',General:'d'};
+const T=[
+ {id:1,tag:'Release',title:'[Release] WT Assist 1.0.12',author:'wtassist',replies:1,views:48,last:'2m ago',by:'ren',pin:true},
+ {id:44,tag:'Release',title:'[Release] Free tools: shells reference + status page',author:'wtassist',replies:2,views:5,last:'5m ago',by:'ren'},
+ {id:48,tag:'Release',title:'[Status] Build 1.0.12 verified on War Thunder 2.53.0.47',author:'wtassist',replies:2,views:5,last:'6m ago',by:'brick'},
+ {id:45,tag:'Guide',title:'[Guide] Reading the LOCK label: range, flight time, drop, lead',author:'ren',replies:2,views:33,last:'7m ago',by:'wtassist'},
+ {id:51,tag:'Guide',title:'[Guide] Install in 60 seconds',author:'wtassist',replies:1,views:8,last:'2m ago',by:'kestrel'},
+ {id:46,tag:'Help',title:'[Help] Does RAGE work in Arcade battles?',author:'brick',replies:2,views:7,last:'6m ago',by:'wtassist'},
+ {id:50,tag:'Guide',title:'[Guide] What SHOT CLEAR and SHOT BLOCKED mean',author:'wtassist',replies:1,views:6,last:'7m ago',by:'kestrel'},
+ {id:47,tag:'General',title:'What are you grinding this week?',author:'kestrel',replies:2,views:12,last:'6m ago',by:'ren'}];
+let f='';
+const draw=()=>{const q=$('q').value.trim().toLowerCase();
+ const v=T.filter(t=>(!f||t.tag===f)&&(!q||(t.title+' '+t.author).toLowerCase().includes(q)));
+ $('tc').textContent=v.length+' shown';
+ $('tl').innerHTML=v.map(t=>`<li><a class="th tag-${t.tag.toLowerCase()}" data-tag="${t.tag}" href="forum.html#/t/${t.id}"><span class="lbl ${C[t.tag]}">[${t.tag}]</span><span><span class="tt">${esc(t.title)}</span><span class="by">${t.pin?'<span class="pin">pinned, </span>':''}by ${esc(t.author)}</span></span><span class="n a rp">${fmt(t.replies)}</span><span class="n v d">${fmt(t.views)}</span><span class="l last">${t.last} · ${esc(t.by)}</span></a></li>`).join('')||'<li class="none">No thread matches. Clear the filter or try another word.</li>'};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('q').oninput=draw;
+draw();
+
+/* boards */
+const I=['M4 10v6h5l9 5V5l-9 5z','M13 3v13M7 11l6 6 6-6M4 22h18','M5 4h13l3 3v15H5zM9 11h8M9 15h8','M9 9a4 4 0 1 1 5 4c-1 .5-1 1-1 3M13 20v1','M4 7h18M4 13h18M4 19h18M9 5v4M17 11v4M11 17v4','M4 5h18v12H12l-5 5v-5H4z'];
+const B=[
+ {slug:'announcements',name:'Announcements',desc:'Releases, updates and status notes from staff',threads:6,posts:14,last:'[Guide] Install in 60 seconds',meta:'2m ago · kestrel'},
+ {slug:'support',name:'Support & Bug Reports',desc:'Report a bug with your Mac, macOS version and build',threads:5,posts:16,last:'[Help] Does RAGE work in Arcade battles?',meta:'6m ago · wtassist'},
+ {slug:'guides',name:'Guides & Tips',desc:'Setups, aim points, shell choices and map tricks',threads:6,posts:13,last:'[Guide] Reading the LOCK label: range, flight time, drop, lead',meta:'7m ago · wtassist'},
+ {slug:'general',name:'General',desc:'Anything War Thunder, tanks and gunnery',threads:3,posts:11,last:'What are you grinding this week?',meta:'6m ago · ren'},
+ {slug:'insiders',name:'The Insider Lounge',desc:'Customers only · private · licence key',threads:4,posts:10,last:'—',meta:'opens with your key'}];
+const boards=()=>$('bl').innerHTML=B.map((b,i)=>`<a class="bd" href="forum.html#/c/${b.slug}"><svg viewBox="0 0 26 26" fill="none" stroke="${i?'#a8ff1e':'#f4b41a'}" stroke-width="2" aria-hidden="true"><path d="${I[i]}"/></svg><div><strong>${b.name}</strong><span class="by">${b.desc}</span></div><span class="n t">${fmt(b.threads)}</span><span class="n a">${fmt(b.posts)}</span><div class="last"><em>${esc(b.last)}</em>${b.meta}</div></a>`).join('');
+boards();
+
+/* sidebar */
+const av=s=>{let h=7;for(const c of s)h=h*31+c.charCodeAt(0)>>>0;const k=['#a8ff1e','#f4b41a','#ff6a4a','#dce1d5'][h%4];let r='';for(let y=0;y<6;y++)for(let x=0;x<3;x++){h=h*1103515245+12345>>>0;if(h>>16&1)r+=`<path d="M${x+1} ${y+1}h1v1h-1zM${6-x} ${y+1}h1v1h-1z"/>`}return`<svg class="av" viewBox="0 0 8 8" fill="${k}" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h8v8H0z" fill="#000"/>${r}</svg>`};
+$('st').innerHTML=[['wtassist','Admin, core dev','g','in Releases'],['ren','Moderator, guides editor','a','writing'],['kestrel','Member','','reading'],['brick','Member','','reading']].map(s=>`<div class="row">${av(s[0])}<div><b class="${s[2]}">${s[0]}</b><small>${s[1]}</small></div><span class="d">${s[3]}</span></div>`).join('');
+$('ms').innerHTML=['Overlay','ESP + timers','Ballistics','Terrain LOS','RAGE fire control','Shell profile'].map(m=>`<div class="row"><i class="led"></i><b>${m}</b><span class="g">ready</span></div>`).join('');
+$('cl').innerHTML=[['g','v1.0.12','faster 300+ unit lobbies, missile fire cadence, exact trigger-frame tolerance, cleaner far labels'],['a','v1.0.11','projection audit, retina/window-capture safe, tiny far boxes'],['a','v1.0.10','smoothed lead velocity, telemetry v2, wreck fix, air aim point'],['a','v1.0.7','reload-aware RAGE, LOCK label, 3D air lead'],['a','v1.0.5','loop crash guard']].map(c=>`<li class="clrow"><b class="${c[0]}">${c[1]}</b> <span class="d">· 29 Dec 2026</span><p>${c[2]}</p></li>`).join('');
+const S=[['wtassist','1.0.12 is out — faster lobbies, missile cadence fixed.'],['ren','LOCK label guide is up in Guides & Tips.'],['kestrel','shells table is handy for HEAT vs APFSDS.'],['brick','anyone tried RAGE in Arcade?'],['ren','support thread is open if it misbehaves.']];
+const shout=([n,m],me)=>{const l=document.createElement('li'),b=document.createElement('b');b.className=me?'a':'g';b.textContent=n+': ';l.append(b,m);$('sb').append(l);while($('sb').children.length>60)$('sb').firstChild.remove();$('sb').scrollTop=1e6};
+S.forEach(s=>shout(s));
+$('sf').onsubmit=e=>{e.preventDefault();const m=$('shout').value.trim();if(m){shout(['guest',m],1);$('shout').value=''}};
+
+/* live numbers (static values above are the fallback) */
+const live=()=>fetch('https://api.wtassist.net/forum/home').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.stats)return;$('s-m').textContent=fmt(d.stats.members);$('s-t').textContent=fmt(d.stats.threads);$('s-p').textContent=fmt(d.stats.posts);(d.categories||[]).forEach(c=>{const b=B.find(x=>x.slug===c.slug);if(b){b.threads=c.threads;b.posts=c.posts}});boards()}).catch(()=>{});
+live();setInterval(live,60000);
+
+/* overlay scene */
+const cv=$('cv'),x=cv.getContext('2d');let W=0,H=0,t=2,vis=true,last=0;
+const box=[[-3.5,6.6,1.7,1.35,1.5],[3.1,6.8,2,1.25,1.3],[-1.6,13,2.2,1.7,1.5],[6,13,2,2.8,2],[-7.5,13,2.4,2.8,2.4],[2.6,20,3,1.4,1.5],[-4,21,2.500,2.2,2]];
+const bots=[['bot_ash',-.7,5.6,.45,.5,82,0],['bot_rook',2.9,8.6,.7,.35,46,2],['bot_fen',-3.7,8.6,.6,.4,100,4],['bot_moss',1.3,15,.5,.3,64,1],['bot_quill',9.4,17.5,.6,.4,23,3]];
+let yaw=0,F=1;
+const cam=(X,Y,Z)=>{const c=Math.cos(yaw),s=Math.sin(yaw);return[X*c-Z*s,Y-1.65,X*s+Z*c]};
+const pj=p=>[W/2+p[0]*F/p[2],H*.5-p[1]*F/p[2]];
+const mix=(a,b,k)=>`rgb(${a.map((v,i)=>v+(b[i]-v)*k|0)})`,fog=z=>Math.min(1,Math.max(0,(z-5)/26));
+const seg=(a,b)=>{const N=.4;if(a[2]<N&&b[2]<N)return;if(a[2]<N||b[2]<N){const k=(N-a[2])/(b[2]-a[2]),m=a.map((v,i)=>v+(b[i]-v)*k);if(a[2]<N)a=m;else b=m}const p=pj(a),q=pj(b);x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke()};
+const crate=([X,Z,w,h,d])=>{const a=X-w/2,b=X+w/2,c=Z-d/2,e=Z+d/2,v=[[a,0,c],[b,0,c],[b,0,e],[a,0,e],[a,h,c],[b,h,c],[b,h,e],[a,h,e]].map(p=>cam(...p));
+ [[[2,3,7,6],[20,23,19]],[[0,3,7,4],[34,39,30]],[[1,2,6,5],[34,39,30]],[[4,5,6,7],[66,74,56]],[[0,1,5,4],[48,54,42]]].map(([q,k])=>({q,k,z:q.reduce((s,i)=>s+Math.hypot(...v[i]),0)})).sort((m,n)=>n.z-m.z).forEach(({q,k})=>{const z=v[q[0]][2];x.beginPath();q.forEach((i,j)=>x[j?'lineTo':'moveTo'](...pj(v[i])));x.closePath();x.fillStyle=mix(k,[17,20,15],fog(z));x.fill();x.strokeStyle=mix([104,116,88],[26,30,23],fog(z));x.lineWidth=1;x.stroke()})};
+const pose=b=>{const u=t*b[4]+b[6],X=b[1]+Math.sin(u)*b[3],dir=Math.cos(u),s=Math.sin(t*4+b[6]*2)*.28*Math.min(1,Math.abs(dir)*2),k=Math.sign(dir)||1,Z=b[2];
+ const j=(dx,y,dz)=>cam(X+dx,y,Z+(dz||0));
+ return{X,Z,j:{hd:j(.03*k,1.68),nk:j(0,1.47),pv:j(0,.95),ls:j(-.2,1.42),rs:j(.2,1.42),le:j(-.25-s*.4,1.15,-.1),re:j(.25-s*.4,1.15,-.1),lh:j(-.05+k*.2,1.2,-.35),rh:j(.12+k*.2,1.18,-.35),lk:j(-.1+s,.52),rk:j(.1-s,.52),lf:j(-.12+s*1.3,.04),rf:j(.12-s*1.3,.04)}}};
+const bones=[['hd','nk'],['nk','pv'],['ls','rs'],['ls','le'],['le','lh'],['rs','re'],['re','rh'],['pv','lk'],['lk','lf'],['pv','rk'],['rk','rf']];
+const hid=(X,Z)=>box.some(([a,c,w,h,d])=>{if(h<1.2)return false;let lo=0,hi=1;for(const[o,m,n]of[[X,a-w/2,a+w/2],[Z,c-d/2,c+d/2]]){if(!o){if(m>0||n<0)return false;continue}const p=m/o,q=n/o;lo=Math.max(lo,Math.min(p,q));hi=Math.min(hi,Math.max(p,q))}return lo<hi&&lo<.98});
+const body=o=>{const z=o.j.pv[2],c=mix([128,122,106],[24,28,21],fog(z)*.8),u=F/z;x.strokeStyle=x.fillStyle=c;x.lineCap='round';x.lineJoin='round';
+ const L=(a,b,w)=>{x.lineWidth=w*u;x.beginPath();x.moveTo(...pj(o.j[a]));x.lineTo(...pj(o.j[b]));x.stroke()};
+ L('pv','lk',.17);L('lk','lf',.13);L('pv','rk',.17);L('rk','rf',.13);x.beginPath();['ls','rs','pv'].forEach((k,i)=>x[i?'lineTo':'moveTo'](...pj(o.j[k])));x.closePath();x.lineWidth=.18*u;x.stroke();x.fill();L('ls','le',.11);L('le','lh',.1);L('rs','re',.11);L('re','rh',.1);x.beginPath();x.arc(...pj(o.j.hd),.125*u,0,7);x.fill()};
+const render=()=>{if(!W)return;const O=i=>$('o-'+i).checked;yaw=Math.sin(t*.22)*.07;F=1.2*W/2/Math.tan($('o-fov').value*Math.PI/360);
+ const hz=H*.5;let g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#0a0c09');g.addColorStop(1,'#2b3420');x.fillStyle=g;x.fillRect(0,0,W,hz);
+ g=x.createLinearGradient(0,hz,0,H);g.addColorStop(0,'#1c2217');g.addColorStop(1,'#0d0f0c');x.fillStyle=g;x.fillRect(0,hz,W,H-hz);
+ x.lineWidth=1;x.lineCap='butt';for(let i=-14;i<=14;i++){x.strokeStyle='#a8ff1e1c';seg(cam(i*1.5,0,.5),cam(i*1.5,0,32))}for(let i=0;i<22;i++)seg(cam(-21,0,i*1.5),cam(21,0,i*1.5));
+ const o=bots.map(b=>({b,...pose(b)}));
+ [...box.map(b=>({z:Math.hypot(b[0],b[1]),f:()=>crate(b)})),...o.map(p=>({z:Math.hypot(p.X,p.Z),f:()=>body(p)}))].sort((a,b)=>b.z-a.z).forEach(d=>d.f());
+ x.font='700 12px "JetBrains Mono",monospace';x.textBaseline='alphabetic';
+ for(const p of o){const h=hid(p.X,p.Z),c=h?'#f4b41a':'#a8ff1e',s=Object.values(p.j).map(pj),u=F/p.j.pv[2],m=.12*u,l=Math.min(...s.map(a=>a[0]))-m,r=Math.max(...s.map(a=>a[0]))+m,T=pj(p.j.hd)[1]-.2*u,B=Math.max(...s.map(a=>a[1]))+m*.6,w=r-l,k=Math.min(w,B-T)*.28;
+  x.strokeStyle=c;x.fillStyle=c;x.lineCap='butt';
+  if(O('line')){x.lineWidth=1;x.globalAlpha=.6;x.beginPath();x.moveTo(W/2,H);x.lineTo((l+r)/2,B);x.stroke();x.globalAlpha=1}
+  if(O('bone')){x.lineWidth=1.25;x.beginPath();for(const[a,b]of bones){x.moveTo(...pj(p.j[a]));x.lineTo(...pj(p.j[b]))}x.stroke()}
+  if(O('box')){x.lineWidth=2;x.beginPath();for(const[X,Y,a,b]of[[l,T,1,1],[r,T,-1,1],[l,B,1,-1],[r,B,-1,-1]]){x.moveTo(X+a*k,Y);x.lineTo(X,Y);x.lineTo(X,Y+b*k)}x.stroke()}
+  if(O('hp')){x.fillStyle='#000';x.fillRect(l-8,T-1,5,B-T+2);const q=p.b[5]/100;x.fillStyle=q>.5?'#a8ff1e':q>.3?'#f4b41a':'#ff6a4a';x.fillRect(l-7,B-(B-T)*q,3,(B-T)*q)}
+  if(O('name')){x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000c';const M=(l+r)/2,d=Math.round(Math.hypot(p.X,p.Z))+' m';x.strokeText(p.b[0],M,T-6);x.strokeText(d,M,B+15);x.fillStyle=c;x.fillText(p.b[0],M,T-6);x.fillText(d,M,B+15)}}
+ x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){x.moveTo(W/2+a*4,H*.5+b*4);x.lineTo(W/2+a*11,H*.5+b*11)}x.stroke();
+ if(O('radar')){const R=Math.min(104,W*.22),a=10,b=10;x.fillStyle='#000c';x.fillRect(a,b,R,R);x.strokeStyle='#454c40';x.lineWidth=1;x.strokeRect(a+.5,b+.5,R,R);x.beginPath();x.moveTo(a+R/2,b);x.lineTo(a+R/2,b+R);x.moveTo(a,b+R*.88);x.lineTo(a+R,b+R*.88);x.stroke();
+  const v=$('o-fov').value*Math.PI/360,cx=a+R/2,cy=b+R*.88;x.save();x.beginPath();x.rect(a,b,R,R);x.clip();x.fillStyle='#a8ff1e18';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-Math.tan(v)*R,cy-R);x.lineTo(cx+Math.tan(v)*R,cy-R);x.fill();x.restore();
+  for(const p of o){const q=p.j.pv;x.fillStyle=hid(p.X,p.Z)?'#f4b41a':'#a8ff1e';x.fillRect(cx+q[0]*R/24-2.500,cy-q[2]*R/24-2.500,5,5)}x.fillStyle='#fff';x.fillRect(cx-2,cy-2,4,4)}};
+const loop=n=>{if(!vis)return;const d=Math.min(.05,(n-last)/1000);last=n;t+=d;render();requestAnimationFrame(loop)};
+const ro=new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);render()});ro.observe(cv);
+document.querySelector('.menu').addEventListener('input',()=>{$('fovv').value=$('o-fov').value;render()});
+if(!still){vis=false;const io=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!vis){vis=true;last=performance.now();requestAnimationFrame(loop)}vis=v});io.observe(cv)}
+}
+</script>
+<link rel="stylesheet" href="support.css">
 <script src="support.js" defer></script>
 <img src="https://api.wtassist.net/hit?p=index" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy">
 </body>
