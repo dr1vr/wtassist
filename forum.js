@@ -100,9 +100,10 @@
   }
 
   /* ---------- title prefixes, badges ---------- */
-  var TAGS = { release: 'Release', guide: 'Guide', help: 'Help', bug: 'Bug', build: 'Build' };
+  var TAGS = { release: 'Release', guide: 'Guide', help: 'Help', bug: 'Bug', build: 'Build', status: 'Status' };
+  var FILTERS = ['All', 'Release', 'Guide', 'Help', 'Status'];
   function splitTitle(title) {
-    var m = String(title || '').match(/^\s*\[(release|guide|help|bug|build)\]\s*/i);
+    var m = String(title || '').match(/^\s*\[(release|guide|help|bug|build|status)\]\s*/i);
     if (!m) return { tag: '', text: String(title || '') };
     return { tag: TAGS[m[1].toLowerCase()], text: String(title).slice(m[0].length) };
   }
@@ -135,6 +136,17 @@
     return '<svg class="face" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' +
       (g ? '<path class="fg" d="' + g + '"/>' : '') + (o ? '<path class="fo" d="' + o + '"/>' : '') + '</svg>';
   }
+  /* small sidebar identicon (hack-site style: one colour picked from the palette, 6x3 mirrored cells) */
+  function avatar(name) {
+    var s = String(name || ''), h = 7, k = ['#a8ff1e', '#f4b41a', '#ff6a4a', '#dce1d5'], r = '', x, y, c;
+    for (c = 0; c < s.length; c++) h = (h * 31 + s.charCodeAt(c)) >>> 0;
+    var col = k[h % 4];
+    for (y = 0; y < 6; y++) for (x = 0; x < 3; x++) {
+      h = (h * 1103515245 + 12345) >>> 0;
+      if ((h >> 16) & 1) r += '<path d="M' + (x + 1) + ' ' + (y + 1) + 'h1v1h-1zM' + (6 - x) + ' ' + (y + 1) + 'h1v1h-1z"/>';
+    }
+    return '<svg class="av" viewBox="0 0 8 8" fill="' + col + '" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h8v8H0z" fill="#000"/>' + r + '</svg>';
+  }
 
   var KNOWN = {
     announcements: { name: 'Announcements', description: 'Releases, updates and status notes.' },
@@ -146,7 +158,7 @@
   var STAFF = { wtassist: 'admin', ren: 'mod' };
 
   /* ---------- state + api ---------- */
-  var state = { token: null, user: null, timer: null, seq: 0, home: null, filter: 'All', pendingUnlock: false };
+  var state = { token: null, user: null, timer: null, seq: 0, home: null, filter: 'All', query: '', shouts: [], shoutDraft: '', pendingUnlock: false };
   function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function loadSession() {
     try {
@@ -278,11 +290,11 @@
 
   /* ---------- shared fragments ---------- */
   var ICONS = {
-    announcements: '<svg class="ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 1h2v9H9zM6 3h3v5H6zM1 4h5v3H1zM2 7h2v4H2z"/></svg>',
-    support: '<svg class="ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 3h4v7H4zM5 1h2v2H5zM1 3h1v2h2v1H1zM10 3h1v3H8V5h2zM1 7h3v1H1zM8 7h3v1H8zM2 9h2v1H3v1H2zM8 9h2v2H9v-1H8z"/></svg>',
-    guides: '<svg class="ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h4v1h2V1h4v9H7v1H5v-1H1zM2 3h3v1H2zM2 5h3v1H2zM7 3h3v1H7zM7 5h3v1H7z"/></svg>',
-    general: '<svg class="ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill-rule="evenodd" d="M1 1h10v7H6v1H5v1H4v1H3V8H1zM3 4v1h1V4zM5.5 4v1h1V4zM8 4v1h1V4z"/></svg>',
-    insiders: '<svg class="ico" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Locked"><path fill-rule="evenodd" d="M4 1h4v1h1v3h1v6H2V5h1V2h1zM5 3v2h2V3zM5.5 7v2h1V7z"/></svg>'
+    announcements: '<svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10v6h5l9 5V5l-9 5z"/></svg>',
+    support: '<svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 9a4 4 0 1 1 5 4c-1 .5-1 1-1 3M13 20v1"/></svg>',
+    guides: '<svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h13l3 3v15H5zM9 11h8M9 15h8"/></svg>',
+    general: '<svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h18v12H12l-5 5v-5H4z"/></svg>',
+    insiders: '<svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Locked"><path d="M5 12h16v11H5zM8 12V8a5 5 0 0 1 10 0v4M13 16v3"/></svg>'
   };
   function unlockPanelHTML(slug) {
     var c = KNOWN[slug] || { name: slug };
@@ -340,60 +352,78 @@
   }
 
   /* ---------- home ---------- */
-  var ART = [
-    '           \\   |   /',
-    '            \\  |  /',
-    '         ----( + )----',
-    '            /  |  \\',
-    '           /   |   \\',
-    '        .--------------.',
-    '        |  T-72B  620m |',
-    "        '--------------'",
-    '         DROP +2.4m  CLEAR'
-  ].join('\n');
-  function artHTML() {
-    return esc(ART).replace('( + )', '(<b> + </b>)').replace('T-72B', '<b>T-72B</b>').replace('CLEAR', '<b>CLEAR</b>');
+  var SHOUTS = [
+    ['wtassist', '1.0.12 is out. Read the notes before asking.'],
+    ['ren', 'LOCK label guide is up in Guides & Tips.'],
+    ['kestrel', 'HEAT or dart? Tried both, the guide is right.'],
+    ['brick', 'loader stuck at "waiting for game" again.'],
+    ['ren', 'check the install step in the guide. it is always the install step.'],
+    ['wtassist', 'reminder: never paste your licence key in here.'],
+    ['kestrel', '...'],
+    ['wtassist', 'key revoked, new one sent. carry on.']
+  ];
+  function shoutsHTML() {
+    return SHOUTS.map(function (s) { return [s[0], s[1], false]; })
+      .concat(state.shouts.map(function (m) { return ['guest', m, true]; }))
+      .map(function (s) { return '<li><b' + (s[2] ? ' class="a"' : '') + '>' + esc(s[0]) + ':</b> ' + esc(s[1]) + '</li>'; }).join('');
   }
-  function latestTags(list) {
-    var seen = {}, tags = [];
-    list.forEach(function (t) { var g = splitTitle(t.title).tag; if (g && !seen[g]) { seen[g] = 1; tags.push(g); } });
-    return tags;
+  function filterTabsHTML() {
+    return FILTERS.map(function (g) {
+      return '<button type="button" data-filter="' + g + '" aria-pressed="' + (g === state.filter) + '">' + g + '</button>';
+    }).join('') + '<input id="latest-q" type="search" placeholder="Title or author" aria-label="Filter threads by title or author" autocomplete="off" value="' + esc(state.query) + '">';
   }
-  function latestRows(list, filter) {
-    var rows = list.filter(function (t) { return filter === 'All' || splitTitle(t.title).tag === filter; });
-    if (!rows.length) return '<tr><td class="tt" colspan="4"><span class="dim">No threads with this tag yet.</span></td></tr>';
+  function latestRows(list) {
+    var f = state.filter, q = String(state.query || '').trim().toLowerCase();
+    var rows = list.filter(function (t) {
+      var tag = splitTitle(t.title).tag;
+      if (f !== 'All' && tag !== f) return false;
+      if (!q) return true;
+      return (t.title + ' ' + t.author + ' ' + (t.last_post_by || '') + ' ' + (t.category_name || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    if (!rows.length) return '<tr class="emptyrow"><td class="empty-cell" colspan="5"><span class="dim">No thread matches. Press All or try another word.</span></td></tr>';
     return rows.map(function (t) {
-      return '<tr><td class="tt">' + tagHTML(t.title) +
-        '<a href="#/t/' + t.id + '">' + esc(splitTitle(t.title).text) + '</a>' +
-        '<span class="dim">' + esc(t.author) + ' in ' + esc(t.category_name) + '</span></td>' +
-        '<td class="n">' + num(t.replies) + '</td><td class="n views">' + num(t.views) + '</td>' +
-        '<td class="lastcol">' + esc(ago(t.last_post_at || t.created_at)) + ' <span class="dim">by ' + esc(t.last_post_by || t.author) + '</span></td></tr>';
+      var sp = splitTitle(t.title);
+      return '<tr class="on">' +
+        '<td class="tagcol">' + (sp.tag ? '<span class="lbl tag ' + sp.tag + '">[' + sp.tag + ']</span>' : '<span class="d">—</span>') + '</td>' +
+        '<td class="tt"><a href="#/t/' + t.id + '">' + esc(sp.text) + '</a>' +
+        '<span class="by">' + (t.pinned ? '<span class="pin">pinned</span> ' : '') + '<span class="catname">in ' + esc(t.category_name || '') + '</span><span class="m">by ' + esc(t.author) + '</span></span></td>' +
+        '<td class="author">' + esc(t.author) + '</td>' +
+        '<td class="n a rp">' + num(t.replies) + '</td>' +
+        '<td class="last">' + esc(ago(t.last_post_at || t.created_at)) + '<em>' + esc(t.last_post_by || t.author) + '</em></td></tr>';
     }).join('');
   }
   function paintLatest() {
     var d = state.home; if (!d) return;
-    var list = d.latest_threads || [], tags = ['All'].concat(latestTags(list)), f = state.filter;
-    if (tags.indexOf(f) < 0) { f = state.filter = 'All'; }
-    var tabs = $('#latest-tabs'), body = $('#latest-body');
-    if (tabs) tabs.innerHTML = tags.map(function (g) {
-      return '<button type="button" data-filter="' + g + '" aria-pressed="' + (g === f) + '">' + g + '</button>';
-    }).join('');
-    if (body) body.innerHTML = latestRows(list, f);
+    var list = d.latest_threads || [], body = $('#latest-body'), tabs = $('#latest-tabs');
+    if (tabs) tabs.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === state.filter)); });
+    if (body) body.innerHTML = latestRows(list);
+    var count = $('#latest-count');
+    if (count) {
+      var shown = body ? body.querySelectorAll('tr.on').length : 0;
+      var filtered = state.filter !== 'All' || String(state.query || '').trim();
+      count.textContent = shown + ' shown' + (filtered ? ' of ' + list.length : '');
+    }
   }
   function homeHTML(d) {
     var cats = d.categories || [], pub = [], priv = [];
     cats.forEach(function (c) { (c.is_private ? priv : pub).push(c); });
     var vip = isVip(), boards = '';
     pub.concat(priv).forEach(function (c) {
-      var locked = !!c.is_private && !vip, lp = c.last_post, count = num(c.threads) + ' threads, ' + num(c.posts) + ' posts';
-      var meta = locked ? ((state.user ? 'Locked · verified customers only' : 'Locked · ' + num(c.threads) + ' threads inside') ) : count;
-      var action = '';
-      if (c.is_private) action = vip ? '<a class="fbtn sm" href="#/c/' + esc(c.slug) + '">Open board</a>' : '<button type="button" class="fbtn sm" data-act="unlock">Unlock with licence key</button>';
-      var last = lp
-        ? '<a href="#/t/' + lp.thread_id + '">' + esc(lp.thread_title || 'Open thread') + '</a><p class="dim">' + esc(lp.author || '') + ', ' + esc(ago(lp.created_at)) + '</p>'
-        : (action ? '<p class="dim">' + (vip ? 'No threads yet' : 'Unlocks with your licence key') + '</p>' : '');
-      boards += '<li' + (locked ? ' class="lock"' : '') + '>' + (ICONS[c.slug] || ICONS.general) +
-        '<div><h3><a href="#/c/' + esc(c.slug) + '">' + esc(c.name) + '</a></h3><p>' + esc(c.description) + '</p><p class="meta">' + meta + '</p></div>' +
+      var locked = !!c.is_private && !vip, lp = c.last_post, slug = esc(c.slug);
+      var action = '', last = '';
+      if (c.is_private && !vip) action = '<button type="button" class="unl" data-act="unlock">Unlock with licence key</button>';
+      else if (c.is_private) action = '<a class="unl solid" href="#/c/' + slug + '">Open board</a>';
+      if (!locked) {
+        last = lp
+          ? '<a class="lpt" href="#/t/' + lp.thread_id + '"><em>' + esc(lp.thread_title || 'Open thread') + '</em></a><span class="lpm">' + esc(ago(lp.created_at)) + ', ' + esc(lp.author || '') + '</span>'
+          : (c.is_private ? '<span class="lpm">No threads yet</span>' : '');
+      }
+      boards += '<li class="' + (locked ? 'lock' : 'on') + '">' + (ICONS[c.slug] || ICONS.general) +
+        '<div class="bi"><h3><a class="bn" href="#/c/' + slug + '">' + esc(c.name) + '</a></h3>' +
+        '<span class="by">' + esc(c.description || '') + '</span>' +
+        '<span class="sr">' + num(c.threads) + (locked ? ' threads inside, ' : ' threads, ') + num(c.posts) + ' posts</span></div>' +
+        '<span class="n bc">' + num(c.threads) + '</span>' +
+        '<span class="n pc">' + num(c.posts) + '</span>' +
         '<div class="last">' + last + action + '</div></li>';
     });
     var online = d.online || [], staff = [], seen = {}, members = [];
@@ -401,58 +431,81 @@
     Object.keys(STAFF).forEach(function (n) {
       var hit = null;
       online.forEach(function (u) { if (!hit && String(u.username).toLowerCase() === n) hit = u; });
-      if (hit) { staff.push({ username: hit.username, role: hit.role || STAFF[n], away: false }); seen[n] = 1; }
-      else staff.push({ username: n, role: STAFF[n], away: true });
+      if (hit) { staff.push({ username: hit.username, role: hit.role || STAFF[n], on: true }); seen[n] = 1; }
+      else staff.push({ username: n, role: STAFF[n], on: false });
     });
     online.forEach(function (u) {
-      if (isStaffRole(u.role) && !seen[String(u.username).toLowerCase()]) staff.push({ username: u.username, role: u.role, away: false });
-      else if (!isStaffRole(u.role)) members.push(u);
+      var k = String(u.username).toLowerCase();
+      if (isStaffRole(u.role)) { if (!seen[k]) { staff.push({ username: u.username, role: u.role, on: true }); seen[k] = 1; } }
+      else members.push(u);
     });
+    var staffOn = staff.filter(function (u) { return u.on; }).length;
     var staffHTML = staff.map(function (u) {
-      return '<li' + (u.away ? ' class="away"' : '') + '><span class="dot"></span><span class="nm">' + esc(u.username) + (u.away ? ' <span class="dim">(away)</span>' : '') + '</span>' +
-        '<span class="role ' + (u.role === 'admin' ? 'or' : 'dim') + '">' + (u.role === 'admin' ? 'admin' : 'moderator') + '</span></li>';
+      var label = u.role === 'admin' ? 'admin · core dev' : 'moderator · guides';
+      return '<div class="row">' + avatar(u.username) + '<div><b>' + esc(u.username) + '</b><small>' + label + '</small></div>' +
+        '<span class="' + (u.on ? 'g' : 'd') + '">' + (u.on ? 'online' : 'offline') + '</span></div>';
     }).join('');
     var also = members.length
       ? 'Also here: ' + members.map(function (u) { return esc(u.username) + (u.vip ? ' (VIP)' : ''); }).join(', ')
       : 'No other members online right now.';
     var s = d.stats || {}, nm = s.newest_member || {};
-    return '<section class="win hero" aria-labelledby="heroTitle"><div class="hero-in"><div>' +
-      '<p class="cmd"><span class="o">$</span> cat /etc/motd</p>' +
-      '<h1 id="heroTitle">Reports, guides and builds. No noise.</h1>' +
-      '<p>The WT Assist board for War Thunder on macOS. Ask, answer, share a setup or file what broke.</p>' +
-      '<p class="dim">Ground Battles · Apple Silicon · overlay, ballistics and fire control</p>' +
-      '<p class="hlinks"><a href="index.html">← Back to wtassist.net</a><a href="guide.html">Field guide</a><a href="index.html#pricing">Plans</a></p>' +
-      '</div><pre class="art" aria-hidden="true">' + artHTML() + '</pre></div></section>' +
-      '<div class="cols"><div class="main">' +
-      '<section class="win boards" aria-labelledby="boardsH"><div class="whead"><h2 id="boardsH">boards</h2></div><ul>' + (boards || '<li><p class="loading">No boards returned.</p></li>') + '</ul></section>' +
-      '<section class="win" aria-labelledby="latestH"><div class="whead"><h2 id="latestH">latest threads</h2></div>' +
-      '<div class="ftabs" id="latest-tabs" role="group" aria-label="Filter threads by tag"></div>' +
-      '<div class="tblwrap"><table class="tbl"><thead><tr><th>Thread</th><th class="n">Replies</th><th class="n">Views</th><th>Last post</th></tr></thead><tbody id="latest-body"></tbody></table></div></section>' +
-      '</div><div class="side">' +
-      '<section class="win staff" aria-labelledby="staffH"><div class="whead"><h2 id="staffH">staff online</h2></div><div class="pad"><ul>' + staffHTML + '</ul><p class="dim" style="margin-top:8px">' + esc(also) + '</p></div></section>' +
-      '<section class="win stats" aria-labelledby="statsH"><div class="whead"><h2 id="statsH">forum stats</h2></div><div class="pad"><dl>' +
-      '<div><dt>members</dt><dd>' + num(s.members) + '</dd></div><div><dt>posts</dt><dd>' + num(s.posts) + '</dd></div>' +
-      '<div><dt>threads</dt><dd>' + num(s.threads) + '</dd></div><div><dt>online now</dt><dd class="or">' + num(online.length) + '</dd></div></dl>' +
-      '<p class="newest"><span class="dim">Newest member:</span> <b>' + esc(nm.username || '—') + '</b>' + (nm.created_at ? ' <span class="dim">· ' + esc(ago(nm.created_at)) + '</span>' : '') + '</p></div></section>' +
-      '</div></div>';
+    return '<section class="top"><div class="w topin"><h1>Forum</h1><div>' +
+      '<p class="tag">Search first, bring your log, and never paste your key.</p>' +
+      '<p class="d sub">WT Assist community board for War Thunder on macOS. Releases, install help, guides and builds. Free account to post; The Insider Lounge opens with your licence key.</p></div></div></section>' +
+      '<main class="w hub"><div class="col">' +
+      '<section class="panel boards" id="boards" aria-labelledby="boardsH">' +
+      '<div class="whead bar"><h2 id="boardsH">Boards</h2><span>pick a board to open it</span></div>' +
+      '<div class="thead" aria-hidden="true"><span>Board</span><span class="n">Threads</span><span class="n">Posts</span><span>Last post</span></div>' +
+      '<ul class="boards-list">' + (boards || '<li class="on"><span class="by">No boards returned.</span></li>') + '</ul></section>' +
+      '<section class="panel" id="threads" aria-labelledby="latestH">' +
+      '<div class="whead bar"><h2 id="latestH">Latest threads</h2><span id="latest-count" role="status"></span></div>' +
+      '<div class="tools" id="latest-tabs" role="group" aria-label="Filter threads by tag">' + filterTabsHTML() + '</div>' +
+      '<div class="tblwrap"><table class="tbl latest"><colgroup><col><col><col><col><col></colgroup>' +
+      '<thead><tr><th>Tag</th><th>Thread</th><th>Author</th><th class="n">Replies</th><th>Last post</th></tr></thead>' +
+      '<tbody id="latest-body"></tbody></table></div></section>' +
+      '</div><aside class="col side" aria-label="Forum sidebar">' +
+      '<section class="panel staff" aria-labelledby="staffH"><div class="whead bar"><h3 id="staffH">Staff online</h3><span class="' + (staffOn ? 'g' : 'd') + '">' + staffOn + ' of ' + staff.length + ' online</span></div>' +
+      staffHTML + '<p class="also">' + esc(also) + '</p></section>' +
+      '<section class="panel stats" aria-labelledby="statsH"><div class="whead bar"><h3 id="statsH">Forum stats</h3><span>' + num(online.length) + ' online</span></div><dl class="st">' +
+      '<div class="cell"><dt>members</dt><dd>' + num(s.members) + '</dd></div>' +
+      '<div class="cell"><dt>threads</dt><dd>' + num(s.threads) + '</dd></div>' +
+      '<div class="cell"><dt>posts</dt><dd>' + num(s.posts) + '</dd></div>' +
+      '<div class="cell online"><dt>online now</dt><dd>' + num(online.length) + '</dd></div>' +
+      '<div class="newest"><dt>Newest member:</dt><dd>' + esc(nm.username || '—') + (nm.created_at ? ' <span class="d">· ' + esc(ago(nm.created_at)) + '</span>' : '') + '</dd></div></dl></section>' +
+      '<section class="panel sh" aria-labelledby="shoutH"><div class="whead bar"><h3 id="shoutH">Shoutbox</h3><span>be brief</span></div>' +
+      '<ul id="sb" tabindex="0" aria-label="Shoutbox messages">' + shoutsHTML() + '</ul>' +
+      '<form class="say" id="sf"><input id="shout" maxlength="120" autocomplete="off" placeholder="Say something" aria-label="Your shout" value="' + esc(state.shoutDraft) + '"><button type="submit">Send</button></form></section>' +
+      '</aside></main>';
   }
-  function paintHome(d) {
+  function paintHome(d, keep) {
     if (!$('#app')) return;
-    var y = window.scrollY; app.innerHTML = homeHTML(d); paintLatest();
-    if (y) window.scrollTo(0, y);
+    var y = window.scrollY, active = keep ? document.activeElement : null;
+    var fid = active && active.id && app.contains(active) ? active.id : '';
+    var sel = fid && typeof active.selectionStart === 'number' ? [active.selectionStart, active.selectionEnd] : null;
+    app.innerHTML = homeHTML(d); paintLatest();
+    var sb = $('#sb'); if (sb) sb.scrollTop = sb.scrollHeight;
+    if (fid) {
+      var el = document.getElementById(fid);
+      if (el) { try { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) el.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
+    }
+    if (y || keep) window.scrollTo(0, y);
+    if (state.scrollTo === 'boards') {
+      state.scrollTo = null; var b = $('#boards'); if (b) { try { b.scrollIntoView({ block: 'start' }); } catch (e) {} }
+    }
   }
   function renderHome(seq, silent) {
     if (!silent) { app.innerHTML = loadingHTML('forum --home'); say('Loading the boards …', '0:home'); }
     api('/home').then(function (d) {
       if (seq !== state.seq || parseRoute().name !== 'home') return;
-      state.home = d; paintHome(d); say(idleMsg(), '0:home');
+      var first = !state.home; state.home = d; paintHome(d, !first); say(idleMsg(), '0:home');
       stopTimer();
       state.timer = setInterval(function () {
         if (document.visibilityState !== 'visible' || parseRoute().name !== 'home') return;
-        api('/home').then(function (d2) { if (parseRoute().name === 'home' && state.home) { state.home = d2; paintHome(d2); } }).catch(function () {});
+        api('/home').then(function (d2) { if (parseRoute().name === 'home' && state.home) { state.home = d2; paintHome(d2, true); } }).catch(function () {});
       }, 60000);
     }).catch(function (err) {
       if (seq !== state.seq) return;
+      state.home = null;
       app.innerHTML = errorHTML(err, 'Reload home'); say('Could not load the forum. ' + err.message, '0:home');
     });
   }
@@ -469,7 +522,7 @@
       '<input class="inp" id="' + o.p + 'Title" name="title" type="text" maxlength="110" required autocomplete="off" placeholder="[Help] Turret timer missing on the M1 Abrams">' +
       '<label for="' + o.p + 'Body">Body<span class="hint">1–8000 characters. Plain text with **bold**, *italic*, `code`, &gt; quotes and links.</span></label>' +
       '<textarea class="inp" id="' + o.p + 'Body" name="body" maxlength="8000" required placeholder="Mac model, macOS version, build and what happened."></textarea>' +
-      '<div class="row"><button class="fbtn o" type="submit">Post thread</button><span class="fmsg" role="status" data-msg></span></div></form>';
+      '<div class="row"><button class="btn go" type="submit">Post thread</button><span class="fmsg" role="status" data-msg></span></div></form>';
   }
   function wireComposer(form, fixedSlug) {
     if (!form) return;
@@ -500,12 +553,19 @@
   }
 
   /* ---------- category view ---------- */
+  function bandHTML(crumbsHTML, titleHTMLStr, desc, metaHTML, actionsHTML) {
+    return '<section class="band"><div class="w">' + crumbsHTML +
+      '<div class="boardline"><div><h1 class="big">' + titleHTMLStr + '</h1>' +
+      (desc ? '<p class="desc">' + esc(desc) + '</p>' : '') +
+      (metaHTML ? '<p class="meta">' + metaHTML + '</p>' : '') + '</div>' +
+      (actionsHTML ? '<div class="board-act">' + actionsHTML + '</div>' : '') + '</div></div></section>';
+  }
   function paintLockedCategory(slug) {
     var c = KNOWN[slug] || { name: slug, description: '' };
-    app.innerHTML = crumbs([{ label: 'Forum home', href: '#/' }, { label: c.name }]) +
-      '<section class="win"><div class="whead"><h2>board --' + esc(slug) + '</h2></div><div class="pad">' +
-      (c.description ? '<p style="color:var(--soft);margin-bottom:12px">' + esc(c.description) + '</p>' : '') +
-      unlockPanelHTML(slug) + '</div></section>';
+    app.innerHTML = bandHTML(crumbs([{ label: 'Forum home', href: '#/' }, { label: c.name }]),
+        esc(c.name) + ' <span class="badge b-vip">VIP</span>', c.description, '<span>Licence holders only</span>', '') +
+      '<div class="w pagecol"><section class="win"><div class="whead bar"><h2>board --' + esc(slug) + '</h2><span>private board</span></div>' +
+      '<div class="pad">' + unlockPanelHTML(slug) + '</div></section></div>';
     say(state.user ? 'The Insider Lounge needs a licence key. Unlock it on this page.' : 'The Insider Lounge is locked. Log in first, then enter your licence key.', '0:home/' + slug + ' [locked]');
   }
   function renderCategory(slug, page, seq) {
@@ -518,11 +578,11 @@
       if (seq !== state.seq) return;
       if (err.code === 'VIP_REQUIRED' || (slug === 'insiders' && !isVip() && err.status === 403)) { paintLockedCategory(slug); return; }
       if (err.status === 404 || err.code === 'NOT_FOUND') {
-        app.innerHTML = crumbs([{ label: 'Forum home', href: '#/' }, { label: 'Not found' }]) +
-          '<section class="win"><div class="whead"><h2>board not found</h2></div><div class="pad"><p style="color:var(--soft)">No board named “' + esc(slug) + '”. <a href="#/" style="color:var(--orange)">Back to the forum home</a>.</p></div></section>';
+        app.innerHTML = '<div class="w pagecol">' + crumbs([{ label: 'Forum home', href: '#/' }, { label: 'Not found' }]) +
+          '<section class="win"><div class="whead bar"><h2>board not found</h2></div><div class="pad"><p>No board named “' + esc(slug) + '”. <a class="g" href="#/">Back to the forum home</a>.</p></div></section></div>';
         say('No such board.', '404'); return;
       }
-      app.innerHTML = crumbs([{ label: 'Forum home', href: '#/' }]) + errorHTML(err, 'Reload board');
+      app.innerHTML = '<div class="w pagecol">' + crumbs([{ label: 'Forum home', href: '#/' }]) + errorHTML(err, 'Reload board') + '</div>';
       say('Could not load the board. ' + err.message, 'error');
     });
   }
@@ -535,27 +595,35 @@
     var canPost = logged && (!staffOnly || staff) && (!c.is_private || vip);
     if (staffOnly && !staff && c.staff_only_threads == null) canPost = false;
     var rows = threads.map(function (t) {
-      return '<tr><td class="tt">' + (t.pinned ? '<span class="sticky-mark">[pinned]</span>' : '') + (t.locked ? '<span class="sticky-mark dim">[locked]</span>' : '') + tagHTML(t.title) +
-        '<a href="#/t/' + t.id + '">' + esc(splitTitle(t.title).text) + '</a></td>' +
-        '<td class="who-col">' + esc(t.author) + ' ' + badges(t.role, t.vip) + '</td>' +
-        '<td class="n">' + num(t.replies) + '</td><td class="n views">' + num(t.views) + '</td>' +
-        '<td class="lastcol">' + esc(ago(t.last_post_at || t.created_at)) + ' <span class="dim">by ' + esc(t.last_post_by || t.author) + '</span></td></tr>';
-    }).join('') || '<tr><td class="tt" colspan="5"><span class="dim">No threads yet. ' + (canPost ? 'Start the first one.' : '') + '</span></td></tr>';
+      var sp = splitTitle(t.title);
+      var flags = (t.pinned ? '<span class="pin">pinned</span> ' : '') + (t.locked ? '<span class="pin dim">locked</span> ' : '');
+      return '<tr class="on">' +
+        '<td class="tagcol">' + (sp.tag ? '<span class="lbl tag ' + sp.tag + '">[' + sp.tag + ']</span>' : '<span class="d">—</span>') + '</td>' +
+        '<td class="tt"><a href="#/t/' + t.id + '">' + esc(sp.text) + '</a>' +
+        (flags || true ? '<span class="by">' + flags + '<span class="m">by ' + esc(t.author) + '</span></span>' : '') + '</td>' +
+        '<td class="author">' + esc(t.author) + ' ' + badges(t.role, t.vip) + '</td>' +
+        '<td class="n rp">' + num(t.replies) + '</td>' +
+        '<td class="n views">' + num(t.views) + '</td>' +
+        '<td class="last">' + esc(ago(t.last_post_at || t.created_at)) + '<em>' + esc(t.last_post_by || t.author) + '</em></td></tr>';
+    }).join('') || '<tr class="emptyrow"><td class="empty-cell" colspan="6"><span class="dim">No threads yet. ' + (canPost ? 'Start the first one.' : '') + '</span></td></tr>';
     var btn = '', composer = '';
     if (canPost) {
       btn = '<button type="button" class="fbtn o" data-act="toggle-composer" aria-expanded="' + (state.composerOpen ? 'true' : 'false') + '" aria-controls="composer">New thread</button>';
-      composer = '<section class="win" id="composer"' + (state.composerOpen ? '' : ' hidden') + '><div class="whead"><h2>new thread --' + esc(slug) + '</h2></div>' + formHTML({ slug: slug, p: 'nc' }) + '</section>';
+      composer = '<section class="win panel" id="composer"' + (state.composerOpen ? '' : ' hidden') + '><div class="whead bar"><h2>new thread --' + esc(slug) + '</h2><span>title, body, post</span></div>' + formHTML({ slug: slug, p: 'nc' }) + '</section>';
     } else if (!logged) {
-      btn = '<button type="button" class="fbtn" data-act="login">Log in to post</button>';
+      btn = '<button type="button" class="fbtn o" data-act="login">Log in to post</button>';
     } else if (staffOnly) {
-      composer = '<section class="win"><div class="whead"><h2>new thread --' + esc(slug) + '</h2></div><p class="loading">Announcements are posted by staff. Start a thread in <a href="#/c/support" style="color:var(--orange)">Support</a>, <a href="#/c/guides" style="color:var(--orange)">Guides</a> or <a href="#/c/general" style="color:var(--orange)">General</a> instead.</p></section>';
+      composer = '<section class="win panel"><div class="whead bar"><h2>new thread --' + esc(slug) + '</h2><span>staff only</span></div><p class="loading">Announcements are posted by staff. Start a thread in <a class="g" href="#/c/support">Support</a>, <a class="g" href="#/c/guides">Guides</a> or <a class="g" href="#/c/general">General</a> instead.</p></section>';
     }
-    app.innerHTML = crumbs([{ label: 'Forum home', href: '#/' }, { label: name }]) +
-      '<section class="win" aria-labelledby="catH"><div class="whead"><h2 id="catH">board --' + esc(slug) + '</h2><span class="dim" style="font-size:20px;margin-left:auto">' + num(total) + ' threads</span></div>' +
-      '<div class="pad" style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)"><p style="color:var(--soft)">' + esc(desc) +
-      (c.is_private || slug === 'insiders' ? ' <span class="badge b-vip">VIP</span>' : '') + (staffOnly ? ' <span class="badge b-admin">staff threads</span>' : '') + '</p>' + btn + '</div>' +
-      '<div class="tblwrap"><table class="tbl"><thead><tr><th>Thread</th><th>Author</th><th class="n">Replies</th><th class="n">Views</th><th>Last post</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      pagerHTML(page, pages, function (p) { return '#/c/' + slug + (p > 1 ? '?page=' + p : ''); }) + '</section>' + composer;
+    var tags = (c.is_private || slug === 'insiders' ? ' <span class="badge b-vip">VIP</span>' : '') + (staffOnly ? ' <span class="badge b-admin">staff threads</span>' : '');
+    app.innerHTML = bandHTML(crumbs([{ label: 'Forum home', href: '#/' }, { label: name }]),
+        esc(name) + tags, desc, '<span class="a">' + num(total) + ' threads</span>' + (pages > 1 ? '<span>Page ' + page + ' of ' + pages + '</span>' : ''), btn) +
+      '<div class="w pagecol"><section class="panel" aria-labelledby="catH">' +
+      '<div class="whead bar"><h2 id="catH">Threads</h2><span>newest activity first</span></div>' +
+      '<div class="tblwrap"><table class="tbl cat"><colgroup><col><col><col><col><col><col></colgroup>' +
+      '<thead><tr><th>Tag</th><th>Thread</th><th>Author</th><th class="n">Replies</th><th class="n">Views</th><th>Last post</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>' +
+      pagerHTML(page, pages, function (p) { return '#/c/' + slug + (p > 1 ? '?page=' + p : ''); }) + '</section>' + composer + '</div>';
     wireComposer($('#composer form', app), slug);
     if (canPost && state.composerOpen) { var ti = $('#ncTitle'); if (ti) ti.focus(); }
   }
@@ -563,18 +631,21 @@
   /* ---------- #/new ---------- */
   function renderNew(seq) {
     if (!state.user) {
-      app.innerHTML = crumbs([{ label: 'Forum home', href: '#/' }, { label: 'New thread' }]) +
-        '<section class="win"><div class="whead"><h2>new thread</h2></div><div class="pad"><p style="color:var(--soft);margin-bottom:10px">Log in to start a thread. Accounts are free: pick a username and a password.</p>' +
-        '<button type="button" class="fbtn o" data-act="login">Login</button> <button type="button" class="fbtn" data-act="register">Register</button></div></section>';
+      app.innerHTML = bandHTML(crumbs([{ label: 'Forum home', href: '#/' }, { label: 'New thread' }]), 'New thread', 'Start a thread on the WT Assist board.', '<span>Free account</span>', '') +
+        '<div class="w pagecol"><section class="win"><div class="whead bar"><h2>new thread</h2><span>login required</span></div><div class="pad">' +
+        '<p class="lead">Log in to start a thread. Accounts are free: pick a username and a password.</p>' +
+        '<div class="board-act"><button type="button" class="fbtn o" data-act="login">Login</button> <button type="button" class="fbtn" data-act="register">Register</button></div></div></section></div>';
       say('Log in to start a thread.', '0:new'); return;
     }
     var cats = ['support', 'guides', 'general'].concat(isVip() ? ['insiders'] : []);
     if (isStaff(state.user)) cats.unshift('announcements');
     var list = cats.map(function (s) { return { slug: s, name: KNOWN[s].name }; });
     var prefer = state.newCat && cats.indexOf(state.newCat) >= 0 ? state.newCat : (cats.indexOf('general') >= 0 ? 'general' : cats[0]);
-    app.innerHTML = crumbs([{ label: 'Forum home', href: '#/' }, { label: 'New thread' }]) +
-      '<section class="win" aria-labelledby="newH"><div class="whead"><h2 id="newH">new thread</h2></div>' +
-      formHTML({ slug: '', cats: list, p: 'nt', note: isVip() ? 'The Insider Lounge is listed for VIP accounts.' : 'The Insider Lounge appears here once your account is unlocked with a licence key.' }) + '</section>';
+    app.innerHTML = bandHTML(crumbs([{ label: 'Forum home', href: '#/' }, { label: 'New thread' }]), 'New thread',
+        'Pick a board, write a title and bring the details: Mac, macOS version, build, what happened.',
+        '<span>' + (isVip() ? '<span class="a">VIP account</span> · The Insider Lounge is available' : 'Free account · The Insider Lounge appears here once your account is unlocked with a licence key') + '</span>', '') +
+      '<div class="w pagecol"><section class="win panel" aria-labelledby="newH"><div class="whead bar"><h2 id="newH">new thread</h2><span>title + body</span></div>' +
+      formHTML({ slug: '', cats: list, p: 'nt', note: isVip() ? 'The Insider Lounge is listed for VIP accounts.' : 'The Insider Lounge appears here once your account is unlocked with a licence key.' }) + '</section></div>';
     var form = $('#app form[data-composer]');
     if (form && form.elements.category_slug) form.elements.category_slug.value = prefer;
     wireComposer(form, '');
@@ -594,7 +665,7 @@
       '<span class="pbadges">' + postBadges(p.role, p.vip) + '</span></div>' +
       '<span class="meta">' + num(p.author_posts) + (p.author_posts === 1 ? ' post' : ' posts') + '</span></div>' +
       '<div class="pb"><div class="body md">' + md(p.body) + '</div>' +
-      '<div class="acts"><button type="button" class="fbtn sm reply-btn" data-reply="' + esc(p.author) + '" aria-label="Reply to ' + esc(p.author) + '">Reply</button></div></div>' +
+      '<div class="acts"><button type="button" class="reply-btn" data-reply="' + esc(p.author) + '" aria-label="Reply to ' + esc(p.author) + '">Reply</button></div></div>' +
       '</div></article>';
   }
   /* per-post Reply button: quote the author in the reply box (when logged in) and bring it into view */
@@ -626,26 +697,28 @@
     if (t.locked) {
       foot = '<div class="win locked-note"><span class="or">[locked]</span><span>This thread is locked. New replies are closed.</span></div>';
     } else if (logged) {
-      foot = '<section class="win reply-win" aria-labelledby="replyH"><header><h2 id="replyH">Reply to this thread</h2></header>' +
+      foot = '<section class="win rep reply-win" aria-labelledby="replyH">' +
         '<form class="reply-form" id="replyForm" novalidate>' +
-        '<label for="replyBody">Your reply<span class="hint" id="replyHint">Reply as ' + esc(state.user.username) + ' ' + badges(state.user.role, state.user.vip) +
-        ' · **bold**, *italic*, `code`, &gt; quotes, links · one post per 20 s</span></label>' +
-        '<textarea id="replyBody" name="body" maxlength="' + REPLY_MAX + '" required placeholder="Ask a question or add a tip" aria-describedby="replyHint replyCount"></textarea>' +
-        '<div class="send"><span class="dim" id="replyCount">' + REPLY_MAX + ' characters left</span><span class="fmsg" role="status" id="replyMsg"></span>' +
-        '<button class="fbtn o" type="submit">Post reply</button></div></form></section>';
+        '<div class="bar"><h2 id="replyH">reply.txt</h2><span class="rwho">reply as <b>' + esc(state.user.username) + '</b> ' + badges(state.user.role, state.user.vip) + '</span></div>' +
+        '<label class="sr" for="replyBody">Your reply</label>' +
+        '<textarea id="replyBody" name="body" maxlength="' + REPLY_MAX + '" required placeholder="Say what you tried and what the log says. **bold**, *italic*, `code`, &gt; quotes, links. One post per 20 s." aria-describedby="replyCount replyMsg"></textarea>' +
+        '<div class="foot send"><span class="d" id="replyCount">' + REPLY_MAX + ' characters left</span><span class="rhint d">**bold** *italic* `code` · &gt; quotes · @mention · one post per 20 s</span><span class="fmsg" role="status" id="replyMsg"></span>' +
+        '<button class="btn go" type="submit">Post reply</button></div></form></section>';
     } else {
-      foot = '<section class="win login-note" aria-labelledby="loginH"><header><h2 id="loginH">Reply to this thread</h2></header>' +
-        '<div class="note-in"><span>Log in to reply.</span><span class="note-acts"><button type="button" class="fbtn sm" data-act="login">Login</button>' +
+      foot = '<section class="win login-note" aria-labelledby="loginH"><div class="bar"><h2 id="loginH">reply.txt</h2><span>posting as guest</span></div>' +
+        '<div class="note-in"><span>Log in to reply. Accounts are free: pick a username and a password.</span><span class="note-acts"><button type="button" class="fbtn sm" data-act="login">Login</button>' +
         '<button type="button" class="fbtn sm o" data-act="register">Register</button></span></div></section>';
     }
     app.innerHTML = '<div class="thread-view">' +
+      '<section class="band"><div class="w">' +
       crumbs([{ label: 'Forum', href: '#/' }, { label: cname, href: slug ? '#/c/' + slug : '#/' }]) +
-      '<div class="th-head"><h1 id="thH">' + titleHTML(t.title) + '</h1><p class="thread-meta"><span>by <b>' + esc(t.author || 'unknown') + '</b> ' + badges(t.role, t.vip) + '</span>' +
+      '<div class="th-head"><h1 class="big" id="thH">' + titleHTML(t.title) + '</h1><p class="thread-meta meta">' +
+      '<span>Started by <b>' + esc(t.author || 'unknown') + '</b> ' + badges(t.role, t.vip) + '</span>' +
       '<span>' + num(t.replies) + (t.replies === 1 ? ' reply' : ' replies') + '</span><span>' + num(t.views) + (t.views === 1 ? ' view' : ' views') + '</span>' +
-      '<span class="dim" title="' + esc(longTime(t.created_at)) + '">' + esc(ago(t.created_at)) + '</span>' +
-      (t.pinned ? '<span class="or">[pinned]</span>' : '') + (t.locked ? '<span class="or">[locked]</span>' : '') + '</p></div>' +
-      '<div class="posts">' + postsHTML + '</div>' +
-      pagerHTML(page, pages, function (p) { return '#/t/' + id + (p > 1 ? '?page=' + p : ''); }) + foot + '</div>';
+      '<span title="' + esc(longTime(t.created_at)) + '">' + esc(ago(t.created_at)) + '</span>' +
+      (t.pinned ? '<span class="a">[pinned]</span>' : '') + (t.locked ? '<span class="a">[locked]</span>' : '') + '</p></div></div></section>' +
+      '<div class="w"><div class="posts">' + postsHTML + '</div>' +
+      pagerHTML(page, pages, function (p) { return '#/t/' + id + (p > 1 ? '?page=' + p : ''); }) + foot + '</div></div>';
     say(idleMsg(), '1:thread*');
     var form = $('#replyForm', app), ta = $('#replyBody', app), count = $('#replyCount', app);
     if (ta && count) {
@@ -686,11 +759,12 @@
     }).catch(function (err) {
       if (seq !== state.seq) return;
       if (err.code === 'VIP_REQUIRED') {
-        app.innerHTML = crumbs([{ label: 'Forum home', href: '#/' }, { label: 'The Insider Lounge', href: '#/c/insiders' }, { label: 'Thread #' + id }]) +
-          '<section class="win"><div class="whead"><h2>thread #' + id + '</h2></div><div class="pad">' + unlockPanelHTML('insiders') + '</div></section>';
+        app.innerHTML = bandHTML(crumbs([{ label: 'Forum home', href: '#/' }, { label: 'The Insider Lounge', href: '#/c/insiders' }, { label: 'Thread #' + id }]),
+            'Thread #' + id + ' <span class="badge b-vip">VIP</span>', '', '<span>This thread is in The Insider Lounge. Unlock it with your licence key.</span>', '') +
+          '<div class="w pagecol"><section class="win"><div class="pad">' + unlockPanelHTML('insiders') + '</div></section></div>';
         say('This thread is in The Insider Lounge. Unlock it with your licence key.', '0:home/insiders/t' + id + ' [locked]'); return;
       }
-      app.innerHTML = crumbs([{ label: 'Forum home', href: '#/' }, { label: 'Thread #' + id }]) + errorHTML(err, 'Reload thread');
+      app.innerHTML = '<div class="w pagecol">' + crumbs([{ label: 'Forum home', href: '#/' }, { label: 'Thread #' + id }]) + errorHTML(err, 'Reload thread') + '</div>';
       say('Could not load the thread. ' + err.message, 'error');
     });
   }
@@ -718,9 +792,32 @@
     if (sw) { showAuthTab(sw.dataset.switch); setMsg($('#loginMsg'), ''); setMsg($('#regMsg'), ''); var sf = $(sw.dataset.switch === 'register' ? '#regUser' : '#loginUser'); if (sf) sf.focus(); return; }
     var tab = t.closest('#authModal [role=tab]');
     if (tab) { showAuthTab(tab.dataset.tab); setMsg($('#loginMsg'), ''); setMsg($('#regMsg'), ''); var f = $(tab.dataset.tab === 'register' ? '#regUser' : '#loginUser'); if (f) f.focus(); return; }
+    var sc = t.closest('[data-scroll]');
+    if (sc) {
+      var target = sc.dataset.scroll, here = parseRoute().name === 'home';
+      if (target === 'top' && here) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (target === 'boards' && here) { e.preventDefault(); var bb = $('#boards'); if (bb) { try { bb.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {} } return; }
+      if (target === 'boards') { state.scrollTo = 'boards'; return; }
+      return;
+    }
     var fl = t.closest('[data-filter]');
     if (fl) { state.filter = fl.dataset.filter; paintLatest(); var nb = document.querySelector('#latest-tabs [data-filter="' + state.filter + '"]'); if (nb) nb.focus(); return; }
     if (t.classList && t.classList.contains('modal')) closeModal();
+  }
+  /* live search on the home table + local shoutbox (delegated: both are re-rendered by the 60 s refresh) */
+  function onInput(e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (t.id === 'latest-q') { state.query = t.value; paintLatest(); }
+    else if (t.id === 'shout') { state.shoutDraft = t.value; }
+  }
+  function onSubmit(e) {
+    var f = e.target; if (!f || f.id !== 'sf') return;
+    e.preventDefault();
+    var inp = $('#shout', f); if (!inp) return;
+    var m = inp.value.trim(); if (!m) return;
+    state.shouts.push(m); state.shoutDraft = ''; inp.value = '';
+    var sb = $('#sb');
+    if (sb) { sb.innerHTML = shoutsHTML(); while (sb.children.length > 80) sb.firstChild.remove(); sb.scrollTop = sb.scrollHeight; }
   }
   function wireForms() {
     var lf = $('#loginForm');
@@ -789,7 +886,7 @@
     else if (r.name === 'thread') renderThread(r.id, r.page, seq);
     else if (r.name === 'new') renderNew(seq);
     else {
-      app.innerHTML = '<div class="win"><div class="whead"><h2>404</h2></div><div class="pad"><p>No such page in the forum. <a href="#/" style="color:var(--orange)">Back to the forum home</a>.</p></div></div>';
+      app.innerHTML = '<div class="w pagecol"><section class="win"><div class="whead bar"><h2>404</h2><span>no such page</span></div><div class="pad"><p>No such page in the forum. <a class="g" href="#/">Back to the forum home</a>.</p></div></section></div>';
       say('Page not found.', '404');
     }
     updateWho();
@@ -822,6 +919,9 @@
       window.addEventListener('hashchange', function () { closeModal(); state.composerOpen = false; route(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.querySelector('.modal:not([hidden])')) closeModal(); });
       document.addEventListener('click', onClick);
+      document.addEventListener('input', onInput);
+      document.addEventListener('submit', onSubmit);
+      var tk = $('#tk'); if (tk) tk.innerHTML = tk.innerHTML.repeat(12);
       if (!location.hash || location.hash === '#') { try { history.replaceState(null, '', '#/'); } catch (e) {} }
       var ready = state.token ? api('/me').then(function (d) {
         if (d.user) { state.user = d.user; store(USER_KEY, JSON.stringify(d.user)); }
