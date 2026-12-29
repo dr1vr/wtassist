@@ -6,7 +6,7 @@
 <title>WT Assist Guide — ESP &amp; Aim Control for War Thunder on macOS</title>
 <meta name="description" content="The WT Assist field guide for War Thunder on Apple Silicon: every HUD field explained, step-by-step install, controls, aim points, RAGE tuning and Mac fixes.">
 <link rel="canonical" href="https://wtassist.net/guide.html">
-<meta name="theme-color" content="#090c0b">
+<meta name="theme-color" content="#040605">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wtassist.net/guide.html">
 <meta property="og:title" content="WT Assist Guide — ESP &amp; Aim Control for War Thunder on macOS">
@@ -19,13 +19,14 @@
 <meta name="twitter:title" content="WT Assist Guide — ESP &amp; Aim Control for War Thunder on macOS">
 <meta name="twitter:description" content="Every HUD field explained, the install in six steps, controls, aim points, RAGE tuning and Mac fixes.">
 <meta name="twitter:image" content="https://wtassist.net/assets/og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23090c0b'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ff5c1c' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23c9f04f'/%3E%3Cpath d='M32 6v14M32 44v14M6 32h14M44 32h14' stroke='%23ff5c1c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23040605'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ff5c1c' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23a8ff3e'/%3E%3Cpath d='M32 6v12M32 46v12M6 32h12M46 32h12' stroke='%23a8ff3e' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="support.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wtassist.net/guide.html#article","headline":"WT Assist Guide — ESP & Aim Control for War Thunder on macOS","description":"Every HUD field explained, the install in six steps, controls, aim points, RAGE tuning, troubleshooting and an FAQ for Mac players.","image":"https://wtassist.net/assets/og.jpg","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"en","mainEntityOfPage":"https://wtassist.net/guide.html","author":{"@type":"Organization","name":"WT Assist","url":"https://wtassist.net/"},"publisher":{"@type":"Organization","name":"WT Assist","logo":{"@type":"ImageObject","url":"https://wtassist.net/assets/og.jpg"}},"about":{"@type":"SoftwareApplication","name":"WT Assist","applicationCategory":"GameApplication","operatingSystem":"macOS 14+ (Apple Silicon M1–M4)","softwareVersion":"1.0.5"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://wtassist.net/guide.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does WT Assist run on Intel Macs?","acceptedAnswer":{"@type":"Answer","text":"No. WT Assist needs macOS 14 or newer on Apple Silicon (M1–M4). There is no Intel, Windows or Linux build yet."}},{"@type":"Question","name":"Does it work with War Thunder from Steam?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use War Thunder through Steam or the standalone launcher, in Ground Battles — Realistic and Arcade are both supported. The overlay finds the game window in windowed and fullscreen modes."}},{"@type":"Question","name":"Is it a screen-capture aimbot?","acceptedAnswer":{"@type":"Answer","text":"No. WT Assist reads War Thunder's live unit objects, camera matrices and shell selector from outside the game, which is how it draws unspotted enemies in Realistic with exact 3D boxes, timers and terrain line of sight."}},{"@type":"Question","name":"Can I get banned?","acceptedAnswer":{"@type":"Answer","text":"Any third-party tool carries some risk, and nobody can honestly promise otherwise. WT Assist reads memory from outside the game, writes nothing, injects nothing, hooks nothing and moves the mouse with ordinary macOS events. Use it at your own risk."}},{"@type":"Question","name":"Can I use one license on two Macs?","acceptedAnswer":{"@type":"Answer","text":"One purchase is one key, bound to one Mac the first time you register in the launcher. Reinstalling on the same Mac is fine. When you move to a new Mac, support handles a free device reset and you log in again."}},{"@type":"Question","name":"Do I aim and click myself?","acceptedAnswer":{"@type":"Answer","text":"No. Hold the aim key: RAGE locks the closest enemy in your FOV circle, leads and compensates drop for your loaded shell, waits for the turret to align and reads SHOT CLEAR, then fires through normal macOS mouse events. Release the key to take over at any moment."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"There is no free tier, but 24-hour trial keys are available on request via GitHub issues. Every paid plan — $19.99 Monthly, $89.99 Yearly, $179.99 Lifetime — includes every feature."}},{"@type":"Question","name":"Where is the changelog?","acceptedAnswer":{"@type":"Answer","text":"The release log on the overview page lists every public build; v1.0.7 (29 Dec 2026) is the current version."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wtassist.net/guide.html#article","headline":"WT Assist Guide — ESP & Aim Control for War Thunder on macOS","description":"Every HUD field explained, the install in six steps, controls, aim points, RAGE tuning, troubleshooting and an FAQ for Mac players.","image":"https://wtassist.net/assets/og.jpg","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"en","mainEntityOfPage":"https://wtassist.net/guide.html","author":{"@type":"Organization","name":"WT Assist","url":"https://wtassist.net/"},"publisher":{"@type":"Organization","name":"WT Assist","logo":{"@type":"ImageObject","url":"https://wtassist.net/assets/og.jpg"}},"about":{"@type":"SoftwareApplication","name":"WT Assist","applicationCategory":"GameApplication","operatingSystem":"macOS 14+ (Apple Silicon M1–M4)","softwareVersion":"1.0.8"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://wtassist.net/guide.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does WT Assist run on Intel Macs?","acceptedAnswer":{"@type":"Answer","text":"No. WT Assist needs macOS 14 or newer on Apple Silicon (M1–M4). There is no Intel, Windows or Linux build yet."}},{"@type":"Question","name":"Does it work with War Thunder from Steam?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use War Thunder through Steam or the standalone launcher, in Ground Battles — Realistic and Arcade are both supported. The overlay finds the game window in windowed and fullscreen modes."}},{"@type":"Question","name":"Is it a screen-capture aimbot?","acceptedAnswer":{"@type":"Answer","text":"No. Screen-capture tools only see pixels that are already visible. WT Assist reads War Thunder's live unit objects, camera matrices and shell selector from outside the game, which is how it draws unspotted enemies in Realistic with exact 3D boxes, timers and terrain line of sight."}},{"@type":"Question","name":"Can I get banned?","acceptedAnswer":{"@type":"Answer","text":"Any third-party tool carries some risk, and nobody can honestly promise otherwise. WT Assist keeps its footprint small: it reads memory from outside the game, writes nothing, injects nothing, hooks nothing and moves the mouse with ordinary macOS events. Use it at your own risk."}},{"@type":"Question","name":"Can I use one license on two Macs?","acceptedAnswer":{"@type":"Answer","text":"One purchase is one key, bound to one Mac the first time you register in the launcher. Reinstalling on the same Mac is fine. When you move to a new Mac, support handles a free device reset and you log in again."}},{"@type":"Question","name":"Do I aim and click myself?","acceptedAnswer":{"@type":"Answer","text":"No. Hold the aim key: RAGE locks the closest enemy in your FOV circle, leads and compensates drop for your loaded shell, waits for the turret to align and reads SHOT CLEAR, then fires through normal macOS mouse events. Release the key to take over at any moment."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"There is no free tier, but 24-hour trial keys are available on request via GitHub issues ↗. Every paid plan — $19.99 Monthly, $89.99 Yearly, $179.99 Lifetime — includes every feature."}},{"@type":"Question","name":"Where is the changelog?","acceptedAnswer":{"@type":"Answer","text":"The release log on the overview page lists every public build; v1.0.8 (29 Dec 2026) is the current version."}}]}]}
 </script>
 </head>
 <body>
@@ -34,14 +35,14 @@
 <div class="topbar">
   <div class="container topbar-in">
     <span><i class="dot live"></i> External fire control for War Thunder</span>
-    <span class="topbar-r"><span>macOS 14+</span><i class="sep">/</i><span>Apple Silicon</span><i class="sep">/</i><a href="index.html#changelog">v1.0.7</a></span>
+    <span class="topbar-r"><span>macOS 14+</span><i class="sep">/</i><span>Apple Silicon</span><i class="sep">/</i><a href="index.html#changelog">v1.0.8</a></span>
   </div>
 </div>
 
 <header class="nav" id="nav">
   <div class="container nav-in">
     <a class="brand" href="index.html" aria-label="WT Assist, home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.5" fill="none" stroke="#ff5c1c" stroke-width="2"/><circle cx="16" cy="16" r="2.3" fill="#c9f04f"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#ff5c1c" stroke-width="2"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.5" fill="none" stroke="#ff5c1c" stroke-width="2"/><circle cx="16" cy="16" r="2.3" fill="#a8ff3e"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#ff5c1c" stroke-width="2"/></svg>
       <span class="brand-name">WT <em>ASSIST</em></span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -56,7 +57,7 @@
     </nav>
     <div class="nav-actions">
       <a class="nav-dl" href="https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip" target="_blank" rel="noopener">Download</a>
-      <a class="btn btn-primary btn-sm" href="index.html#pricing">Get access <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-primary btn-sm" href="index.html#pricing">Get a key <span class="arr" aria-hidden="true">→</span></a>
       <details class="nav-menu">
         <summary aria-label="Open menu"><span class="bars" aria-hidden="true"></span></summary>
         <nav class="nav-menu-panel" aria-label="Mobile">
@@ -82,17 +83,18 @@
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="index.html">WT Assist</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Guide</span>
       </nav>
-      <p class="kicker"><span>Field manual</span><span class="slash">//</span><span>War Thunder · macOS · v1.0.7</span></p>
+      <p class="kicker"><span>Field manual</span><span class="slash">//</span><span>War Thunder · macOS · v1.0.8</span></p>
       <h1>WT Assist Guide<em>ESP &amp; aim control for War Thunder on macOS</em></h1>
       <p class="lead">Everything the overlay draws, how to install it cleanly, and how to tune ESP and RAGE fire control on Apple Silicon — written for Mac players, not changelogs.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="index.html#pricing">Choose a plan <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="index.html#pricing">Get a key <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher <span class="arr" aria-hidden="true">↓</span></a>
       </div>
-      <p class="guide-meta"><span>Updated <b>29 Dec 2026</b></span><span>Applies to <b>v1.0.7</b></span><span>About <b>16 min</b> read</span></p>
+      <p class="guide-meta"><span>Updated <b>29 Dec 2026</b></span><span>Applies to <b>v1.0.8</b></span><span>About <b>16 min</b> read</span></p>
     </div>
     <aside class="spec" aria-label="WT Assist field manual at a glance">
-      <div class="spec-head"><span>Field manual</span><span>v1.0.7</span></div>
+      <div class="spec-head"><span class="term-id"><i class="tdot r"></i><i class="tdot y"></i><i class="tdot g"></i> ~/wt/guide</span><span>v1.0.8</span></div>
+      <div class="term-cmd"><span class="prompt">$</span> cat field_manual.txt</div>
       <dl>
         <div><dt>Platform</dt><dd>macOS 14+<em>Apple Silicon, M1–M4</em></dd></div>
         <div><dt>Access</dt><dd>Read-only<em>0 writes · no hooks</em></dd></div>
@@ -169,7 +171,7 @@
           <p>Keeping the footprint small lowers the risk; it does not make it zero. Any third-party tool carries some risk, and nobody can honestly promise otherwise. <strong>Use it at your own risk</strong> — the full answer is in the <a href="index.html#faq">FAQ</a>.</p>
         </div>
 
-        <p>Every plan unlocks the same system: ESP for all contacts, RAGE fire control, shell-aware ballistics, 164-map terrain line of sight, the tactical overlay and the live <kbd>INSERT</kbd> menu. There are no feature tiers — pick 30 days, 365 days or lifetime on the <a href="index.html#pricing">pricing page</a>.</p>
+        <p>Every plan includes the same system: ESP for all contacts, RAGE fire control, shell-aware ballistics, 164-map terrain line of sight, the tactical overlay and the live <kbd>INSERT</kbd> menu. There are no feature tiers — pick 30 days, 365 days or lifetime on the <a href="index.html#pricing">pricing page</a>.</p>
       </section>
 
       <section class="guide-section" id="hud">
@@ -434,7 +436,7 @@
         <div class="trouble">
           <div>
             <h3>Why does macOS ask for my password when I launch?</h3>
-            <p>The small helper that reads War Thunder's memory runs with administrator rights, so macOS shows its standard prompt when you start. It is the only elevated part: it reads, streams to <code>/tmp</code> and writes nothing back, while the overlay runs as your normal user. If you decline the prompt, the overlay has no live data to draw.</p>
+            <p>The small helper that reads War Thunder's memory runs with administrator rights, so macOS shows its standard prompt when you start. It is the only admin-level part: it reads, streams to <code>/tmp</code> and writes nothing back, while the overlay runs as your normal user. If you decline the prompt, the overlay has no live data to draw.</p>
           </div>
           <div>
             <h3>RAGE will not fire while I hold the aim key</h3>
@@ -462,7 +464,7 @@
           </div>
           <div>
             <h3>How do updates work?</h3>
-            <p>You do not reinstall. At each start the launcher checks for the current payload, downloads the encrypted build from the CDN, verifies it and runs it. <strong>v1.0.7</strong> (29 Dec 2026) is the current version; every change is listed in the <a href="index.html#changelog">changelog</a>.</p>
+            <p>You do not reinstall. At each start the launcher checks for the current payload, downloads the encrypted build from the CDN, verifies it and runs it. <strong>v1.0.8</strong> (29 Dec 2026) is the current version; every change is listed in the <a href="index.html#changelog">changelog</a>.</p>
           </div>
           <div>
             <h3>Plan expired or renewing</h3>
@@ -511,7 +513,7 @@
           </details>
           <details>
             <summary><span class="q-num">08</span> Where is the changelog?<span class="plus" aria-hidden="true"></span></summary>
-            <div class="answer"><p>The <a href="index.html#changelog">release log</a> on the overview page lists every public build; v1.0.7 (29 Dec 2026) is the current version.</p></div>
+            <div class="answer"><p>The <a href="index.html#changelog">release log</a> on the overview page lists every public build; v1.0.8 (29 Dec 2026) is the current version.</p></div>
           </details>
         </div>
       </section>
@@ -526,11 +528,11 @@
       <h2 id="end-title">Enough reading.<br><span class="accent">Go spot something.</span></h2>
     </div>
     <div class="guide-end-side">
-      <p>Every plan unlocks the full system — ESP, RAGE fire control, ballistics, terrain LOS and the live menu. One key covers one Mac, and 24-hour trial keys are available on request.</p>
+      <p>Every plan includes the full system — ESP, RAGE fire control, ballistics, terrain LOS and the live menu. One key covers one Mac, and 24-hour trial keys are available on request.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="index.html#pricing">Choose a plan <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="index.html#pricing">Get a key <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="https://github.com/dr1vr/wtassist/releases/download/v1.0.0/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher <span class="arr" aria-hidden="true">↓</span></a>
-        <span class="note">v1.0.7 · Apple Silicon</span>
+        <span class="note">v1.0.8 · Apple Silicon</span>
       </div>
     </div>
   </div>
@@ -542,11 +544,11 @@
     <div class="footer-main">
       <div class="footer-brand">
         <a class="brand" href="#top" aria-label="WT Assist guide, back to top">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.5" fill="none" stroke="#ff5c1c" stroke-width="2"/><circle cx="16" cy="16" r="2.3" fill="#c9f04f"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#ff5c1c" stroke-width="2"/></svg>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.5" fill="none" stroke="#ff5c1c" stroke-width="2"/><circle cx="16" cy="16" r="2.3" fill="#a8ff3e"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#ff5c1c" stroke-width="2"/></svg>
           <span class="brand-name">WT <em>ASSIST</em></span>
         </a>
         <p>External, read-only ESP and fire control for War Thunder on Apple Silicon.</p>
-        <span class="ver"><i class="dot live"></i> v1.0.7 · macOS 14+ · M1–M4</span>
+        <span class="ver"><i class="dot live"></i> v1.0.8 · macOS 14+ · M1–M4</span>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div class="footer-col">
@@ -620,6 +622,7 @@ document.querySelectorAll(".nav-menu").forEach(function (menu) {
   });
 });
 </script>
+<script src="support.js" defer></script>
 <img src="https://api.wtassist.net/hit?p=guide" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy">
 </body>
 </html>
