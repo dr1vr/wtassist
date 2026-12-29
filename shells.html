@@ -8,8 +8,15 @@
 <meta property="og:title" content="War Thunder shell ballistics — drop, flight time and lead">
 <meta property="og:description" content="Flight time and drop for 17 shells at 500 to 2,000 m, with a range and lead calculator. Free, runs in your browser.">
 <meta property="og:image" content="https://wtassist.net/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WT Assist overlay in War Thunder on macOS">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23040605'/%3E%3Cpath d='M4 24Q15 3 28 20' fill='none' stroke='%23a8ff3e' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="twitter:title" content="War Thunder shell ballistics — drop, flight time and lead">
+<meta name="twitter:description" content="Flight time and drop for 17 shells at 500 to 2,000 m, with a range and lead calculator. Free, runs in your browser.">
+<meta name="twitter:image" content="https://wtassist.net/assets/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
 <link rel="stylesheet" href="support.css">
 <link rel="stylesheet" href="crt.css">
 <style>
@@ -22,19 +29,22 @@ h1{font-size:clamp(46px,6.2vw,84px);line-height:.94;color:var(--green);text-shad
 h1 .hl{color:var(--orange);text-shadow:0 0 14px rgb(255 157 46/.4)}
 h3{font-size:26px;line-height:1.1;color:var(--hi)}
 p{margin:0;max-width:60ch}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--orange);color:#000;padding:6px 14px;text-decoration:none;text-shadow:none}
+.skip:focus{left:8px;top:8px}
+main:focus{outline:none}
 
 /* sticky terminal nav */
 nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:4px 20px;padding:6px var(--pad);min-height:54px;background:rgb(0 0 0/.94);border-bottom:2px solid var(--line);flex-wrap:wrap}
-.logo{font:27px/1 var(--d);text-decoration:none;display:flex;gap:8px;align-items:center;margin-right:auto;color:var(--green);white-space:nowrap;text-shadow:0 0 12px rgb(61 255 116/.3)}
+.logo{font:27px/1 var(--d);text-decoration:none;display:flex;gap:8px;align-items:center;min-height:40px;margin-right:auto;color:var(--green);white-space:nowrap;text-shadow:0 0 12px rgb(61 255 116/.3)}
 .logo::before{content:">";color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
 .logo svg{width:32px;flex:none}
-nav .l{text-decoration:none;color:var(--soft);font:21px/1 var(--m);padding:9px 0;white-space:nowrap;text-shadow:none}
+nav .l{text-decoration:none;color:var(--soft);font:21px/1 var(--m);display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;padding:6px 0;white-space:nowrap;text-shadow:none}
 nav .l:hover{color:var(--orange)}
 .btn,button.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:4px 18px;border:2px solid var(--orange);background:var(--orange);color:#000;font:23px/1.1 var(--m);text-decoration:none;cursor:pointer;border-radius:0;white-space:nowrap;text-shadow:none;transition:background .15s,color .15s,border-color .15s}
 .btn:hover{background:#000;color:var(--orange)}
 .btn.g{background:none;color:var(--green);border-color:var(--green)}
 .btn.g:hover{background:var(--green);color:#000}
-nav .btn{min-height:36px;padding:2px 13px;font-size:22px}
+nav .btn{min-height:40px;padding:2px 13px;font-size:22px}
 
 /* intro */
 header{position:relative;padding:clamp(26px,4.2vw,52px) var(--pad) 6px;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(280px,.78fr);gap:16px 48px;align-items:end}
@@ -104,18 +114,19 @@ th.rng{color:var(--hi);font-size:21px}
 .links a{text-decoration:none}
 
 footer{margin-top:clamp(48px,6vw,84px);border-top:2px solid var(--line);padding:18px var(--pad) 26px;display:flex;justify-content:space-between;gap:8px 40px;flex-wrap:wrap;color:var(--dim);font:20px/1.4 var(--m);background:#000}
-footer a{color:var(--orange)!important;text-decoration:none!important;border-bottom:1px solid rgb(255 157 46/.45);padding-bottom:1px}
+footer a{color:var(--orange)!important;text-decoration:none!important;border-bottom:1px solid rgb(255 157 46/.45);min-height:40px;padding-bottom:1px}
 footer a:hover{color:var(--green)!important;border-color:var(--green)}
 
 @media(max-width:1100px){nav{gap:4px 14px}nav .l{font-size:20px}}
 @media(max-width:1000px){header,.intro{grid-template-columns:minmax(0,1fr)}nav .l{display:none}.ctl{grid-template-columns:1fr 1fr}.out{grid-template-columns:1fr 1fr}.out div:nth-child(2){border-right:0}.out div:nth-child(1),.out div:nth-child(2){border-bottom:2px solid var(--line)}.notes{grid-template-columns:minmax(0,1fr)}.swipe{display:block}}
 @media(max-width:600px){footer{padding-bottom:86px}.cap{flex-wrap:wrap;gap:0 12px;padding:3px 12px;font-size:19px}}
-@media(max-width:560px){.hint,.airnote{padding-left:12px;padding-right:12px;font-size:20px}.ctl{grid-template-columns:1fr}.ctl label:first-child{grid-column:1/-1}nav{padding:4px 14px;min-height:50px;gap:6px 10px}.logo{font-size:24px;gap:6px}.logo svg{width:28px}nav .btn{min-height:36px;padding:2px 11px;font-size:21px}header{padding-top:22px}header .row .btn{flex:1 1 100%}.out div{padding:10px 11px 12px}.out b{font-size:34px}.links .btn{flex:1 1 100%}}
+@media(max-width:560px){.hint,.airnote{padding-left:12px;padding-right:12px;font-size:20px}.ctl{grid-template-columns:1fr}.ctl label:first-child{grid-column:1/-1}nav{padding:4px 14px;min-height:50px;gap:6px 10px}.logo{font-size:24px;gap:6px}.logo svg{width:28px}nav .btn{min-height:40px;padding:2px 11px;font-size:21px}header{padding-top:22px}header .row .btn{flex:1 1 100%}.out div{padding:10px 11px 12px}.out b{font-size:34px}.links .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
+<a class="skip" href="#top">Skip to content</a>
 <nav aria-label="Main"><a class="logo" href="#top"><svg viewBox="0 0 34 22" style="width:34px" aria-hidden="true"><path d="M1 20Q16-9 33 15" fill="none" stroke="#ff9d2e" stroke-width="3"/><path d="M1 20H33" stroke="#3dff74" stroke-width="1.5"/></svg>Shells</a>
 <a class="l" href="index.html">Home</a><a class="l" href="guide.html">Guide</a><a class="l" href="holdover.html">Calculator</a><a class="l" href="forum.html">Forum</a><a class="l" href="status.html">Status</a><a class="btn" href="#calc">Open calculator</a></nav>
-<main id="top">
+<main id="top" tabindex="-1">
 <header><div><p class="kick">Free reference <span>//</span> 17 shells, 500 to 2,000 m</p><h1>Shell drop, <span class="hl">on file</span></h1></div><div><p>Flight time and gravity drop for the shells in the Holdover shell list, worked out with the same flat-fire model and set out at four ranges.</p><div class="row"><a class="btn" href="#calc">Work out a range</a><a class="btn g" href="#table">Read the table</a></div></div></header>
 
 <section id="calc" aria-label="Range, drop and lead calculator"><div class="intro"><h2>Range, drop and lead</h2><p>Pick a shell, set the distance to the target, and describe how the target is moving. Flight time, drop and lead follow from the same model as the table.</p></div>
@@ -178,5 +189,5 @@ footer a:hover{color:var(--green)!important;border-color:var(--green)}
 </ol>
 <div class="row links"><a class="btn g" href="holdover.html">Full calculator, tank and air mode</a><a class="btn g" href="index.html#pricing">WT Assist plans &amp; pricing</a></div>
 </section>
-</main><footer><span>Shells, 29 December 2026. Free reference from <a href="index.html">WT Assist</a> — ESP, ballistics &amp; fire control for War Thunder on macOS. <a href="index.html#pricing">Plans &amp; pricing</a> · <a href="holdover.html">Holdover calculator</a> · <a href="guide.html">Field guide</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a></span><span>An independent reference, not affiliated with any game publisher.</span></footer>
+</main><footer><span>Shells, 29 December 2026. Free reference from <a href="index.html">WT Assist</a> — ESP, ballistics &amp; fire control for War Thunder on macOS. <a href="index.html#pricing">Plans &amp; pricing</a> · <a href="holdover.html">Holdover calculator</a> · <a href="guide.html">Field guide</a> · <a href="shells.html">Shells</a> · <a href="download.html">Download</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a></span><span>An independent reference, not affiliated with any game publisher.</span></footer>
 <script src="support.js" defer></script><script src="shells.js" defer></script><img src="https://api.wtassist.net/hit?p=shells" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy"></body></html>

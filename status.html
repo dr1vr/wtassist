@@ -11,15 +11,16 @@
 <meta property="og:url" content="https://wtassist.net/status.html">
 <meta property="og:title" content="WT Assist Status — undetected · v1.0.12 · patch watch">
 <meta property="og:description" content="All systems normal. External, read-only overlay tested against War Thunder 2.53.0.47 on Apple Silicon. Patch watch, release history, update FAQ.">
-<meta property="og:image" content="https://wtassist.net/assets/og.jpg">
+<meta property="og:image" content="https://wtassist.net/assets/og_status.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WT Assist overlay in War Thunder on macOS">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WT Assist Status — undetected · v1.0.12 · patch watch">
 <meta name="twitter:description" content="All systems normal. Tested against War Thunder 2.53.0.47 on Apple Silicon. Last checked 29 Dec 2026, 21:50 CET.">
-<meta name="twitter:image" content="https://wtassist.net/assets/og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23040605'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ff5c1c' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23a8ff3e'/%3E%3Cpath d='M32 6v12M32 46v12M6 32h12M46 32h12' stroke='%23a8ff3e' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta name="twitter:image" content="https://wtassist.net/assets/og_status.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
 <link rel="stylesheet" href="support.css">
 <link rel="stylesheet" href="crt.css">
 <style>
@@ -96,6 +97,15 @@ h1{font-size:clamp(42px,7.2vw,84px);line-height:.94;color:var(--green);text-shad
 .cta-row{display:flex;flex-wrap:wrap;gap:10px}
 .cta-row .btn{flex:1 1 150px}
 
+/* accessibility: skip link, >=40px tap targets; inline prose links get a taller hit area without moving text */
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--orange);color:#000;padding:6px 14px;text-decoration:none;text-shadow:none}
+.skip:focus{left:8px;top:8px}
+main:focus{outline:none}
+.top nav a{min-width:40px;justify-content:center}
+footer a{min-height:40px}
+footer nav a{min-width:40px;justify-content:center}
+.sub a,.opts a,.next a,.faq a{padding-block:10px}
+
 @media(max-width:860px){
   .checks{grid-template-columns:minmax(0,1fr)}
   .cta-in{grid-template-columns:minmax(0,1fr)}
@@ -117,6 +127,7 @@ h1{font-size:clamp(42px,7.2vw,84px);line-height:.94;color:var(--green);text-shad
 </script>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 
 <header class="wrap top">
   <a class="brand" href="index.html" aria-label="WT Assist, home"><span class="o" aria-hidden="true">&gt;</span>wtassist</a>
@@ -130,7 +141,7 @@ h1{font-size:clamp(42px,7.2vw,84px);line-height:.94;color:var(--green);text-shad
   </nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
 <section class="wrap hero" aria-labelledby="h1">
   <div class="win">
@@ -255,7 +266,7 @@ thread: forum → Announcements</code>
 
 <footer id="changelog"><div class="wrap">
   <p class="rel"><span class="o">releases</span> <b>v1.0.12</b> latest: faster LOS at 300+ units, missile fire cadence, exact trigger-frame tolerance · <b>v1.0.11</b> projection audit, retina/window-capture safe, tiny far boxes · <b>v1.0.10</b> smoothed lead velocity, richer telemetry, wreck fix · <b>v1.0.9</b> spawn-protection RAGE, SAM aiming, terminal skin · <b>v1.0.7</b> reload-aware RAGE, LOCK label, 3D air lead · <b>v1.0.6</b> far labels · <b>v1.0.5</b> loop guard</p>
-  <div class="foot"><span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment. <span class="o">v1.0.12</span></span><nav aria-label="Footer"><a href="index.html">home</a><a href="index.html#pricing">pricing</a><a href="guide.html">guide</a><a href="holdover.html">calculator</a><a href="forum.html">forum</a><a href="status.html">status</a><a href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">gumroad</a><a href="forum.html#/c/support">support</a></nav></div>
+  <div class="foot"><span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment. <span class="o">v1.0.12</span></span><nav aria-label="Footer"><a href="index.html">home</a><a href="index.html#pricing">pricing</a><a href="guide.html">guide</a><a href="holdover.html">calculator</a><a href="shells.html">shells</a><a href="forum.html">forum</a><a href="status.html">status</a><a href="download.html">download</a><a href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">gumroad</a><a href="forum.html#/c/support">support</a></nav></div>
 </div></footer>
 
 <script src="support.js" defer></script>

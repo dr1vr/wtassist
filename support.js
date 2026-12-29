@@ -67,7 +67,7 @@
       '<p>Moving to another Mac? Support resets the device once, free — post in Support &amp; Bug Reports at ' + A_ISSUES + ', then log in again through the launcher. No new purchase needed.</p>' },
 
     { id: 'updates', keywords: ['update', 'updates', 'updated', 'updating', 'upgrade', 'upgrades', 'new version', 'latest version', 'latest build', 'version', 'versions', 'changelog', 'change log', 'release notes', 'patch', 'patches', 'auto update', 'auto-update', 'new build', 'current version', 'what version', 'new update', 'game update'], answer:
-      '<p>Updates come through the launcher: each start checks for the current build, downloads it, verifies it and runs it. No reinstall and no manual patches. The current version is v1.0.11.</p>' +
+      '<p>Updates come through the launcher: each start checks for the current build, downloads it, verifies it and runs it. No reinstall and no manual patches. The current version is v1.0.12.</p>' +
       '<p>Release notes are in the <a href="index.html#changelog">changelog</a>.</p>' },
 
     { id: 'safety', chip: 'Is it safe?', keywords: ['ban', 'banned', 'bans', 'ban risk', 'ban wave', 'ban chance', 'hwid ban', 'get banned', 'get me banned', 'get ban', 'will i get banned', 'will i be banned', 'can i get banned', 'safe', 'safety', 'risk', 'risky', 'detect', 'detected', 'detection', 'undetected', 'is it detected', 'anti-cheat', 'anticheat', 'anti cheat', 'battleye', 'easy anti-cheat', 'eac', 'read-only', 'read only', 'inject', 'injection', 'hook', 'hooks', 'external', 'writes', 'caught', 'legit', 'allowed', 'against the rules', 'tos', 'vac'], answer:
