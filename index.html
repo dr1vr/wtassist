@@ -210,7 +210,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn btn-ghost" data-plan="lifetime" href="#pricing">Get Lifetime</a>
       </div>
     </div>
-    <p class="note">Secure checkout &amp; instant license key delivery. 1 device per license · 24h trial keys available on Discord.</p>
+    <p class="note">Secure checkout via Gumroad · instant license key delivery (shown on your receipt and library) · 1 device per license · 24h trial keys on request.</p>
   </div>
 </section>
 
@@ -238,10 +238,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 // Checkout links: replace the "#" URLs with your Gumroad / LemonSqueezy / Stripe payment links.
 var CHECKOUT = {
-  monthly:  "#pricing",
-  yearly:   "#pricing",
-  lifetime: "#pricing",
-  trial:    "#pricing"
+  monthly:  "https://simcolabs.gumroad.com/l/wt-assist-monthly",
+  yearly:   "https://simcolabs.gumroad.com/l/wt-assist-yearly",
+  lifetime: "https://simcolabs.gumroad.com/l/wt-assist-lifetime",
+  trial:    "#faq"
 };
 document.querySelectorAll("[data-plan]").forEach(function (a) {
   var plan = a.getAttribute("data-plan");
