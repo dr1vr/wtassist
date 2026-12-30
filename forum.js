@@ -135,8 +135,9 @@
         '<button class="btn sm" data-act="logout">Log out</button>';
     }
     return '<span>Browsing as guest.</span><span class="sp"></span>' +
+      '<a class="btn sm go" href="index.html#pricing">Get access</a>' +
       '<button class="btn sm" data-act="login">Log in</button>' +
-      '<button class="btn sm go" data-act="register">Register</button>';
+      '<button class="btn sm" data-act="register">Register</button>';
   }
 
   /* ---------------- modals ---------------- */
