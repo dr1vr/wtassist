@@ -93,11 +93,13 @@ h1{font-size:clamp(38px,4.7vw,60px)}
 .read div{padding:14px 16px;border-left:1px solid var(--line)}.read div:first-child{border:0}
 .read dt{font-size:13px;color:var(--dim)}.read dd{font-size:18px;font-weight:600;white-space:nowrap}
 figcaption{margin-top:12px;font-size:14px;color:var(--dim)}
+.hero .kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);font-weight:600;margin-bottom:16px}
 @media(max-width:940px){.hero .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.hero .shot svg{aspect-ratio:4/3}.read div{padding:12px 8px}.read dd{font-size:15px}}
 </style>
 <section class="hero"><div class="w">
   <div>
+    <p class="kick">War Thunder cheat · macOS · ESP + aimbot</p>
     <h1>Learn the shot before you take it.</h1>
     <p>WT Assist is an external, read-only cheat for War Thunder ground battles on macOS. ESP boxes mark every enemy vehicle with its name, range and reload state, the ballistics solver draws drop and lead for the shell you have loaded, and RAGE is the aimbot: hold one key and it fires when the shot is on target.</p>
     <div class="acts"><a class="btn go" href="#pricing">Get access</a><a class="btn" href="forum.html">Open forum</a></div>
@@ -208,17 +210,21 @@ aside dl div{display:flex;justify-content:space-between;padding:3px 0}aside dd{c
 <style>
 .shots-real{display:grid;gap:32px;margin-top:36px}
 .shots-real figure{margin:0}.shots-real a{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0d0d0c}
-.shots-real img{display:block;width:100%;height:auto}
-.shots-real figcaption{margin-top:12px;font-size:15px;color:var(--dim);max-width:82ch}
+.shots-real img,.shots-real video{display:block;width:100%;height:auto}
+.shots-real video{background:#0d0d0c}
+.shots-real figcaption{margin-top:12px;font-size:15px;color:var(--dim);max-width:84ch}
 .shots-real b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px;font-size:16px}
+.shots-real kbd{font:500 13px/1 ui-monospace,"SF Mono",Menlo,monospace;padding:2px 6px;border:1px solid var(--line);border-radius:2px;color:var(--ink)}
 </style>
 <section id="screens"><div class="w">
   <h2>The cheat in a real battle</h2>
-  <p class="dim" style="margin-top:14px;max-width:64ch">In-game captures with the overlay running — no mock-ups. Red ESP boxes and labels sit on every enemy vehicle, the amber box marks the target under the reticle, and the ring is the aimbot's field of view.</p>
+  <p class="dim" style="margin-top:14px;max-width:66ch">Screen captures from War Thunder 2.53 with overlay 1.0.12 running in Ground Battles: a 2S38, the HUD exactly as it draws. Red labels carry each enemy's vehicle, range and state; the line at the top left is the overlay's own status — enemies, shell, FOV, line of sight.</p>
   <div class="shots-real">
-    <figure><a href="assets/shot_battle.jpg" target="_blank" rel="noopener"><img src="assets/shot_battle.jpg" width="1400" height="573" loading="lazy" alt="ESP overlay in battle: red boxes with vehicle names and distances over enemy tanks across a field"></a><figcaption><b>Behind cover — ESP boxes across the field</b>Every enemy in view is boxed and labelled with its vehicle name and distance, including tanks that are still hull-down behind the ridge. Enemy markers also sit on the minimap.</figcaption></figure>
-    <figure><a href="assets/shot_scope.jpg" target="_blank" rel="noopener"><img src="assets/shot_scope.jpg" width="1400" height="573" loading="lazy" alt="Gunner sight with ESP boxes over enemy vehicles hidden in bushes, a LOCK label at the reticle and the aimbot FOV ring"></a><figcaption><b>Gunner sight — boxes through foliage</b>In the scope the boxes stay on the enemy through bushes, with the LOCK label at the reticle, the target box and the field-of-view ring the aimbot works inside.</figcaption></figure>
-    <figure><a href="assets/shot_third.jpg" target="_blank" rel="noopener"><img src="assets/shot_third.jpg" width="1400" height="573" loading="lazy" alt="Third-person view with ESP boxes on enemy tanks, an amber target box and the aimbot FOV ring"></a><figcaption><b>Third person — target box and FOV ring</b>Tanks in the open are tracked as they move. The amber box is the current target; pressing and holding the aim key fires only inside the ring.</figcaption></figure>
+    <figure><video autoplay loop muted playsinline preload="metadata" poster="assets/demo_poster.jpg" width="1280" height="544" aria-label="Ten seconds of gameplay with the WT Assist overlay: a 2S38 driving in third person with enemy labels across the field, then the gunner sight on a target"><source src="assets/demo.mp4" type="video/mp4"><source src="assets/demo.webm" type="video/webm"></video><figcaption><b>Ten seconds in battle — third person, then the gunner sight</b>A 2S38 crossing El Alamein: enemy labels across the field, kill feed and minimap markers, then the target in the scope. <a href="assets/demo.mp4" target="_blank" rel="noopener">Open the clip as MP4</a>.</figcaption></figure>
+    <figure><a href="assets/shot_third.jpg" target="_blank" rel="noopener"><img src="assets/shot_third.jpg" width="1600" height="678" loading="lazy" alt="Third-person view from a 2S38 with red ESP labels on enemy vehicles across the field: Leopard 2 (PzBtl 123) 839m, Lvkv 9040C 776m, Rooikat MTTD 1045m, CRV Block 2 1139m BREECH"></a><figcaption><b>Third person — every enemy across the field</b>Leopard 2 (PzBtl 123) at 839 m with its artillery timer, Lvkv 9040C at 776 m, Rooikat MTTD at 1,045 m, CRV Block 2 at 1,139 m with breech state. Kill feed and minimap markers come with it.</figcaption></figure>
+    <figure><a href="assets/shot_scope.jpg" target="_blank" rel="noopener"><img src="assets/shot_scope.jpg" width="1600" height="678" loading="lazy" alt="Gunner sight on a Leopard 2 (PzBtl 123) at 617 metres with a target box, a yellow lead line, the text LEAD 0.72s DROP 0.9m and the aimbot FOV ring at the crosshair"></a><figcaption><b>Gunner sight — target box, lead line and drop</b>Leopard 2 (PzBtl 123) at 617 m: the box sits on the vehicle, the yellow line is the lead and the solution reads LEAD 0.72 s · DROP 0.9 m. The ring at the crosshair is RAGE's 30 px field of view.</figcaption></figure>
+    <figure><a href="assets/shot_battle.jpg" target="_blank" rel="noopener"><img src="assets/shot_battle.jpg" width="1600" height="678" loading="lazy" alt="Wide gunner sight on a rock ridge with ESP labels: CRV Block 2 1095m BREECH, Leopard 2 (PzBtl 123) 938m and PUMA 683m"></a><figcaption><b>Scope, wide — what sits behind the rock</b>CRV Block 2 at 1,095 m with its breech out, Leopard 2 at 938 m and PUMA at 683 m, each with its own box, while range, ammo and the kill feed stay on screen.</figcaption></figure>
+    <figure><a href="assets/shot_smoke.jpg" target="_blank" rel="noopener"><img src="assets/shot_smoke.jpg" width="1600" height="678" loading="lazy" alt="Gunner sight with explosion smoke beside a rock ridge and red ESP labels on a group of enemy vehicles, with artillery timers"><figcaption><b>After the hit — smoke does not hide anything</b>A cluster of enemy vehicles along the ridge line, each still boxed with its vehicle name, range and artillery timer while the smoke is still in the air.</figcaption></figure>
   </div>
 </div></section>
 
@@ -281,6 +287,14 @@ $('menu').addEventListener('click',()=>menu(!$('nav').classList.contains('open')
 $('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;menu(false);if(a.hash==='#guides')pick('Guide');if(a.hash==='#forum')pick('All')});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 }
+</script>
+<script>
+(() => { const vids = document.querySelectorAll('#screens video'); vids.forEach(v => {
+  const go = () => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
+  go();
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) go(); }), { threshold: 0.25 }).observe(v);
+  v.addEventListener('click', () => { if (v.paused) go(); else v.pause(); });
+}); })();
 </script>
 <script src="support.js"></script>
 <img src="https://api.wtassist.net/hit?p=index" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy">
