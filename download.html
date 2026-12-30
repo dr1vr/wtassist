@@ -194,6 +194,13 @@ details p+p{margin-top:8px}
 }
 @media(max-width:480px){.chk-list li{grid-template-columns:18px 64px minmax(0,1fr);gap:2px 8px}}
 .btn.done,.btn.go.done{border-color:#3c4a34;color:var(--ok)}.btn.go.done{background:none}
+
+/* Gumroad overlay buttons keep the site look */
+a.gumroad-button{display:inline-flex !important;align-items:center !important;justify-content:center !important;min-height:48px !important;padding:0 24px !important;border:1px solid #5b5850 !important;border-radius:3px !important;background:transparent !important;background-image:none !important;color:var(--ink) !important;font:600 16px/1 "Schibsted Grotesk",Arial,sans-serif !important;text-transform:none !important;letter-spacing:0 !important;text-shadow:none !important;box-shadow:none !important}
+a.gumroad-button:hover{border-color:var(--ink) !important}
+a.gumroad-button.go{background:var(--ember) !important;border-color:var(--ember) !important;color:#17120f !important}
+a.gumroad-button.go:hover{background:#ee8352 !important}
+a.gumroad-button .logo-full{display:none !important}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://wtassist.net/download.html#webpage","url":"https://wtassist.net/download.html","name":"Download WT Assist 1.0.12 for macOS","description":"Download WTAssist-macOS.zip (441 KB, sha256 6353d78e…d59b1) and install the WT Assist cheat overlay on an Apple Silicon Mac: four steps, what happens on start, requirements, pricing and answers.","inLanguage":"en","isPartOf":{"@id":"https://wtassist.net/#website"},"about":{"@id":"https://wtassist.net/#software"},"primaryImageOfPage":"https://wtassist.net/assets/og_download.jpg"},{"@type":"HowTo","@id":"https://wtassist.net/download.html#howto","name":"How to install WT Assist on macOS","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Terminal"}],"supply":[{"@type":"HowToSupply","name":"WTAssist-macOS.zip"},{"@type":"HowToSupply","name":"WT Assist licence key"}],"step":[{"@type":"HowToStep","position":1,"name":"Download and unzip","text":"Download WTAssist-macOS.zip, check its SHA-256 checksum, unzip it and open Terminal in the unzipped folder."},{"@type":"HowToStep","position":2,"name":"Run the installer","text":"Run bash install.sh https://api.wtassist.net --with-deps in Terminal. The first run installs the Python packages numpy, OpenCV and PyObjC and puts WT Assist.app on your Desktop."},{"@type":"HowToStep","position":3,"name":"Register this Mac","text":"Open WT Assist.app, choose Register, paste the licence key from the Gumroad receipt and pick a username and password. One key binds to one Mac; a reset is free."},{"@type":"HowToStep","position":4,"name":"Start War Thunder","text":"Start War Thunder and hold your aim key. INSERT opens the menu, END quits."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Download","item":"https://wtassist.net/download.html"}]}]}
@@ -366,9 +373,9 @@ details p+p{margin-top:8px}
 <section class="sec" id="pricing"><div class="w">
   <div class="shead"><h2>Licence and pricing</h2><p>A licence key is required to register the launcher. Every plan is the same full cheat overlay; plans differ only in how long the key lasts. Instant delivery by Gumroad, USD, one key = one Mac, free device reset.</p></div>
   <div class="plans">
-    <article><h3>Monthly</h3><p class="price">$19.99</p><p class="dim">30 days of access</p><ul><li>Full overlay and ballistics</li><li>One Mac per key</li><li>Forum support</li></ul><a class="btn" href="https://simcolabs.gumroad.com/l/wt-assist-monthly" target="_blank" rel="noopener">Choose Monthly</a></article>
-    <article><h3>Yearly</h3><p class="price">$89.99</p><p class="dim">365 days of access · about $7.50 a month, save 62%</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn go" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Choose Yearly</a></article>
-    <article><h3>Lifetime</h3><p class="price">$179.99</p><p class="dim">One payment, no expiry</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn" href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" target="_blank" rel="noopener">Choose Lifetime</a></article>
+    <article><h3>Monthly</h3><p class="price">$19.99</p><p class="dim">30 days of access</p><ul><li>Full overlay and ballistics</li><li>One Mac per key</li><li>Forum support</li></ul><a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-monthly" target="_blank" rel="noopener">Choose Monthly</a></article>
+    <article><h3>Yearly</h3><p class="price">$89.99</p><p class="dim">365 days of access · about $7.50 a month, save 62%</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn gumroad-button go" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Choose Yearly</a></article>
+    <article><h3>Lifetime</h3><p class="price">$179.99</p><p class="dim">One payment, no expiry</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" target="_blank" rel="noopener">Choose Lifetime</a></article>
   </div>
   <p class="fine">No key yet? 24-hour trial keys are free on request in the <a href="forum.html?c=support">forum support board</a>. You can also practise gunnery in the browser with <a href="holdover.html">Holdover</a>: drop, lead and range, no install and no game needed.</p>
 </div></section>
@@ -623,6 +630,7 @@ document.querySelectorAll("[data-copy]").forEach(function (btn) {
   btn.addEventListener("click", run);
 })();
 </script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 <script src="support.js"></script>
 <img src="https://api.wtassist.net/hit?p=download" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none">
 </body>

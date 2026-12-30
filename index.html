@@ -34,6 +34,13 @@ p{text-wrap:pretty}a{color:inherit}.dim,small{color:var(--dim)}small{font-size:1
 .btn:hover{border-color:var(--ink)}.btn.go{background:var(--ember);border-color:var(--ember);color:#17120f}.btn.go:hover{background:#ee8352}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Gumroad overlay buttons keep the site look */
+a.gumroad-button{display:inline-flex !important;align-items:center !important;justify-content:center !important;min-height:48px !important;padding:0 24px !important;border:1px solid #5b5850 !important;border-radius:3px !important;background:transparent !important;background-image:none !important;color:var(--ink) !important;font:600 16px/1 "Schibsted Grotesk",Arial,sans-serif !important;text-transform:none !important;letter-spacing:0 !important;text-shadow:none !important;box-shadow:none !important}
+a.gumroad-button:hover{border-color:var(--ink) !important}
+a.gumroad-button.go{background:var(--ember) !important;border-color:var(--ember) !important;color:#17120f !important}
+a.gumroad-button.go:hover{background:#ee8352 !important}
+a.gumroad-button .logo-full{display:none !important}
 </style>
 </head>
 <body id="top">
@@ -244,11 +251,11 @@ aside dl div{display:flex;justify-content:space-between;padding:3px 0}aside dd{c
 <section id="pricing" style="background:var(--up)"><div class="w">
   <h2>Pricing</h2><p class="dim" style="margin-top:14px">Every plan buys the same full cheat. The only difference is how long the key lives. Instant delivery by Gumroad, USD, one key per Mac.</p>
   <div class="plans">
-    <article><h3>Monthly</h3><p class="price">$19.99</p><p class="dim">30 days of access</p><ul><li>Full overlay and ballistics</li><li>One Mac per key</li><li>Forum support</li></ul><a class="btn" href="https://simcolabs.gumroad.com/l/wt-assist-monthly" target="_blank" rel="noopener">Choose Monthly</a></article>
-    <article><h3>Yearly</h3><p class="price">$89.99</p><p class="dim">12 months, about $7.50 a month · save 62%</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn go" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Choose Yearly</a></article>
-    <article><h3>Lifetime</h3><p class="price">$179.99</p><p class="dim">One payment, no expiry</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn" href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" target="_blank" rel="noopener">Choose Lifetime</a></article>
+    <article><h3>Monthly</h3><p class="price">$19.99</p><p class="dim">30 days of access</p><ul><li>Full overlay and ballistics</li><li>One Mac per key</li><li>Forum support</li></ul><a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-monthly" rel="noopener">Choose Monthly</a></article>
+    <article><h3>Yearly</h3><p class="price">$89.99</p><p class="dim">12 months, about $7.50 a month · save 62%</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn go gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" rel="noopener">Choose Yearly</a></article>
+    <article><h3>Lifetime</h3><p class="price">$179.99</p><p class="dim">One payment, no expiry</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" rel="noopener">Choose Lifetime</a></article>
   </div>
-  <p id="note" role="status">Free 24-hour trial keys: ask once a month in <a href="forum.html?c=support">Support &amp; Bug Reports</a> on the forum — a free forum account is all it takes. Instant key via Gumroad · one key = one Mac · free device reset.</p>
+  <p id="note" role="status">Free 24-hour trial keys: ask once a month in <a href="forum.html?c=support">Support &amp; Bug Reports</a> on the forum — a free forum account is all it takes. Checkout opens right here on the page — card, PayPal, Apple Pay or Google Pay via Gumroad · one key = one Mac · free device reset.</p>
   <ul class="trust">
     <li><b>Instant delivery</b>Key by e-mail from Gumroad, right after payment.</li>
     <li><b>One key, one Mac</b>Free device reset in the forum if you change Macs.</li>
@@ -328,6 +335,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
   v.addEventListener('click', () => { if (v.paused) go(); else v.pause(); });
 }); })();
 </script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 <script src="support.js"></script>
 <img src="https://api.wtassist.net/hit?p=index" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none">
 </body>

@@ -209,6 +209,13 @@ main:focus{outline:none}
   .end-row{flex-direction:column}
   .end-row .btn{flex:1 1 auto;width:100%}
 }
+
+/* Gumroad overlay buttons keep the site look */
+a.gumroad-button{display:inline-flex !important;align-items:center !important;justify-content:center !important;min-height:48px !important;padding:0 24px !important;border:1px solid #5b5850 !important;border-radius:3px !important;background:transparent !important;background-image:none !important;color:var(--ink) !important;font:600 16px/1 "Schibsted Grotesk",Arial,sans-serif !important;text-transform:none !important;letter-spacing:0 !important;text-shadow:none !important;box-shadow:none !important}
+a.gumroad-button:hover{border-color:var(--ink) !important}
+a.gumroad-button.go{background:var(--ember) !important;border-color:var(--ember) !important;color:#17120f !important}
+a.gumroad-button.go:hover{background:#ee8352 !important}
+a.gumroad-button .logo-full{display:none !important}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wtassist.net/guide.html#article","headline":"WT Assist Guide — ESP, aimbot and fire control for War Thunder on macOS","description":"Every HUD field explained, the install in six steps, controls, aim points, RAGE tuning, troubleshooting and an FAQ for Mac players.","image":"https://wtassist.net/assets/og.jpg","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"en","mainEntityOfPage":"https://wtassist.net/guide.html","author":{"@type":"Organization","name":"WT Assist","url":"https://wtassist.net/"},"publisher":{"@type":"Organization","name":"WT Assist","logo":{"@type":"ImageObject","url":"https://wtassist.net/assets/og.jpg"}},"about":{"@type":"SoftwareApplication","name":"WT Assist","applicationCategory":"GameApplication","operatingSystem":"macOS 14+ (Apple Silicon M1–M4)","softwareVersion":"1.0.12"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://wtassist.net/guide.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does WT Assist run on Intel Macs?","acceptedAnswer":{"@type":"Answer","text":"No. WT Assist needs macOS 14 or newer on Apple Silicon (M1–M4). There is no Intel, Windows or Linux build yet."}},{"@type":"Question","name":"Does it work with War Thunder from Steam?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use War Thunder through Steam or the standalone launcher, in Ground Battles — Realistic and Arcade are both supported. The overlay finds the game window in windowed and fullscreen modes."}},{"@type":"Question","name":"Is it a screen-capture aimbot?","acceptedAnswer":{"@type":"Answer","text":"No. Screen-capture cheats only see pixels that are already visible. WT Assist reads War Thunder's live unit objects, camera matrices and shell selector from outside the game, which is how it draws unspotted enemies in Realistic with exact 3D boxes, timers and terrain line of sight."}},{"@type":"Question","name":"Can I get banned?","acceptedAnswer":{"@type":"Answer","text":"Any third-party cheat carries some risk, and nobody can honestly promise otherwise. WT Assist keeps its footprint small: it reads memory from outside the game, writes nothing, injects nothing, hooks nothing and moves the mouse with ordinary macOS events. Use it at your own risk."}},{"@type":"Question","name":"Can I use one license on two Macs?","acceptedAnswer":{"@type":"Answer","text":"One purchase is one key, bound to one Mac the first time you register in the launcher. Reinstalling on the same Mac is fine. When you move to a new Mac, support handles a free device reset and you log in again."}},{"@type":"Question","name":"Do I aim and click myself?","acceptedAnswer":{"@type":"Answer","text":"No. Hold the aim key: RAGE locks the closest enemy in your FOV circle, leads and compensates drop for your loaded shell, waits for the turret to align and reads SHOT CLEAR, then fires through normal macOS mouse events. Release the key to take over at any moment."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"There is no free tier, but 24-hour trial keys are available on request in the forum's Support & Bug Reports board. Every paid plan — $19.99 Monthly, $89.99 Yearly, $179.99 Lifetime — includes every feature."}},{"@type":"Question","name":"Where is the changelog?","acceptedAnswer":{"@type":"Answer","text":"The release log on the overview page lists every public build; v1.0.12 (29 Dec 2026) is the current version."}}]}]}
@@ -670,7 +677,7 @@ main:focus{outline:none}
       <div class="end-actions">
         <a class="btn go main" href="index.html#pricing">Get a key</a>
         <div class="end-row">
-          <a class="btn" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Buy yearly — $89.99</a>
+          <a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Buy yearly — $89.99</a>
           <a class="btn" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher</a>
         </div>
         <span class="end-note">v1.0.12 · Apple Silicon · 24-hour trial keys on request</span>
@@ -760,6 +767,7 @@ document.querySelectorAll("[data-copy]").forEach(function (btn) {
   update();
 })();
 </script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
 <script src="support.js"></script>
 <img src="https://api.wtassist.net/hit?p=guide" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none">
 </body>
