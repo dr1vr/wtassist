@@ -2,335 +2,394 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Download — WT Assist</title>
-<meta name="description" content="Download WTAssist-macOS.zip (451 KB): the launcher logs in, downloads the compiled build, verifies it and starts everything. Four install steps, requirements and answers for Apple Silicon Macs.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0c0b">
+<title>Download WT Assist for macOS — launcher and install | WT Assist</title>
+<meta name="description" content="Download WTAssist-macOS.zip (451 KB): the launcher logs in, downloads the compiled build, verifies it and starts everything. Four install steps, requirements and answers for Apple Silicon Macs.">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://wtassist.net/download.html">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
-<link rel="apple-touch-icon" href="assets/icon-512.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="WT Assist">
 <meta property="og:url" content="https://wtassist.net/download.html">
-<meta property="og:title" content="Download — WT Assist">
+<meta property="og:title" content="Get the launcher. — WT Assist for macOS">
 <meta property="og:description" content="WTAssist-macOS.zip, 451 KB. The launcher logs in, downloads the compiled build, verifies it and starts everything. Four steps to install on Apple Silicon.">
 <meta property="og:image" content="https://wtassist.net/assets/og_download.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WT Assist overlay in War Thunder on macOS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Download — WT Assist">
+<meta name="twitter:title" content="Get the launcher. — WT Assist for macOS">
 <meta name="twitter:description" content="WTAssist-macOS.zip, 451 KB. Four steps to install, what happens on start, requirements and answers.">
 <meta name="twitter:image" content="https://wtassist.net/assets/og_download.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Saira+Extra+Condensed:wght@600;800&display=swap">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<link rel="stylesheet" href="support.css">
+<link rel="stylesheet" href="crt.css">
 <style>
-:root{--bg:#0b0c0b;--p:#131513;--p2:#1b1e1a;--panel:#131513;--line:#31362e;--hi:#454c40;--ink:#dce1d5;--dim:#9ba392;--g:#a8ff1e;--a:#f4b41a;--r:#ff6a4a;--lime:#a8ff1e;--amber:#f4b41a;--ok:#a8ff1e;--disp:"Saira Extra Condensed","Arial Narrow",Impact,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,monospace;--head:var(--disp)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;color-scheme:dark;background:var(--bg) repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 1px 4px);color:var(--ink);font:14px/1.6 var(--mono);font-variant-ligatures:none;overflow-x:clip}
-.w{width:min(1320px,100% - 32px);margin-inline:auto}
-main:focus{outline:none}
-.skip{position:absolute;left:-9999px;top:0;z-index:60;background:var(--a);color:#0b0c0b;padding:8px 14px;font-weight:700;text-decoration:none}
+/* download-only rules (shared CRT skin, header, window frame, footer and chat widget live in crt.css) */
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--orange);color:#000;padding:6px 14px;text-decoration:none;text-shadow:none}
 .skip:focus{left:8px;top:8px}
-h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance}
-h2{font-weight:800;font-size:clamp(34px,4.6vw,52px);line-height:.95;text-transform:uppercase;color:#fff}
-h3{font-weight:600;font-size:25px;line-height:1.1;color:#fff}
-p{margin:0;max-width:68ch}
-a{color:var(--lime);text-underline-offset:4px}a:hover{color:#c4ff63}
-.dim{color:var(--dim)}
-section{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,64px)}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 32px;margin-bottom:24px}.top p{max-width:52ch}
-.box{border:1px solid var(--line);background:var(--panel)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid var(--hi);background:var(--p2);color:var(--ink);font:800 22px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer}
-.btn:hover{border-color:var(--g);color:var(--g)}
-.btn.go{background:var(--g);border-color:var(--g);color:#0b0c0b;box-shadow:inset 0 -4px #6fae0c}.btn.go:hover{background:#c4ff63;color:#0b0c0b}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+main:focus{outline:none}
 
-/* ticker + header (same as index.html / forum.html / status.html) */
-.tick{overflow:hidden;background:var(--g);color:#0b0c0b;font-weight:700;white-space:nowrap;border-bottom:1px solid #000}
-.tick a{display:block;color:inherit}.tick a:hover{color:inherit}
-.tick div{display:inline-flex;animation:tk 48s linear infinite}
-.tick:hover div{animation-play-state:paused}
-.tick span{padding:5px 28px}
-@keyframes tk{to{transform:translateX(-50%)}}
-header{position:sticky;top:0;z-index:9;background:#0f110f;border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:stretch;min-height:52px}
-.logo{display:flex;align-items:center;gap:10px;font:800 28px/1 var(--disp);color:#fff;margin-right:22px;white-space:nowrap;text-decoration:none}
-.logo:hover{color:#fff}
-.logo svg{width:34px;height:34px;flex:none}
-nav{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
-nav a{display:flex;align-items:center;padding:0 15px;border-left:1px solid var(--line);white-space:nowrap;color:inherit;text-decoration:none}
-nav a:last-child{border-right:1px solid var(--line)}
-nav a:hover{background:var(--p2);color:var(--g)}
-nav a[aria-current=page]{background:var(--p2);color:var(--g)}
-.me{display:flex;align-items:center;padding-left:16px;color:var(--dim);white-space:nowrap;text-decoration:none}
-.me:hover{color:var(--g)}
-@media(max-width:1140px){.me{display:none}}
-@media(max-width:600px){html{scroll-padding-top:104px}header .w{flex-wrap:wrap}.logo{height:48px}nav{flex:0 0 calc(100% + 32px);margin-inline:-16px;border-top:1px solid var(--line)}nav a{flex:1 0 auto;justify-content:center;height:44px;padding:0 11px;font-size:13px}nav a:first-child{border-left:0}}
+/* hero window */
+.hero{padding-top:14px}
+.panes{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
+.say{padding:clamp(26px,4vw,50px) clamp(16px,3.2vw,42px);display:flex;flex-direction:column;justify-content:center}
+.cmd{margin:0 0 10px;font-size:24px;color:var(--soft)}
+h1{font-size:clamp(44px,5.6vw,72px);line-height:.94;color:var(--green);margin-bottom:18px;text-shadow:0 0 16px rgb(61 255 116/.3)}
+.cur{display:inline-block;width:.42em;height:.7em;margin-left:.1em;vertical-align:-.04em;background:var(--orange);box-shadow:0 0 14px rgb(255 157 46/.5);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.what{font-size:clamp(25px,2.3vw,29px);line-height:1.2;color:var(--hi);text-shadow:0 0 9px rgb(61 255 116/.32);max-width:27em;margin-bottom:10px}
+.also{color:var(--soft);font-size:22px;line-height:1.3;max-width:36em;margin-bottom:24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.req-line{margin-top:14px;font-size:21px;color:var(--soft);line-height:1.35}
+.log{border-left:2px solid var(--line);padding:clamp(22px,3vw,36px) clamp(16px,2.6vw,32px);font:clamp(17px,4.4vw,21px)/1.32 VT323,ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.trust{display:flex;flex-wrap:wrap;gap:4px 26px;padding:12px 2px 0;font-size:21px;line-height:1.3;color:var(--hi)}
+.trust li{display:flex;gap:8px;align-items:baseline}
+.trust li::before{content:"[+]";color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
 
-/* hero */
-.hero{border:0;padding-block:clamp(28px,4vw,52px);background:radial-gradient(70% 90% at 82% 35%,#26321599,#0000 70%)}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:stretch}
-.hero h1{font:800 clamp(72px,8.8vw,124px)/.84 var(--disp);letter-spacing:-.005em;text-transform:uppercase;color:#fff;margin:0 0 22px}
-.hero h1 b{display:block;font-weight:800;color:#0000;-webkit-text-stroke:2px var(--g)}
-.ver{margin-bottom:14px;color:var(--dim)}.ver b{font:800 28px/1 var(--disp);letter-spacing:.02em;color:#fff;margin-right:4px}
-.plat{margin:22px 0 14px}
-.chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid var(--g);color:var(--g);background:#182008;box-shadow:inset 0 -3px var(--g);font-weight:700;font-size:13px}
-.chip::before{content:"";width:8px;height:8px;background:var(--g);flex:none}
-.big{width:100%;min-height:76px;padding:12px 18px;gap:12px;font-size:clamp(24px,3.2vw,34px);text-transform:none;letter-spacing:.01em;flex-wrap:wrap;text-align:center;overflow-wrap:anywhere}
-.big svg{width:28px;height:28px;flex:none}
-.size{margin-top:14px;font-size:13.5px;color:var(--dim);overflow-wrap:anywhere}
-.pic{display:flex;flex-direction:column}
-.bar{display:flex;align-items:center;gap:6px 14px;min-height:42px;padding:4px 12px;background:linear-gradient(#262b23,#191c17);border-bottom:1px solid var(--line);box-shadow:inset 0 1px #ffffff12}
-.pic .bar h3{font:800 21px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;color:#fff}
-.bar span{margin-left:auto;color:var(--dim);font-size:13px}
-#arc{display:block;width:100%;flex:1;min-height:300px}#arc text{font:400 13px var(--mono);fill:var(--dim)}
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}.sum div{padding:12px 16px;font-size:13px;line-height:1.4;color:var(--dim)}.sum div+div{border-left:1px solid var(--line)}.sum b{display:block;font:800 32px/1 var(--disp);letter-spacing:.01em;color:#fff;white-space:nowrap}
-@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(72px,20vw,132px)}#arc{height:270px;min-height:0;flex:none}}
-@media(max-width:480px){.sum div{padding:12px 10px}.sum b{font-size:26px}}
+/* what's in the zip */
+.files li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3px 26px;padding:13px 16px 14px;border-top:2px solid var(--line);align-items:baseline}
+.files li:first-child{border-top:0}
+.files b{font-size:25px;line-height:1.15;color:var(--hi);overflow-wrap:anywhere}
+.files b::before{content:"> ";color:var(--orange)}
+.files p{color:var(--soft);font-size:21px;line-height:1.3}
+.files p b{color:var(--hi)}
+.files p b::before{content:none}
+.files code{color:var(--hi);overflow-wrap:anywhere}
 
-/* archive list */
-.arch ul{list-style:none;margin:0;padding:0}.arch li{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
-.arch li b{font-weight:700;color:#f0f3ea}.arch li p{color:var(--dim);font-size:13.5px}.arch li code{font-family:inherit;color:var(--ink);overflow-wrap:anywhere}
-.arch li span{text-align:right;font-weight:700;font-size:13px;color:var(--g);white-space:nowrap}
-.tot{display:flex;justify-content:space-between;gap:16px;padding:14px 16px;font-weight:700}.tot span:first-child{overflow-wrap:anywhere}.tot span:last-child{color:var(--g);white-space:nowrap}
-@media(max-width:860px){.arch li{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}.arch li p{grid-column:1/-1;order:3}.arch li span{font-size:12px}}
+/* install steps inside one terminal window */
+.install>li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 16px;padding:18px clamp(14px,2.4vw,26px) 20px;border-top:2px solid var(--line)}
+.install>li:first-child{border-top:0}
+.install .num{font-size:22px;line-height:1.35;color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36);white-space:nowrap}
+.install h3{font-size:28px;margin-bottom:6px}
+.install p{color:var(--soft);font-size:22px;line-height:1.32;max-width:64em}
+.install p+p{margin-top:8px}
+.install p b{color:var(--hi)}
+.install code{color:var(--hi);overflow-wrap:anywhere}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 10px;font-size:21px;line-height:1.2;color:var(--soft)}
+.line b{border:2px solid var(--line-2);padding:2px 9px;color:var(--hi);font-weight:400}
+.line i{color:var(--orange);font-style:normal}
+.terminal{border:2px solid var(--green);margin:10px 0 12px;background:#000;box-shadow:0 0 22px rgb(61 255 116/.12)}
+.terminal-bar{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;background:var(--green);color:#000;padding:2px 12px;font-size:20px;line-height:1.25;text-shadow:none}
+.terminal-bar span:first-child{white-space:nowrap}
+.terminal-bar .dot{display:inline-block;width:8px;height:8px;margin-right:5px;background:#000}
+.terminal-body{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;flex-wrap:wrap}
+.terminal-body .cmd{margin:0;font-size:21px;color:var(--hi);min-width:0;overflow-wrap:break-word}
+.terminal-body .prompt{color:var(--orange);margin-right:6px}
+.terminal-body code{background:none;border:0;padding:0;color:var(--hi)}
+.copy-btn{min-height:40px;padding:2px 14px;border:2px solid var(--orange);background:none;color:var(--orange);font:inherit;font-size:21px;line-height:1.1;cursor:pointer;text-shadow:none}
+.copy-btn:hover{background:var(--orange);color:#000}
 
-/* install steps */
-#install{background:var(--p)}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--bg)}
-.steps li{padding:20px;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line);margin-left:-1px}
-.steps h3{font-size:25px;color:#fff}
-.steps p{color:var(--dim);font-size:13.5px;flex:1}
-.steps code{font-family:inherit;color:var(--ink)}
-.code{margin-top:8px;border:1px solid var(--line);background:#070807;display:flex;flex-direction:column}
-.steps .code{min-height:164px}
-.code pre{margin:0;padding:12px;font:400 13px/1.6 var(--mono);color:var(--g);white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
-.code.flow pre{color:var(--ink);display:flex;flex-direction:column;justify-content:center}
-.cp{min-height:44px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:700 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}.cp:hover{color:var(--g);background:#161916}.cp.ok{color:var(--ok)}.cp.no{color:var(--amber)}.cp:focus-visible{outline-offset:-3px}
-.sha{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;margin-top:16px;border:1px solid var(--line);background:var(--bg);font-size:13px}
-.sha span{padding:12px 16px;color:var(--dim)}.sha code{overflow-wrap:anywhere;padding:12px 0;font-family:inherit;color:var(--ink)}.sha .cp{border:0;border-left:1px solid var(--line);padding:0 20px;align-self:stretch;margin-left:16px}
-@media(max-width:1040px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(n+3){border-top:1px solid var(--line)}.steps .code{min-height:0}}
-@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:16px}.steps li+li{border-top:1px solid var(--line)}.sha{grid-template-columns:minmax(0,1fr)}.sha span{padding-bottom:0}.sha code{padding:4px 16px 12px}.sha .cp{margin:0;border:0;border-top:1px solid var(--line);padding:12px}}
-
-/* first start */
-.first{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.win{align-self:start}.bar2{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--p2);color:var(--dim);font-size:13px}
-.win ol{list-style:none;margin:0;padding:0}.win li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px 12px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.win li:last-child{border-bottom:0}
-.win li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ok);margin-top:7px}.win li b{font-weight:700;color:#f0f3ea}.win li em{font-style:normal;color:var(--ok);font-size:13px}.win li p{grid-column:2/-1;color:var(--dim);font-size:13.5px}
-.facts{display:grid;align-content:space-between;gap:20px}.facts p{color:var(--dim);margin-top:6px}.facts div+div{border-top:1px solid var(--line);padding-top:20px}
-@media(max-width:860px){.first{grid-template-columns:minmax(0,1fr)}}
+/* what happens on start */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow li{padding:16px 16px 18px;border-right:2px solid var(--line);background:linear-gradient(180deg,rgb(61 255 116/.05),transparent 55%)}
+.flow li:last-child{border-right:0}
+.flow .n{display:block;font-size:20px;line-height:1.2;color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
+.flow h3{font-size:25px;margin:3px 0 6px}
+.flow p{color:var(--soft);font-size:21px;line-height:1.3}
+.flow p b{color:var(--hi)}
 
 /* requirements */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.grid div{background:var(--panel);padding:20px}.grid span{color:var(--dim);font-size:13px}.grid b{display:block;font:800 38px/1 var(--disp);letter-spacing:.01em;color:#fff;margin:6px 0 10px}.grid p{color:var(--dim);font-size:13.5px}.grid code{font-family:inherit;color:var(--ink)}.grid .hot b{color:var(--g)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.grid div{padding:16px}}
+.reqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.reqs div{border:2px solid var(--line);border-top:2px solid var(--green);padding:14px 16px 16px;background:linear-gradient(180deg,rgb(61 255 116/.05),transparent 45%)}
+.reqs span{display:block;font-size:20px;line-height:1.2;color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
+.reqs b{display:block;font-size:30px;line-height:1.08;color:var(--hi);margin:3px 0 6px}
+.reqs p{color:var(--soft);font-size:21px;line-height:1.3}
+.reqs code{color:var(--hi);overflow-wrap:anywhere}
 
 /* no key yet band */
-#key{background:var(--amber);color:#0b0c0b;border:0;background-image:repeating-linear-gradient(0deg,#0000000d 0 1px,#0000 1px 4px)}
-#key .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 56px;align-items:center}
-#key h2{font-size:clamp(48px,7vw,88px);line-height:.9;margin-bottom:12px;color:#0b0c0b}#key p{font-weight:700;max-width:56ch}#key p+p{margin-top:8px}
-#key .btn{background:#0b0c0b;border-color:#0b0c0b;color:var(--amber)}#key .btn:hover{color:var(--g)}#key .btn.alt{background:none;color:#0b0c0b}#key .btn.alt:hover{background:#0b0c0b;color:var(--amber)}
-#key .cta{flex-direction:column;align-items:stretch}#key :focus-visible{outline-color:#0b0c0b}
-#key .tools{font-weight:700;font-size:13px;max-width:none}#key .tools a{color:#0b0c0b;text-decoration-thickness:2px}
-#key .tools a:hover{color:#fff}
-@media(max-width:860px){#key .w{grid-template-columns:minmax(0,1fr)}}
+.nokey-head{padding:clamp(20px,3vw,34px) clamp(16px,3vw,32px) 16px}
+.nokey-head h2{margin-bottom:8px}
+.nokey-head p{color:var(--soft);font-size:22px;line-height:1.3;max-width:48em}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0 clamp(16px,3vw,32px) clamp(20px,3vw,30px)}
+.ways article{border:2px solid var(--line);border-top:2px solid var(--green);padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,rgb(61 255 116/.05),transparent 45%)}
+.ways h3{font-size:26px}
+.ways p{color:var(--soft);font-size:21px;line-height:1.3;flex:1}
+.ways .btn{margin-top:6px;width:100%}
 
 /* faq */
-#faq{border:0}
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:16px 48px}
-details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:700;color:#f0f3ea}summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--g);font-size:22px;line-height:1}details[open] summary::after{content:"−"}summary:hover{color:var(--g)}
-details p{color:var(--dim);padding:0 0 18px;font-size:13.5px}details p code{font-family:inherit;color:var(--ink)}
-@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px 48px;align-items:start}
+.faq h2{color:var(--green)}
+.faq details{border-top:2px solid var(--line)}
+.faq details:last-child{border-bottom:2px solid var(--line)}
+.faq summary{cursor:pointer;font:25px/1.2 VT323,ui-monospace,Menlo,Consolas,monospace;color:var(--hi);padding:10px 40px 10px 0;list-style:none;position:relative;transition:color .15s}
+.faq summary:hover{color:var(--orange)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"[+]";position:absolute;right:4px;top:9px;color:var(--orange);font:24px/1.1 VT323,ui-monospace,Menlo,Consolas,monospace}
+.faq details[open] summary:after{content:"[-]"}
+.faq details[open] summary{color:var(--green)}
+.faq details p{color:var(--soft);font-size:21px;line-height:1.32;padding:0 30px 12px 0}
+.faq details p b{color:var(--hi)}
+.faq details a{color:var(--orange);text-underline-offset:3px}
 
-/* footer (same 5-column footer as index.html) */
-footer{border-top:1px solid var(--line);background:#000;padding-block:26px;margin-top:10px}
-footer .logo{margin-right:0}
-.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:24px}
-.ft .logo{font-size:24px;margin:0 0 8px}
-.ft .logo svg{width:28px;height:28px}
-.ft h3{font:800 21px/1 var(--disp);color:var(--a);text-transform:uppercase;margin-bottom:6px}
-.ft ul{list-style:none;margin:0;padding:0}
-.ft li a,.ft li{display:block;padding:3px 0}
-.ft p{font-size:13px;line-height:1.6}
-.ft a[aria-current=page]{color:var(--g)}
-.end{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 24px;font-size:13px;color:var(--dim)}
-@media(max-width:860px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.ft li a{padding:10px 0}footer{padding-bottom:76px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.nb{white-space:nowrap}
+/* accessibility: >=40px tap targets; inline prose links get a taller hit area without moving text */
+.top nav a{min-width:40px;justify-content:center}
+footer a{min-height:40px}
+footer nav a{min-width:40px;justify-content:center}
+.install p a,.faq details a{padding-block:10px}
+@media(max-width:960px){
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow li{border-bottom:2px solid var(--line)}
+  .flow li:nth-child(2n){border-right:0}
+  .flow li:nth-child(n+3){border-bottom:0}
+}
+@media(max-width:900px){
+  .panes{grid-template-columns:minmax(0,1fr)}
+  .log{border-left:0;border-top:2px solid var(--line)}
+  .reqs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faq{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:860px){
+  .ways{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  .files li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(max-width:600px){
+  .hero .bar span:last-child{display:none}
+}
+@media(max-width:560px){
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .flow li{border-right:0;border-bottom:2px solid var(--line)}
+  .flow li:nth-child(n+3){border-bottom:2px solid var(--line)}
+  .flow li:last-child{border-bottom:0}
+  .reqs{grid-template-columns:minmax(0,1fr)}
+  .install>li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .terminal-body .cmd{flex:1 1 100%;font-size:19px}
+  .terminal-body code{font-size:19px}
+  .hero .cta .btn{flex:1 1 100%}
+  .trust{font-size:20px;gap:4px 18px}
+  .faq summary{font-size:23px;padding:10px 34px 10px 0}
+  .faq details p{padding-right:14px}
+}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://wtassist.net/download.html#webpage","url":"https://wtassist.net/download.html","name":"Download — WT Assist","description":"Download WTAssist-macOS.zip (451 KB) and install WT Assist on an Apple Silicon Mac: four steps, what happens on start, requirements and answers.","inLanguage":"en","isPartOf":{"@id":"https://wtassist.net/#website"},"primaryImageOfPage":"https://wtassist.net/assets/og_download.jpg"},{"@type":"HowTo","@id":"https://wtassist.net/download.html#howto","name":"How to install WT Assist on macOS","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Terminal"}],"supply":[{"@type":"HowToSupply","name":"WTAssist-macOS.zip"},{"@type":"HowToSupply","name":"WT Assist licence key"}],"step":[{"@type":"HowToStep","position":1,"name":"Download and unzip","text":"Download WTAssist-macOS.zip, unzip it and open Terminal in the unzipped folder."},{"@type":"HowToStep","position":2,"name":"Run the installer","text":"Run bash install.sh https://api.wtassist.net --with-deps in Terminal. The first run installs the Python dependencies numpy, OpenCV and PyObjC once."},{"@type":"HowToStep","position":3,"name":"Register this Mac","text":"Open WT Assist.app, choose Register, paste the licence key from the Gumroad receipt and pick a username and password. One key covers one Mac; a device reset is free."},{"@type":"HowToStep","position":4,"name":"Start War Thunder","text":"Start War Thunder and hold your aim key. INSERT opens the menu, END quits."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Download","item":"https://wtassist.net/download.html"}]},{"@type":"FAQPage","@id":"https://wtassist.net/download.html#faq","mainEntity":[{"@type":"Question","name":"Do I need to reinstall after an update?","acceptedAnswer":{"@type":"Answer","text":"No. The launcher checks, downloads and verifies the current build every time you start it, so it updates itself. 1.0.12 is the current build."}},{"@type":"Question","name":"Does my key work on a second Mac?","acceptedAnswer":{"@type":"Answer","text":"One key, one Mac. It binds to the hardware ID at first registration, and reinstalling on the same Mac is free. For a second Mac, ask for a free device reset in the forum's support board, then log in again through the launcher."}},{"@type":"Question","name":"Where do I get my key?","acceptedAnswer":{"@type":"Answer","text":"From Gumroad, the moment you buy a plan. The key is on your receipt and in your Gumroad library. Paste it into the launcher under Register. 24-hour trial keys are free on request in the forum."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://wtassist.net/download.html#webpage","url":"https://wtassist.net/download.html","name":"Download WT Assist for macOS","description":"Download WTAssist-macOS.zip (451 KB) and install WT Assist on an Apple Silicon Mac: four steps, what happens on start, requirements and answers.","inLanguage":"en","isPartOf":{"@id":"https://wtassist.net/#website"},"about":{"@id":"https://wtassist.net/#software"},"primaryImageOfPage":"https://wtassist.net/assets/og.jpg"},{"@type":"HowTo","@id":"https://wtassist.net/download.html#howto","name":"How to install WT Assist on macOS","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Terminal"}],"supply":[{"@type":"HowToSupply","name":"WTAssist-macOS.zip"},{"@type":"HowToSupply","name":"WT Assist licence key"}],"step":[{"@type":"HowToStep","position":1,"name":"Download and unzip","text":"Download WTAssist-macOS.zip, unzip it and open Terminal in the unzipped folder."},{"@type":"HowToStep","position":2,"name":"Run the installer","text":"Run bash install.sh https://api.wtassist.net --with-deps in Terminal. The first run installs the Python packages numpy, OpenCV and PyObjC and puts WT Assist.app on your Desktop."},{"@type":"HowToStep","position":3,"name":"Register this Mac","text":"Open WT Assist.app, choose Register, paste the licence key from the Gumroad receipt and pick a username and password. One key binds to one Mac; a reset is free."},{"@type":"HowToStep","position":4,"name":"Start War Thunder","text":"Start War Thunder and hold your aim key. INSERT opens the menu, END quits."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Download","item":"https://wtassist.net/download.html"}]}]}
 </script>
-<link rel="stylesheet" href="support.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="tick"><a href="status.html" aria-label="Status: undetected, build 1.0.12, updated today"><div aria-hidden="true" id="tk"><span>STATUS: UNDETECTED · BUILD 1.0.12 · UPDATED TODAY</span><span>ONE ZIP, 451 KB · LAUNCHER CHECKS, DOWNLOADS AND VERIFIES EVERY START · 1 MAC PER KEY, FREE DEVICE RESET</span></div></a></div>
-<header><div class="w">
-<a class="logo" href="index.html" aria-label="WT Assist home"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M1 10V1h9M24 1h9v9M33 24v9h-9M10 33H1v-9" fill="none" stroke="#f4b41a" stroke-width="2"/><path d="M6 10l4 14 3.5-9 3.5 9 4-14M18 10h11M24.5 10v14" fill="none" stroke="#a8ff1e" stroke-width="3"/></svg>WT ASSIST</a>
-<nav aria-label="Main">
-<a href="forum.html">Threads</a>
-<a href="forum.html">Boards</a>
-<a href="index.html#screens">Screens</a>
-<a href="index.html#pricing">Pricing</a>
-<a href="index.html#faq">FAQ</a>
-<a href="guide.html">Guide</a>
-<a href="status.html">Status</a>
-<a href="holdover.html">Tools</a>
-</nav>
-<a class="me" href="forum.html">Browsing as guest — log in on the forum</a>
-</div></header>
+<header class="wrap top">
+  <a class="brand" href="index.html" aria-label="WT Assist, home"><span class="o" aria-hidden="true">&gt;</span>wtassist</a>
+  <nav aria-label="Main">
+    <a href="index.html#features">what it does</a>
+    <a href="index.html#setup">how it works</a>
+    <a href="index.html#pricing">pricing</a>
+    <a href="guide.html">guide</a>
+    <a href="holdover.html">holdover</a>
+    <a href="forum.html">forum</a>
+    <a href="status.html">status</a>
+    <a class="cta-link" href="index.html#pricing">get access</a>
+  </nav>
+</header>
 
 <main id="main" tabindex="-1">
-<section class="hero" id="get"><div class="w">
-<div>
-<h1 id="h1">Get <b>The Launcher</b></h1>
-<p class="ver"><b>Version 1.0.12</b> · macOS 14+ · Apple Silicon (M1–M4) · 451 KB</p>
-<p>The launcher logs in, downloads the compiled build, verifies it and starts everything. One archive, no installer, no dependencies to chase by hand.</p>
-<div class="plat"><span class="chip">macOS 14+ · Apple Silicon</span></div>
-<a class="btn go big" id="dl" href="https://wtassist.net/download/WTAssist-macOS.zip" download><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M14 2v16M7 11l7 7 7-7M3 19v6h22v-6"/></svg><span>Download WTAssist-macOS.zip</span></a>
-<p class="size">WTAssist-macOS.zip · 451 KB · Apple Silicon · Python 3.10+</p>
-</div>
-<div class="pic box">
-<div class="bar"><h3>WTAssist-macOS.zip</h3><span>451 KB</span></div>
-<svg id="arc" role="img" aria-label="A path from the launcher that drops the WT Assist archive into a tray marked your Mac"></svg>
-<div class="sum"><div><b>451 KB</b>to download</div><div><b>~150 MB</b>unpacked, runtime cache</div><div><b>34 modules</b>and 164 terrain maps</div></div>
-</div>
-</div></section>
+<section class="wrap hero" aria-labelledby="h1">
+  <div class="win">
+    <div class="bar"><span>wtassist — download</span><span>macOS 14+ · Apple Silicon</span></div>
+    <div class="panes">
+      <div class="say">
+        <p class="cmd"><span class="o">$</span> wtassist --download</p>
+        <h1 id="h1">Get the <span class="nb">launcher.<span class="cur" aria-hidden="true"></span></span></h1>
+        <p class="what">The launcher logs in, downloads the compiled build, verifies it and starts everything. One click.</p>
+        <p class="also">One zip, four steps, about five minutes. It needs a licence key from Gumroad and Python 3.10+ for the first install.</p>
+        <div class="cta">
+          <a class="btn main" href="https://wtassist.net/download/WTAssist-macOS.zip">Download WTAssist-macOS.zip</a>
+          <a class="btn" href="#install">How to install</a>
+        </div>
+        <p class="req-line"><span class="nb">451 KB</span> · <span class="nb">macOS 14+</span> · <span class="nb">Apple Silicon (M1–M4)</span> · <span class="nb">Python 3.10+</span></p>
+      </div>
+      <pre class="log" aria-label="Example start log"><code style="font:inherit"><span class="o">$</span> wtassist --start
+licence   checked with api.wtassist.net
+payload   current build, from the CDN
+sha256    verified
+overlay   starting
 
-<section id="archive"><div class="w">
-<div class="top"><h2>What is in the archive</h2><p class="dim">Everything needed to install sits in one folder, <code>WTAssist-macOS</code>, 451 KB in total.</p></div>
-<div class="arch box"><ul>
-<li><b>WT Assist.app</b><p>The launcher. Logs in, downloads the compiled build and starts the overlay.</p><span>launcher</span></li>
-<li><b>wtlauncher</b><p>The launcher core the app and the command call. install.sh copies it into <code>~/Library/Application Support/WTAssist</code>.</p><span>launcher core</span></li>
-<li><b>WTAssist.command</b><p>The same launcher from Terminal. install.sh puts a copy on your Desktop as <b>WT Assist (Launcher).command</b>.</p><span>terminal</span></li>
-<li><b>install.sh</b><p>Copies the launcher into <code>~/Library/Application Support/WTAssist</code> and puts WT Assist.app on your Desktop.</p><span>installer</span></li>
-<li><b>install_deps.sh</b><p>Builds the private Python environment in <code>~/.wtassist/venv</code> with numpy, OpenCV and PyObjC. Called by <code>--with-deps</code>.</p><span>one-time setup</span></li>
-<li><b>README.txt</b><p>The four steps in plain text, shipped inside the zip.</p><span>read me</span></li>
-</ul><div class="tot"><span>WTAssist-macOS.zip</span><span>451 KB · 6 items</span></div></div>
-</div></section>
+first run  <span class="o">about 50 s</span>
+after that seconds</code></pre>
+    </div>
+    <div class="stat"><span>[0] wtassist*</span><span>exit 0</span></div>
+  </div>
+  <ul class="trust" aria-label="Download facts">
+    <li>451 KB zip</li>
+    <li>1 Mac per key, free device reset</li>
+    <li>Updates via launcher</li>
+    <li>24-hour trial keys on request</li>
+  </ul>
+</section>
 
-<section id="install"><div class="w">
-<div class="top"><h2>Install in four steps</h2><p class="dim">Terminal commands for macOS. Run them where you unzipped the archive. About five minutes.</p></div>
-<ol class="steps">
-<li><h3>1. Download and unzip</h3><p>Save WTAssist-macOS.zip and double-click it. Safari usually unzips it into <code>~/Downloads/WTAssist-macOS</code>. Open Terminal in that folder, or type <code>cd </code> and drag the folder into Terminal.</p><div class="code"><pre id="c0">cd ~/Downloads/WTAssist-macOS</pre><button class="cp" type="button" data-c="c0" aria-label="Copy step 1 command">Copy</button></div></li>
-<li><h3>2. Run the installer</h3><p>With Terminal in that folder, run this. The first run installs the Python dependencies once: numpy, OpenCV and PyObjC.</p><div class="code"><pre id="c1">bash install.sh https://api.wtassist.net --with-deps</pre><button class="cp" type="button" data-c="c1" aria-label="Copy install command">Copy</button></div></li>
-<li><h3>3. Register this Mac</h3><p>Open WT Assist.app, choose Register, paste your licence key from the Gumroad receipt, then pick a username and password. One key covers one Mac; a device reset is free in the forum.</p><div class="code flow"><pre>WT Assist.app
-→ Register
-→ paste your licence key from the Gumroad receipt
-→ pick a username and password</pre></div></li>
-<li><h3>4. Start War Thunder</h3><p>Start War Thunder, then hold your aim key. INSERT opens the menu, END quits. Windowed and fullscreen both work. Accept the macOS password prompt for the read-only memory helper when it appears.</p><div class="code flow"><pre>Start War Thunder
-→ hold your aim key
-INSERT  menu
-END  quit</pre></div></li>
-</ol>
-<div class="sha"><span>SHA-256 of WTAssist-macOS.zip</span><code id="hash">6353d78e5b1ca03658ba9f7768a9db924cf0ed74cc8e48ab47c0ee01a37d59b1</code><button class="cp" type="button" data-c="hash" aria-label="Copy checksum">Copy</button></div>
-</div></section>
+<section class="wrap" id="inside">
+  <h2>What's in the zip</h2>
+  <p class="lede">Unzip it and everything needed to install is in one folder, 451 KB in total.</p>
+  <div class="win">
+    <div class="bar"><span>WTAssist-macOS.zip</span><span>451 KB</span></div>
+    <ul class="files">
+      <li><b>WT Assist.app</b><p>The launcher. Register or log in and it fetches and starts the current build.</p></li>
+      <li><b>WT Assist (Launcher).command</b><p>Double-click launcher for Terminal, if you prefer starting from there.</p></li>
+      <li><b>install.sh</b><p>Copies the launcher into <code>~/Library/Application Support/WTAssist</code> and puts <b>WT Assist.app</b> on your Desktop.</p></li>
+      <li><b>install_deps.sh</b><p>Builds the private Python environment in <code>~/.wtassist/venv</code> with numpy, OpenCV and PyObjC. Called by <code>--with-deps</code>.</p></li>
+      <li><b>README</b><p>Short plain-text notes that ship with the zip.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="wrap" id="install">
+  <h2>wtassist --install</h2>
+  <p class="lede">Four steps from zip to first battle. About five minutes, one terminal command.</p>
+  <div class="win">
+    <div class="bar"><span>install — four steps</span><span>about 5 minutes</span></div>
+    <ol class="install">
+      <li>
+        <span class="num" aria-hidden="true">[01]</span>
+        <div>
+          <h3>Download and unzip</h3>
+          <p><a href="https://wtassist.net/download/WTAssist-macOS.zip" style="color:var(--orange);text-underline-offset:3px">Download WTAssist-macOS.zip</a>. Safari usually unzips it for you into <code>~/Downloads/WTAssist-macOS</code>; if not, double-click the zip. Then open Terminal in that folder: <code>cd ~/Downloads/WTAssist-macOS</code>, or type <code>cd </code> and drag the folder into the Terminal window.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">[02]</span>
+        <div>
+          <h3>Run the installer</h3>
+          <p>With Terminal in that folder, run:</p>
+          <div class="terminal">
+            <div class="terminal-bar"><span><i class="dot" aria-hidden="true"></i> Terminal / zsh</span><span>Creates WT Assist.app on your Desktop</span></div>
+            <div class="terminal-body">
+              <div class="cmd"><span class="prompt" aria-hidden="true">$</span><code id="install-cmd">bash install.sh https://api.wtassist.net --with-deps</code></div>
+              <button class="copy-btn" type="button" data-copy="install-cmd" aria-label="Copy install command">Copy</button>
+            </div>
+          </div>
+          <p>The first run creates a private Python environment and installs the runtime packages: numpy, OpenCV and PyObjC. It puts the launcher in <code>~/Library/Application Support/WTAssist</code> and <b>WT Assist.app</b> on your Desktop. On later reinstalls, <code>bash install.sh https://api.wtassist.net</code> without <code>--with-deps</code> is enough.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">[03]</span>
+        <div>
+          <h3>Register this Mac</h3>
+          <div class="line"><b>Open WT Assist.app</b><i>→</i><b>Register</b><i>→</i><span>paste your licence key</span><i>→</i><span>pick a username and password</span></div>
+          <p>The licence key is on your Gumroad receipt. The key binds to this Mac's hardware ID: one Mac per key. Reinstalling on the same Mac is free; a different Mac needs a free device reset, then you log in again.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">[04]</span>
+        <div>
+          <h3>Start War Thunder</h3>
+          <div class="line"><span>Start War Thunder</span><i>→</i><span>hold your aim key</span><i>→</i><kbd>INSERT</kbd><span>menu</span><i>→</i><kbd>END</kbd><span>quit</span></div>
+          <p>Windowed and fullscreen both work. Accept the macOS password prompt for the read-only memory reader when it appears. Once you are in a Ground Battle, the overlay draws; hold your aim key to lock. <kbd>F8</kbd> toggles ESP.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
 
-<section id="start"><div class="w">
-<div class="top"><h2>What happens on first start</h2><p class="dim">Every start runs the same sequence. No reinstall, no manual patches.</p></div>
-<div class="first">
-<div class="win box"><div class="bar2"><span>wtassist — start</span><span>build 1.0.12</span></div>
-<ol>
-<li><b>Licence</b><em>Checked</em><p>The launcher checks your licence with api.wtassist.net.</p></li>
-<li><b>Build</b><em>Downloaded</em><p>It downloads the current payload from the CDN.</p></li>
-<li><b>Checksum</b><em>sha256 verified</em><p>The payload's sha256 is verified before anything runs.</p></li>
-<li><b>Overlay</b><em>Starting</em><p>The helper and overlay start: about 50 seconds the first time, seconds after that.</p></li>
-<li><b>Game</b><em>Running</em><p>After that it just runs. The next start repeats the same sequence.</p></li>
-</ol></div>
-<div class="facts">
-<div><h3>The launcher does the updating</h3><p>There is no patch to download by hand. Every start checks, downloads and verifies the current build, so an update is just the next start.</p></div>
-<div><h3>Fast after the first run</h3><p>Expect about 50 seconds the first time, while the helper and overlay start. After that it takes seconds.</p></div>
-<div><h3>Read-only, with one prompt</h3><p>WT Assist reads the game from outside. Accept the one macOS password prompt for the read-only memory helper when it appears; no sudo is needed after setup.</p></div>
-</div>
-</div>
-</div></section>
+<section class="wrap" id="start">
+  <h2>What happens on start</h2>
+  <p class="lede">Every start runs the same sequence. No reinstall, no manual patches.</p>
+  <div class="win">
+    <div class="bar"><span>wtassist --start</span><span>self-updating</span></div>
+    <ol class="flow">
+      <li><span class="n">01 //</span><h3>Licence check</h3><p>The launcher checks your licence with <b>api.wtassist.net</b>.</p></li>
+      <li><span class="n">02 //</span><h3>Download</h3><p>It downloads the current payload from the CDN.</p></li>
+      <li><span class="n">03 //</span><h3>Verify</h3><p>It verifies the payload's <b>sha256</b> before anything runs.</p></li>
+      <li><span class="n">04 //</span><h3>Start</h3><p>The helper and overlay start. About <b class="nb">50 s</b> on the first run, seconds after that.</p></li>
+    </ol>
+    <div class="stat"><span>[0] wtassist*</span><span>ready</span></div>
+  </div>
+</section>
 
-<section id="needs"><div class="w">
-<div class="top"><h2>Requirements</h2><p class="dim">Built for Apple Silicon only. This is everything your Mac and game install need.</p></div>
-<div class="grid">
-<div><span>System</span><b>macOS 14+</b><p>Sonoma or newer. Older macOS versions are not supported.</p></div>
-<div><span>Chip</span><b>Apple Silicon</b><p>M1, M2, M3 or M4. There is no Intel Mac build.</p></div>
-<div><span>Game</span><b>War Thunder</b><p>Steam or standalone launcher. Ground Battles, Realistic or Arcade.</p></div>
-<div class="hot"><span>Python</span><b>3.10+</b><p>Only for the one-time <code>--with-deps</code> install, from python.org or Homebrew.</p></div>
-<div><span>Disk</span><b>~150 MB</b><p>Free space for the launcher, the private Python environment and the current payload.</p></div>
-<div><span>Setup</span><b>No Xcode</b><p>No sudo after first setup. The one password prompt is for the read-only memory helper at start.</p></div>
-</div>
-</div></section>
+<section class="wrap" id="requirements">
+  <h2>wtassist --requirements</h2>
+  <p class="lede">Built for Apple Silicon only. This is everything your Mac and game install need.</p>
+  <div class="reqs">
+    <div><span>System</span><b>macOS 14 Sonoma+</b><p>Sonoma or newer. Older macOS versions are not supported.</p></div>
+    <div><span>Chip</span><b>Apple Silicon M1–M4</b><p>M1, M2, M3 or M4. There is no Intel Mac build.</p></div>
+    <div><span>Game</span><b>War Thunder</b><p>Steam or standalone launcher. Ground Battles, Realistic or Arcade.</p></div>
+    <div><span>Python</span><b>3.10+</b><p>Only for the one-time <code>--with-deps</code> install, from python.org or Homebrew.</p></div>
+    <div><span>Disk</span><b>~150 MB free</b><p>For the launcher, the private Python environment and the current payload.</p></div>
+    <div><span>Setup</span><b>No Xcode</b><p>No sudo after first setup. The one password prompt is the read-only memory helper at start.</p></div>
+  </div>
+</section>
+<section class="wrap" id="no-key">
+  <div class="win">
+    <div class="bar"><span>wtassist --no-key</span><span>three ways in</span></div>
+    <div class="nokey-head">
+      <h2>No key yet?</h2>
+      <p>You do not need one to look around. Pick a plan when you are ready, try a trial key first, or practise gunnery in the browser with no install at all.</p>
+    </div>
+    <div class="ways">
+      <article>
+        <h3>Plans</h3>
+        <p>Monthly, Yearly or Lifetime. Every plan is the full system, and the key is on your Gumroad receipt and in your library straight away.</p>
+        <a class="btn main" href="index.html#pricing">See plans and pricing</a>
+      </article>
+      <article>
+        <h3>24-hour trial keys</h3>
+        <p>Ask on the forum's Support board. Posting takes a free account, and a trial key runs for 24 hours.</p>
+        <a class="btn" href="forum.html#/c/support">Ask in the forum</a>
+      </article>
+      <article>
+        <h3>Free browser tool</h3>
+        <p>Holdover: drop, lead and range practice, a range trainer and map study. It runs in your browser and never touches a game.</p>
+        <a class="btn" href="holdover.html">Open Holdover</a>
+      </article>
+    </div>
+  </div>
+</section>
 
-<section id="key"><div class="w">
-<div><h2>No key yet?</h2><p>Monthly, Yearly or Lifetime: every plan is the full system, and the key is on your Gumroad receipt and in your library straight away.</p><p>You can also try a 24-hour trial key first, or use the free browser tools with no install at all.</p></div>
-<div class="cta"><a class="btn" href="index.html#pricing">Get access</a><a class="btn alt" href="forum.html#/c/support">24-hour trial keys in the forum</a><p class="tools">Free tools: <a href="holdover.html">Holdover</a> · <a href="shells.html">Shells</a> · <a href="arcade.html">Rangefinder</a></p></div>
-</div></section>
-
-<section id="faq"><div class="w faq">
-<h2>Questions</h2>
-<div>
-<details open><summary>Do I need to reinstall after an update?</summary><p>No. The launcher checks, downloads and verifies the current build every time you start it, so it updates itself. <b>1.0.12</b> is the current build; the <a href="status.html">status page</a> tracks it.</p></details>
-<details><summary>Does my key work on a second Mac?</summary><p>One key, one Mac. It binds to the hardware ID at first registration, and reinstalling on the same Mac is free. For a second Mac, ask for a free device reset in <a href="forum.html#/c/support">support</a>, then log in again through the launcher.</p></details>
-<details><summary>Where do I get my key?</summary><p>From Gumroad, the moment you buy a plan. The key, formatted <code>WTA-XXXX-XXXX-XXXX-XXXX</code>, is on your receipt and in your Gumroad library. Paste it into the launcher under Register. No key yet? <a href="forum.html#/c/support">24-hour trial keys</a> are free on request in the forum.</p></details>
-</div>
-</div></section>
+<section class="wrap faq" id="faq">
+  <h2>wtassist --faq</h2>
+  <div>
+    <details open>
+      <summary>Do I need to reinstall after an update?</summary>
+      <p>No. The launcher checks, downloads and verifies the current build every time you start it, so it updates itself. <b>v1.0.12</b> is the current build; the <a href="index.html#changelog">changelog</a> lists every change.</p>
+    </details>
+    <details>
+      <summary>Does my key work on a second Mac?</summary>
+      <p>One key, one Mac. It binds to the hardware ID at first registration, and reinstalling on the same Mac is free. For a second Mac, ask for a free device reset in <a href="forum.html#/c/support">support</a>, then log in again through the launcher.</p>
+    </details>
+    <details>
+      <summary>Where do I get my key?</summary>
+      <p>From Gumroad, the moment you buy a plan. The key, formatted <code>WTA-XXXX-XXXX-XXXX-XXXX</code>, is on your receipt and in your Gumroad library. Paste it into the launcher under Register. No key yet? <a href="forum.html#/c/support">24-hour trial keys</a> are free on request in the forum.</p>
+    </details>
+  </div>
+</section>
 </main>
 
-<footer><div class="w"><div class="ft">
-<div><a class="logo" href="index.html" aria-label="WT Assist home"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M1 10V1h9M24 1h9v9M33 24v9h-9M10 33H1v-9" fill="none" stroke="#f4b41a" stroke-width="2"/><path d="M6 10l4 14 3.5-9 3.5 9 4-14M18 10h11M24.5 10v14" fill="none" stroke="#a8ff1e" stroke-width="3"/></svg>WT ASSIST</a><p class="dim" style="max-width:44ch;margin-top:8px">WT Assist — ESP and fire control for War Thunder ground battles on macOS. Read-only, external, built for Apple Silicon.</p></div>
-<div><h3>Forum</h3><ul><li><a href="forum.html">Forum</a></li><li><a href="forum.html">Latest threads</a></li><li><a href="forum.html">All boards</a></li><li><a href="status.html">Status</a></li></ul></div>
-<div><h3>Product</h3><ul><li><a href="download.html" aria-current="page">Download</a></li><li><a href="guide.html">Guide</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#screens">Screens</a></li></ul></div>
-<div><h3>Free tools</h3><ul><li><a href="holdover.html">Holdover calculator</a></li><li><a href="shells.html">Shells reference</a></li><li><a href="arcade.html">Rangefinder game</a></li><li><a href="status.html">Status</a></li></ul></div>
-<div><h3>House rules</h3><ul class="dim"><li>No key sharing</li><li>Bug reports with build number</li><li>Keep it civil</li></ul></div>
-</div><div class="end"><span>WT Assist · build 1.0.12 · © 2026 · not affiliated with Gaijin Entertainment · War Thunder is a trademark of Gaijin Entertainment.</span></div></div></footer>
+<footer id="changelog"><div class="wrap">
+  <p class="rel"><span class="o">download</span> <b>WTAssist-macOS.zip</b> 451 KB · one terminal command · launcher checks, downloads and verifies every start · <b>1 Mac per key</b>, free device reset · latest build <b>v1.0.12</b></p>
+  <div class="foot"><span>© 2026 WT Assist. Not affiliated with or endorsed by Gaijin Entertainment. War Thunder is a trademark of Gaijin Entertainment. <span class="o">v1.0.12</span></span><nav aria-label="Footer"><a href="index.html#pricing">pricing</a><a href="guide.html">guide</a><a href="holdover.html">calculator</a><a href="shells.html">shells</a><a href="arcade.html">arcade</a><a href="forum.html">forum</a><a href="status.html">status</a><a href="download.html">download</a><a href="forum.html#/c/support">support</a></nav></div>
+</div></footer>
 
-<script src="support.js" defer></script>
 <script>
-{
-const $=i=>document.getElementById(i);
-
-/* ticker: repeat the strip so the loop is seamless */
-const tk=$('tk');if(tk)tk.innerHTML=tk.innerHTML.repeat(12);
-
-/* copy buttons (steps 1 and 2, checksum) */
-const legacyCopy=text=>{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-100px;opacity:0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{ok=false}ta.remove();return ok};
-document.addEventListener('click',async e=>{
- const b=e.target.closest('.cp');if(!b)return;
- const src=$(b.dataset.c);if(!src)return;
- const text=src.textContent.trim();let ok=false;
- try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch{ok=false}
- if(!ok)ok=legacyCopy(text);
- b.textContent=ok?'Copied':'Select and copy';b.classList.toggle('ok',ok);b.classList.toggle('no',!ok);
- clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok','no')},2500);
+document.querySelectorAll("[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var el = document.getElementById(btn.getAttribute("data-copy"));
+    if (!el) return;
+    var text = el.textContent.trim();
+    var done = function (ok) {
+      btn.textContent = ok ? "Copied" : "Select + copy";
+      window.setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-100px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
 });
-
-/* hero chart: the launcher drops the archive into the tray marked your Mac */
-const svg=$('arc');
-const draw=()=>{
- const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
- const g=H-40,bw=Math.min(150,W*.32),bh=bw*.72,cx=W-bw*.5-34,x0=30,top=34,by=g-bh-30;
- let s='';
- for(let x=x0;x<W;x+=(W-x0)/8)s+=`<path d="M${x} 0V${g}" stroke="#1f231e"/>`;
- for(let i=1;i<5;i++)s+=`<path d="M0 ${g*i/5}H${W}" stroke="#1f231e"/>`;
- s+=`<path d="M0 ${g}H${W}" stroke="#454c40"/>`;
- const P=[[x0,g],[x0+(cx-x0)*.3,top-g*.34],[cx-(cx-x0)*.14,top-g*.2],[cx-bw*.08,by-4]];
- const at=(u,k)=>(1-u)**3*P[0][k]+3*(1-u)**2*u*P[1][k]+3*(1-u)*u*u*P[2][k]+u**3*P[3][k];
- s+=`<path d="M${P[0]}C${P[1]} ${P[2]} ${P[3]}" fill="none" stroke="#a8ff1e" stroke-width="3"/>`;
- for(let i=1;i<9;i++)s+=`<circle cx="${at(i/9,0)}" cy="${at(i/9,1)}" r="4.5" fill="#131513" stroke="#a8ff1e" stroke-width="2"/>`;
- s+=`<path d="M${x0} ${g-10}v20" stroke="#a8ff1e" stroke-width="4"/>`;
- const t=bw/2+16;
- s+=`<path d="M${cx-t+14} ${g-bh*.62}H${cx-t}V${g-3}H${cx+t}V${g-bh*.62}H${cx+t-14}" fill="none" stroke="#dce1d5" stroke-width="5"/>`;
- s+=`<g transform="translate(${cx-bw/2} ${by})"><path d="M0 0H${bw}V${bh}H0Z" fill="#f4b41a"/><path d="M${bw*.84} 0H${bw}V${bh}H${bw*.84}Z" fill="#b97e0a"/><path d="M0 0H${bw}V${bh*.2}H0Z" fill="#ffd17a"/><path d="M${bw*.84} 0H${bw}V${bh*.2}H${bw*.84}Z" fill="#d99b14"/><path d="M${bw*.36} 0h${bw*.12}v${bh*.34}h-${bw*.12}z" fill="#0b0c0b"/><text x="${bw*.42}" y="${bh*.62}" text-anchor="middle" style="font:800 ${bw*.2}px var(--head);fill:#0b0c0b">1.0.12</text><text x="${bw*.42}" y="${bh*.86}" text-anchor="middle" style="font:700 ${Math.max(13,bw*.1)}px var(--mono);fill:#0b0c0b">zip</text></g>`;
- s+=`<text x="16" y="${H-12}">Launcher</text><text x="${cx}" y="${H-12}" text-anchor="middle">Your Mac</text>`;
- svg.innerHTML=s;
-};
-draw();
-new ResizeObserver(draw).observe(svg);
-}
 </script>
+<script src="support.js" defer></script>
 <img src="https://api.wtassist.net/hit?p=download" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy">
 </body>
 </html>
