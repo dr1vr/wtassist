@@ -2,111 +2,53 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forum — WT Assist community board for War Thunder on macOS</title>
-<meta name="description" content="The WT Assist community forum: release notes, install help, guides and builds for the macOS ESP and aim-control overlay. Free account, read-only browsing, VIP board for licence holders.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forum — WT Assist</title>
+<meta name="description" content="WT Assist community forum: release notes, support and bug reports, guides and tips, general talk, and the private Insider Lounge for licence holders.">
 <link rel="canonical" href="https://wtassist.net/forum.html">
-<meta name="theme-color" content="#000000">
+<meta property="og:title" content="WT Assist — Forum">
+<meta property="og:description" content="Release notes, help and range practice for WT Assist, the read-only overlay for War Thunder ground battles on macOS.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wtassist.net/forum.html">
-<meta property="og:title" content="WT Assist Forum — reports, guides and builds. No noise.">
-<meta property="og:description" content="Release notes, install help, guides and builds for WT Assist on macOS. Public boards for everyone, The Insider Lounge for licence holders.">
 <meta property="og:image" content="https://wtassist.net/assets/og_forum.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="WT Assist overlay in War Thunder on macOS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WT Assist Forum — reports, guides and builds. No noise.">
-<meta name="twitter:description" content="Release notes, install help, guides and builds for WT Assist on macOS.">
-<meta name="twitter:image" content="https://wtassist.net/assets/og_forum.jpg">
+<meta name="theme-color" content="#151514">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="support.css">
-<link rel="stylesheet" href="crt.css">
 <link rel="stylesheet" href="forum.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://wtassist.net/forum.html#site","name":"WT Assist Forum","url":"https://wtassist.net/forum.html","description":"Community board for WT Assist: release notes, install help, guides and builds.","inLanguage":"en","publisher":{"@type":"Organization","name":"WT Assist","url":"https://wtassist.net/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Forum","item":"https://wtassist.net/forum.html"}]}]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DiscussionForumPosting","name":"WT Assist Forum","url":"https://wtassist.net/forum.html","description":"WT Assist community forum: release notes, support, guides and the private Insider Lounge for licence holders."}</script>
 </head>
-<body class="forum">
+<body id="top">
 <a class="skip" href="#app">Skip to content</a>
 
-<header class="wrap top">
-  <a class="brand" href="index.html" aria-label="WT Assist, home"><span class="o" aria-hidden="true">&gt;</span>wtassist <small>forum</small></a>
-  <nav aria-label="Main">
-    <a href="index.html">main site</a>
-    <a href="guide.html">guide</a>
-    <a href="holdover.html">calculator</a>
-    <a href="forum.html" aria-current="page">forum</a>
-    <a href="status.html">status</a>
-    <a class="cta-link" href="index.html#pricing">get access</a>
-  </nav>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="raven" viewBox="0 0 64 64">
+    <path fill="currentColor" d="M3 33 13 13 30 7 44 16 62 30 41 30 32 37 37 53 25 44 21 60 11 45Z"/>
+    <path fill="currentColor" d="M42 33.5H56L37 40 35.5 38Z"/>
+    <path fill="#151514" d="M29 19 40 22.5 31.5 25.5Z"/>
+    <path fill="none" stroke="#151514" stroke-width="1.6" d="M13 13 20 31 11 45M20 31 25 44M20 31 32 37"/>
+  </symbol>
+  <symbol id="lock" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4.8 7V4.9a3.2 3.2 0 0 1 6.4 0V7"/><path fill="currentColor" d="M2.6 7h10.8v7.4H2.6Z"/></symbol>
+</svg>
 
-<div class="wrap">
-  <div class="termbar" role="region" aria-label="Session and account">
-    <span class="tprompt" id="tprompt">guest@wtassist:~ <i>#</i></span>
-    <div class="who" id="who"><button type="button" class="fbtn sm" data-act="login">Login</button><button type="button" class="fbtn sm o" data-act="register">Register</button></div>
-  </div>
-</div>
+<header class="bar"><div class="w">
+  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a>
+  <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="forum.html" aria-current="page">Forum</a><a href="guide.html">Guides</a><a href="holdover.html">Tools</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="index.html#pricing">Pricing</a></nav>
+</div></header>
+<div class="stat"><div class="w"><span><a href="status.html"><b>Overlay 1.0.12</b></a> supports War Thunder 2.53.0.47</span><span>Last checked 30 December 2026</span><span>macOS 14+ Apple Silicon, external read-only</span></div></div>
 
-<main class="wrap page" id="app" tabindex="-1">
-  <div class="win">
-    <div class="whead"><h2>forum --home</h2></div>
-    <p class="loading">Loading the boards from api.wtassist.net … <span class="cur" aria-hidden="true"></span></p>
-    <noscript><p class="loading">The forum needs JavaScript. The boards live at api.wtassist.net/forum/home.</p></noscript>
-  </div>
-</main>
+<main id="app" tabindex="-1"><div class="w intro"><h1>Forum</h1><p>Loading threads…</p></div></main>
 
-<footer id="changelog"><div class="wrap">
-  <p class="rel"><span class="o">forum</span> <b>wtassist.net/forum.html</b> reports, guides and builds for WT Assist on macOS. Staff handles: <b>wtassist</b> (admin), <b>ren</b> (mod). Free account to post; The Insider Lounge opens with your licence key. Not affiliated with Gaijin Entertainment.</p>
-  <div class="foot"><span>© 2026 WT Assist. <span class="o">v1.0.12</span></span><nav aria-label="Footer"><a href="index.html">home</a><a href="index.html#pricing">pricing</a><a href="guide.html">guide</a><a href="holdover.html">calculator</a><a href="shells.html">shells</a><a href="arcade.html">arcade</a><a href="forum.html">forum</a><a href="status.html">status</a><a href="download.html">download</a><a href="forum.html#/c/support">support</a></nav></div>
-</div></footer>
+<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — range, ballistics and fire control for War Thunder ground battles on macOS. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="shells.html">Shells</a> · <a href="arcade.html">Rangefinder</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
 
-<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
-  <div class="win">
-    <div class="whead"><h2 id="authTitle">account</h2><button type="button" class="fbtn sm wclose" data-act="close-modal" aria-label="Close">✕</button></div>
-    <div class="tabs" role="tablist" aria-label="Login or register">
-      <button type="button" role="tab" id="tabLogin" data-tab="login" aria-selected="true">Login</button>
-      <button type="button" role="tab" id="tabRegister" data-tab="register" aria-selected="false">Register</button>
-    </div>
-    <p class="note" id="authNote" hidden style="padding:12px 14px 0"></p>
-    <form class="form" id="loginForm" novalidate>
-      <label for="loginUser">Username<input class="inp" id="loginUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required></label>
-      <label for="loginPass">Password<input class="inp" id="loginPass" name="password" type="password" autocomplete="current-password" required></label>
-      <p class="fmsg" id="loginMsg" role="status" aria-live="polite"></p>
-      <div class="row"><button class="fbtn o" type="submit">Log in</button><span class="note" style="margin-left:auto">New here? <button type="button" class="fbtn sm" data-switch="register">Register</button></span></div>
-    </form>
-    <form class="form" id="registerForm" novalidate hidden>
-      <label for="regUser">Username<span class="hint">3–20 characters: letters, numbers, _ or -</span><input class="inp" id="regUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required></label>
-      <label for="regPass">Password<span class="hint">At least 6 characters</span><input class="inp" id="regPass" name="password" type="password" autocomplete="new-password" required></label>
-      <label for="regPass2">Confirm password<input class="inp" id="regPass2" name="password2" type="password" autocomplete="new-password" required></label>
-      <p class="fmsg" id="regMsg" role="status" aria-live="polite"></p>
-      <div class="row"><button class="fbtn o" type="submit">Create account</button><span class="note" style="margin-left:auto">Have an account? <button type="button" class="fbtn sm" data-switch="login">Login</button></span></div>
-      <p class="note">No email needed. A free account can post on the public boards; add your licence key later for The Insider Lounge.</p>
-    </form>
-  </div>
-</div>
+<div class="ov" id="ov" hidden><div class="win" role="dialog" aria-modal="true" aria-labelledby="mt" id="win"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
-<div class="modal" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockTitleM" hidden>
-  <div class="win">
-    <div class="whead"><h2 id="unlockTitleM">unlock insiders</h2><button type="button" class="fbtn sm wclose" data-act="close-modal" aria-label="Close">✕</button></div>
-    <form class="form" id="unlockForm" novalidate>
-      <p class="keyhint">Enter your licence key to open The Insider Lounge on this account. Use the key from your Gumroad receipt, the same one you registered in the launcher.</p>
-      <p class="note" id="unlockWho"></p>
-      <label for="keyInput">Licence key<input class="inp" id="keyInput" name="license_key" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="WTA-XXXX-XXXX-XXXX-XXXX" required></label>
-      <p class="fmsg" id="unlockMsg" role="status" aria-live="polite"></p>
-      <div class="row"><button class="fbtn o" type="submit">Unlock</button><button class="fbtn" type="button" data-act="close-modal">Cancel</button></div>
-      <p class="note">Access follows the plan on the key. A key that is unknown or revoked shows an error here; nothing is charged.</p>
-    </form>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<div class="statusbar"><div class="wrap"><b id="bar-route">[forum] 0:home*</b><span id="bar-msg" role="status">Browsing as guest. Log in to post.</span></div></div>
-
-<script src="forum.js" defer></script>
-<script src="support.js" defer></script>
+<script src="forum.js"></script>
+<script src="support.js"></script>
 <img src="https://api.wtassist.net/hit?p=forum" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy">
 </body>
 </html>
