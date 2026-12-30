@@ -1,4 +1,5 @@
-/* WT Assist forum SPA — RAVENSIGHT skin. Routes: #/, #/c/<slug>?page=N, #/t/<id>?page=N, #/new?cat=<slug>. */
+/* WT Assist forum SPA — RAVENSIGHT skin. Crawlable routes: ?c=<slug>&page=N, ?t=<id>&page=N, ?new=1&cat=<slug>.
+   Old hash links (#/t/1, #/c/guide) are converted to the query form. Per-view title, description and canonical. */
 (function () {
   'use strict';
   var API = 'https://api.wtassist.net/forum';
@@ -7,6 +8,18 @@
   var KEY = 'wta_token';
   var me = null, token = '';
   var STAFF = { admin: 'Staff', mod: 'Mod' };
+  var BASE = (location.pathname.split('/').pop() || 'forum.html');
+  var HOME_CANON = 'https://wtassist.net/forum.html';
+  function qurl(qs) { return BASE + (qs ? '?' + qs : ''); }
+  function go(qs, replace) {
+    var u = qurl(qs);
+    try { history[replace ? 'replaceState' : 'pushState'](null, '', u); route(); } catch (e) { location.href = u; }
+  }
+  function setMeta(title, desc, canon) {
+    if (title) document.title = title;
+    var d = $('desc'); if (d && desc) d.setAttribute('content', desc);
+    var c = $('canon'); if (c && canon) c.setAttribute('href', canon);
+  }
 
   try { token = localStorage.getItem(KEY) || ''; } catch (e) {}
 
@@ -118,7 +131,7 @@
       return '<span class="who">' + esc(me.username) + '</span>' + badge(me.role, me.vip) +
         '<span class="sp"></span>' +
         (me.vip ? '' : '<button class="btn sm" data-act="vip">Unlock VIP</button>') +
-        '<a class="btn sm go" href="#/new">New thread</a>' +
+        '<a class="btn sm go" href="' + qurl('new=1') + '">New thread</a>' +
         '<button class="btn sm" data-act="logout">Log out</button>';
     }
     return '<span>Browsing as guest.</span><span class="sp"></span>' +
@@ -162,6 +175,7 @@
   function renderHome() {
     api('/home').then(function (d) {
       if (!d.ok) { setMain('<div class="w intro"><h1>Forum</h1><p>' + esc(d.message || 'Could not load the forum.') + '</p></div>'); return; }
+      setMeta('Forum — WT Assist', 'WT Assist community forum: release notes, support and bug reports, guides and tips, general talk, and the private Insider Lounge for licence holders.', HOME_CANON);
       var cats = d.categories || [], latest = d.latest_threads || [], st = d.stats || {}, online = d.online || [];
       var boards = cats.map(function (c) {
         var lp = c.last_post;
@@ -199,7 +213,7 @@
         var rows = latest.filter(function (t) { return cur === 'All' || parseTag(t.title).tag === cur; });
         $('rows').innerHTML = rows.length ? rows.map(function (t) {
           var p = parseTag(t.title);
-          return '<tr><td>' + tagSpan(p.tag) + '<a class="tt" href="#/t/' + t.id + '">' + esc(p.rest) + '</a></td><td>' + esc(t.author) + '</td><td class="n">' + (t.replies || 0) + '</td><td class="n">' + (t.views || 0) + '</td><td class="n">' + ago(t.last_post_at || t.created_at) + '</td></tr>';
+          return '<tr><td>' + tagSpan(p.tag) + '<a class="tt" href="' + qurl('t=' + t.id) + '">' + esc(p.rest) + '</a></td><td>' + esc(t.author) + '</td><td class="n">' + (t.replies || 0) + '</td><td class="n">' + (t.views || 0) + '</td><td class="n">' + ago(t.last_post_at || t.created_at) + '</td></tr>';
         }).join('') : '<tr><td colspan="5" class="empty">No ' + esc(cur) + ' threads yet.</td></tr>';
         Array.prototype.forEach.call($('tabs').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tag') === cur); });
       }
@@ -207,13 +221,15 @@
       $('tabs').addEventListener('click', function (e) {
         var b = e.target.closest('button[data-tag]'); if (!b) return; cur = b.getAttribute('data-tag'); draw();
       });
-    }).catch(function () {
+    }).catch(function (err) {
+      if (window.console && console.error) console.error('forum home failed', err);
       setMain('<div class="w intro"><h1>Forum</h1><p>Could not reach the forum server. <button class="btn sm" data-act="reload">Try again</button></p></div>');
     });
   }
 
   function renderVipWall(slug) {
-    setMain('<div class="w"><div class="crumbs"><a href="#/">Forum</a><span aria-hidden="true">/</span><span>The Insider Lounge</span></div>' +
+    setMeta('The Insider Lounge — WT Assist Forum', 'The private WT Assist board for licence holders: unlock it with the licence key from your Gumroad receipt.', 'https://wtassist.net/forum.html?c=' + encodeURIComponent(slug || 'insiders'));
+    setMain('<div class="w"><div class="crumbs"><a href="' + qurl('') + '">Forum</a><span aria-hidden="true">/</span><span>The Insider Lounge</span></div>' +
       '<div class="vipwall"><h2>The Insider Lounge</h2><p>Members only. Sign in with your forum account and unlock the board with the licence key from your Gumroad receipt.</p>' +
       '<div class="acts">' + (me ? '<button class="btn go" data-act="vip">Unlock with licence key</button>' : '<button class="btn go" data-act="login">Log in</button><button class="btn" data-act="register">Register</button>') + '</div></div></div>');
   }
@@ -222,19 +238,20 @@
     api('/category?slug=' + encodeURIComponent(slug) + '&page=' + page).then(function (d) {
       if (!d.ok) {
         if (d.code === 'VIP_REQUIRED') { renderVipWall(slug); return; }
-        setMain('<div class="w"><div class="crumbs"><a href="#/">Forum</a><span aria-hidden="true">/</span><span>' + esc(slug) + '</span></div><p class="empty">' + esc(d.message || 'Board not found.') + '</p></div>'); return;
+        setMain('<div class="w"><div class="crumbs"><a href="' + qurl('') + '">Forum</a><span aria-hidden="true">/</span><span>' + esc(slug) + '</span></div><p class="empty">' + esc(d.message || 'Board not found.') + '</p></div>'); return;
       }
       var c = d.category, rows = d.threads || [], pages = d.pages || 1;
+      setMeta(c.name + ' — WT Assist Forum', (c.description || c.name) + ' — WT Assist forum board.', 'https://wtassist.net/forum.html?c=' + encodeURIComponent(slug) + (page > 1 ? '&page=' + page : ''));
       var canPost = !c.staff_only_threads || (me && STAFF[me.role]);
       var table = rows.length ? rows.map(function (t) {
         var p = parseTag(t.title);
-        return '<tr><td>' + tagSpan(p.tag) + '<a class="tt" href="#/t/' + t.id + '">' + esc(p.rest) + '</a>' + (t.pinned ? '<span class="pin">pinned</span>' : '') + '</td><td>' + esc(t.author) + '</td><td class="n">' + (t.replies || 0) + '</td><td class="n l">' + (t.views || 0) + '</td><td class="n l">' + ago(t.last_post_at || t.created_at) + ' · ' + esc(t.last_post_by || '') + '</td></tr>';
+        return '<tr><td>' + tagSpan(p.tag) + '<a class="tt" href="' + qurl('t=' + t.id) + '">' + esc(p.rest) + '</a>' + (t.pinned ? '<span class="pin">pinned</span>' : '') + '</td><td>' + esc(t.author) + '</td><td class="n">' + (t.replies || 0) + '</td><td class="n l">' + (t.views || 0) + '</td><td class="n l">' + ago(t.last_post_at || t.created_at) + ' · ' + esc(t.last_post_by || '') + '</td></tr>';
       }).join('') : '<tr><td colspan="5" class="empty">No threads in this board yet.' + (c.staff_only_threads ? '' : ' Start the first one.') + '</td></tr>';
       setMain(
-        '<div class="w"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Forum</a><span aria-hidden="true">/</span><span>' + esc(c.name) + '</span></nav>' +
+        '<div class="w"><nav class="crumbs" aria-label="Breadcrumb"><a href="' + qurl('') + '">Forum</a><span aria-hidden="true">/</span><span>' + esc(c.name) + '</span></nav>' +
         '<div class="cathead"><h1>' + esc(c.name) + '</h1><p>' + esc(c.description || '') + '</p></div>' +
         '<div class="cattools"><span class="dim">' + (c.threads || 0) + ' threads · ' + (c.posts || 0) + ' posts' + (c.is_private ? ' · private board' : '') + '</span>' +
-        (canPost ? '<a class="btn go" href="#/new?cat=' + esc(slug) + '">New thread</a>' : (c.staff_only_threads ? '<span class="dim">Staff start threads here — replies are open to all.</span>' : '')) + '</div>' +
+        (canPost ? '<a class="btn go" href="' + qurl('new=1&cat=' + encodeURIComponent(slug)) + '">New thread</a>' : (c.staff_only_threads ? '<span class="dim">Staff start threads here — replies are open to all.</span>' : '')) + '</div>' +
         '<table class="threads" aria-label="Threads"><thead><tr><th>Thread</th><th>Author</th><th class="n">Replies</th><th class="n">Views</th><th class="n">Last post</th></tr></thead><tbody>' + table + '</tbody></table>' +
         pager(slug, page, pages) + '</div>');
     });
@@ -243,9 +260,9 @@
   function pager(slug, page, pages) {
     if (pages <= 1) return '';
     var h = '<div class="pager">';
-    if (page > 1) h += '<a class="btn sm" href="#/c/' + esc(slug) + '?page=' + (page - 1) + '">← Previous</a>';
+    if (page > 1) h += '<a class="btn sm" href="' + qurl('c=' + encodeURIComponent(slug) + '&page=' + (page - 1)) + '">← Previous</a>';
     h += '<span>Page ' + page + ' of ' + pages + '</span>';
-    if (page < pages) h += '<a class="btn sm" href="#/c/' + esc(slug) + '?page=' + (page + 1) + '">Next →</a>';
+    if (page < pages) h += '<a class="btn sm" href="' + qurl('c=' + encodeURIComponent(slug) + '&page=' + (page + 1)) + '">Next →</a>';
     return h + '</div>';
   }
 
@@ -253,9 +270,11 @@
     api('/thread?id=' + encodeURIComponent(id) + '&page=' + page).then(function (d) {
       if (!d.ok) {
         if (d.code === 'VIP_REQUIRED') { renderVipWall('insiders'); return; }
-        setMain('<div class="w"><div class="crumbs"><a href="#/">Forum</a><span aria-hidden="true">/</span><span>Thread</span></div><p class="empty">' + esc(d.message || 'Thread not found.') + '</p></div>'); return;
+        setMain('<div class="w"><div class="crumbs"><a href="' + qurl('') + '">Forum</a><span aria-hidden="true">/</span><span>Thread</span></div><p class="empty">' + esc(d.message || 'Thread not found.') + '</p></div>'); return;
       }
       var t = d.thread, posts = d.posts || [], p = parseTag(t.title), pages = d.pages || 1;
+      var metaDesc = String((posts[0] || {}).body || '').replace(/\s+/g, ' ').trim().slice(0, 150);
+      setMeta(p.rest + ' — WT Assist Forum', metaDesc || 'Thread on the WT Assist forum.', 'https://wtassist.net/forum.html?t=' + encodeURIComponent(t.id) + (page > 1 ? '&page=' + page : ''));
       var html = posts.map(function (post, i) {
         var num = (page - 1) * 20 + i + 1;
         return '<li class="post" id="p' + post.id + '"><div class="who">' + avatar(post.author, post.role) +
@@ -273,11 +292,11 @@
         '<div class="send"><span id="count">0 / 2,000</span><button class="btn go" id="post" type="submit" disabled>Post reply</button></div>' +
         '<p id="said" class="form-msg" role="status"></p></form>';
       else reply = '<div class="note">Log in to reply. <button class="btn sm" data-act="login">Log in</button> <button class="btn sm" data-act="register">Register</button></div>';
-      var pageLinks = pages > 1 ? '<div class="pager">' + (page > 1 ? '<a class="btn sm" href="#/t/' + t.id + '?page=' + (page - 1) + '">← Previous</a>' : '') + '<span>Page ' + page + ' of ' + pages + '</span>' + (page < pages ? '<a class="btn sm" href="#/t/' + t.id + '?page=' + (page + 1) + '">Next →</a>' : '') + '</div>' : '';
+      var pageLinks = pages > 1 ? '<div class="pager">' + (page > 1 ? '<a class="btn sm" href="' + qurl('t=' + t.id + '&page=' + (page - 1)) + '">← Previous</a>' : '') + '<span>Page ' + page + ' of ' + pages + '</span>' + (page < pages ? '<a class="btn sm" href="' + qurl('t=' + t.id + '&page=' + (page + 1)) + '">Next →</a>' : '') + '</div>' : '';
       setMain(
-        '<div class="w"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Forum</a><span aria-hidden="true">/</span><a href="#/c/' + esc(t.category_slug) + '">' + esc(t.category_name) + '</a></nav></div>' +
+        '<div class="w"><nav class="crumbs" aria-label="Breadcrumb"><a href="' + qurl('') + '">Forum</a><span aria-hidden="true">/</span><a href="' + qurl('c=' + encodeURIComponent(t.category_slug)) + '">' + esc(t.category_name) + '</a></nav></div>' +
         '<section class="thread"><div class="w"><div class="about">' + tagSpan(p.tag) + '<h1>' + esc(p.rest) + '</h1>' +
-        '<dl><div><dt>Board</dt><dd><a href="#/c/' + esc(t.category_slug) + '">' + esc(t.category_name) + '</a></dd></div><div><dt>Started by</dt><dd>' + esc(t.author) + '</dd></div><div><dt>Replies</dt><dd>' + (t.replies || 0) + '</dd></div><div><dt>Views</dt><dd>' + (t.views || 0) + '</dd></div>' + (t.pinned ? '<div><dt>Status</dt><dd>pinned</dd></div>' : '') + (t.locked ? '<div><dt>Status</dt><dd>locked</dd></div>' : '') + '</dl></div>' +
+        '<dl><div><dt>Board</dt><dd><a href="' + qurl('c=' + encodeURIComponent(t.category_slug)) + '">' + esc(t.category_name) + '</a></dd></div><div><dt>Started by</dt><dd>' + esc(t.author) + '</dd></div><div><dt>Replies</dt><dd>' + (t.replies || 0) + '</dd></div><div><dt>Views</dt><dd>' + (t.views || 0) + '</dd></div>' + (t.pinned ? '<div><dt>Status</dt><dd>pinned</dd></div>' : '') + (t.locked ? '<div><dt>Status</dt><dd>locked</dd></div>' : '') + '</dl></div>' +
         '<div><ol id="posts">' + html + '</ol>' + pageLinks + reply + '</div></div></section>');
       var box = $('reply');
       if (box) {
@@ -302,25 +321,26 @@
   }
 
   function renderNew(cat) {
-    if (!me) { loginModal('login'); toast('Log in to start a thread.'); location.hash = '#/'; return; }
+    setMeta('New thread — WT Assist Forum', 'Start a new thread on the WT Assist forum.', HOME_CANON);
+    if (!me) { loginModal('login'); toast('Log in to start a thread.'); go('', true); return; }
     api('/home').then(function (d) {
       var cats = (d.categories || []).filter(function (c) { return !c.staff_only_threads || STAFF[me.role]; });
       var sel = cat || (cats[0] && cats[0].slug) || 'general';
-      setMain('<div class="w"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Forum</a><span aria-hidden="true">/</span><span>New thread</span></nav>' +
+      setMain('<div class="w"><nav class="crumbs" aria-label="Breadcrumb"><a href="' + qurl('') + '">Forum</a><span aria-hidden="true">/</span><span>New thread</span></nav>' +
         '<div class="cathead"><h1>New thread</h1><p>Short title, then the details. For a bug report include your Mac, macOS version, build and what you saw.</p></div>' +
         '<form id="nf" class="newform" novalidate>' +
         '<div class="field"><label for="nb">Board</label><select id="nb">' + cats.map(function (c) { return '<option value="' + esc(c.slug) + '"' + (c.slug === sel ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></div>' +
         '<div class="field"><label for="nt">Title</label><input id="nt" type="text" maxlength="110" placeholder="[Guide] A short, specific title" required></div>' +
         '<div class="field"><label for="nbody">Body</label><textarea id="nbody" maxlength="8000" placeholder="What is it about?" required></textarea></div>' +
         '<p class="form-msg" id="nm" role="alert"></p>' +
-        '<div class="row" style="display:flex;gap:10px;justify-content:flex-end"><a class="btn" href="#/">Cancel</a><button class="btn go" type="submit">Post thread</button></div></form></div>');
+        '<div class="row" style="display:flex;gap:10px;justify-content:flex-end"><a class="btn" href="' + qurl('') + '">Cancel</a><button class="btn go" type="submit">Post thread</button></div></form></div>');
       $('nf').addEventListener('submit', function (e) {
         e.preventDefault();
         var t = $('nt').value.trim(), b = $('nbody').value.trim(), c = $('nb').value;
         if (t.length < 3 || !b) { $('nm').textContent = 'Add a title and a body first.'; return; }
         $('nm').textContent = 'Posting…';
         api('/thread', { method: 'POST', body: { category_slug: c, title: t, body: b } }).then(function (r) {
-          if (r.ok) { toast('Thread posted.'); location.hash = '#/t/' + r.thread_id; }
+          if (r.ok) { toast('Thread posted.'); go('t=' + r.thread_id); }
           else $('nm').textContent = r.message || 'Could not post the thread.';
         }).catch(function () { $('nm').textContent = 'Could not reach the forum server.'; });
       });
@@ -328,20 +348,38 @@
   }
 
   /* ---------------- routing ---------------- */
-  function parseHash() {
+  function parseQuery() {
+    var out = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { out[k] = v; }); } catch (e) {}
+    return out;
+  }
+  function legacyHash() {
+    if (!location.hash || location.hash.indexOf('#/') !== 0) return null;
     var h = location.hash.replace(/^#\/?/, '');
     var q = {}, parts = h.split('?'), path = parts[0] || '';
-    (parts[1] || '').split('&').forEach(function (kv) { if (!kv) return; var a = kv.split('='); q[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || ''); });
-    return { path: path, q: q };
+    if (path.indexOf('c/') === 0) q.c = path.slice(2);
+    else if (path.indexOf('t/') === 0) q.t = path.slice(2);
+    else if (path === 'new') q.new = '1';
+    (parts[1] || '').split('&').forEach(function (kv) { if (!kv) return; var a = kv.split('='); var k = decodeURIComponent(a[0]), v = decodeURIComponent(a[1] || ''); if (k === 'page') q.page = v; if (k === 'cat') q.cat = v; });
+    return q;
   }
   function route() {
-    var r = parseHash(), page = Math.max(1, parseInt(r.q.page, 10) || 1);
+    var legacy = legacyHash();
+    if (legacy) {
+      var qs = [];
+      if (legacy.t) qs.push('t=' + encodeURIComponent(legacy.t));
+      else if (legacy.c) qs.push('c=' + encodeURIComponent(legacy.c));
+      else if (legacy.page && legacy.page !== '1') qs.push('page=' + encodeURIComponent(legacy.page));
+      go(qs.join('&'), true);
+      return;
+    }
+    var q = parseQuery(), page = Math.max(1, parseInt(q.page, 10) || 1);
     closeModal();
-    if (r.path.indexOf('c/') === 0) renderCategory(r.path.slice(2), page);
-    else if (r.path.indexOf('t/') === 0) renderThread(r.path.slice(2), page);
-    else if (r.path === 'new') renderNew(r.q.cat);
+    if (q.t) renderThread(q.t, page);
+    else if (q.c) renderCategory(q.c, page);
+    else if (q.new) renderNew(q.cat);
     else renderHome();
-    if (r.path && app && window.scrollY > 80) window.scrollTo(0, 0);
+    if ((q.t || q.c || q.new) && app && window.scrollY > 120) window.scrollTo(0, 0);
   }
 
   /* ---------------- global events ---------------- */
@@ -366,7 +404,7 @@
     if (sb) {
       var slug = sb.getAttribute('data-slug'), priv = sb.getAttribute('data-private') === '1';
       if (priv && !(me && me.vip)) { if (me) vipModal(); else { loginModal('login'); toast('Log in first, then unlock the Insider Lounge with your licence key.'); } return; }
-      location.hash = '#/c/' + slug; return;
+      go('c=' + encodeURIComponent(slug)); return;
     }
     var qb = e.target.closest('button[data-quote]');
     if (qb) {
@@ -409,7 +447,8 @@
   function setMenu(open) { if (!nav || !menuBtn) return; nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); }
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
   if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+  window.addEventListener('hashchange', function () { if (location.hash.indexOf('#/') === 0) route(); });
 
   /* ---------------- start ---------------- */
   function boot() {

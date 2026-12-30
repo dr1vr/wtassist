@@ -3,11 +3,29 @@
   <url>
     <loc>https://wtassist.net/</loc>
     <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://wtassist.net/war-thunder-cheat-mac.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://wtassist.net/guide.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/config.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/download.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -25,16 +43,16 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://wtassist.net/config.html</loc>
+    <loc>https://wtassist.net/arcade.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wtassist.net/war-thunder-cheat-mac.html</loc>
+    <loc>https://wtassist.net/status.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://wtassist.net/forum.html</loc>
@@ -43,21 +61,147 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wtassist.net/status.html</loc>
+    <loc>https://wtassist.net/forum.html?c=announcements</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://wtassist.net/download.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://wtassist.net/arcade.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?c=support</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?c=guides</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?c=general</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=1</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=61</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=51</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=48</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=44</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=22</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=2</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=46</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=24</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=18</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=19</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=3</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=62</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=45</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=50</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=25</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=21</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=5</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=4</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=64</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=63</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=47</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=23</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://wtassist.net/forum.html?t=6</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
   </url>
 </urlset>

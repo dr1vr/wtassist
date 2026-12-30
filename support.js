@@ -6,7 +6,7 @@
 
   var BEACON = 'https://api.wtassist.net/hit?p=support';
   var GUIDE = 'guide.html';
-  var ISSUES = 'https://wtassist.net/forum.html#/c/support';
+  var ISSUES = 'https://wtassist.net/forum.html?c=support';
   var MONTHLY = 'https://simcolabs.gumroad.com/l/wt-assist-monthly';
   var YEARLY = 'https://simcolabs.gumroad.com/l/wt-assist-yearly';
   var LIFETIME = 'https://simcolabs.gumroad.com/l/wt-assist-lifetime';
