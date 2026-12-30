@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WT Assist — read-only overlay for War Thunder ground battles on macOS</title>
-<meta name="description" content="WT Assist is an external, read-only overlay for War Thunder ground battles on macOS: enemy boxes, reload timers, shell drop and lead, terrain line of sight and optional fire control.">
-<meta property="og:title" content="WT Assist — Learn the shot before you take it.">
-<meta property="og:description" content="External, read-only overlay for War Thunder ground battles on macOS: range boxes, reload timers, shell drop, lead marks, line of sight and fire control.">
+<title>WT Assist — ESP and aimbot cheat for War Thunder on macOS</title>
+<meta name="description" content="WT Assist is an external, read-only cheat for War Thunder ground battles on macOS: ESP boxes and reload timers on every enemy, shell drop and lead for the loaded round, terrain line of sight and the RAGE aimbot.">
+<meta property="og:title" content="WT Assist — the external cheat for War Thunder on macOS">
+<meta property="og:description" content="External, read-only cheat for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop, lead marks, line of sight and RAGE aimbot fire control.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wtassist.net/">
 <meta property="og:image" content="https://wtassist.net/assets/og.jpg">
@@ -16,7 +16,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
 <link rel="stylesheet" href="support.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"WT Assist","operatingSystem":"macOS 14+, Apple Silicon","applicationCategory":"GameApplication","description":"External, read-only overlay for War Thunder ground battles on macOS: range boxes, reload timers, shell drop and lead, terrain line of sight and optional fire control.","offers":[{"@type":"Offer","name":"Monthly","price":"19.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-monthly"},{"@type":"Offer","name":"Yearly","price":"89.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-yearly"},{"@type":"Offer","name":"Lifetime","price":"179.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-lifetime"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work in multiplayer battles?","acceptedAnswer":{"@type":"Answer","text":"Yes. WT Assist is external and read-only: it reads the game from outside, with no injection, hooks or writes. No tool can promise zero ban risk, so treat it as low risk rather than none."}},{"@type":"Question","name":"Do I need to be online?","acceptedAnswer":{"@type":"Answer","text":"Only for the licence check when the launcher starts and to download the current build. After that the overlay runs locally."}},{"@type":"Question","name":"Will it slow the game down?","acceptedAnswer":{"@type":"Answer","text":"The overlay runs in its own window at 37–40 Hz, about 10 ms of work per frame, and reads the game from outside."}},{"@type":"Question","name":"What happens when War Thunder updates?","acceptedAnswer":{"@type":"Answer","text":"The status line and the status page show the tested game build. When an update needs a new overlay build it is posted under Release in the forum and delivered by the launcher."}},{"@type":"Question","name":"Can I move it to another Mac?","acceptedAnswer":{"@type":"Answer","text":"One key binds to one Mac. A free device reset is available in Support & Bug Reports on the forum."}}]}]}</script>
+<link rel="stylesheet" href="support_rs.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"WT Assist","operatingSystem":"macOS 14+, Apple Silicon","applicationCategory":"GameApplication","description":"WT Assist is an external, read-only cheat for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, line of sight and RAGE aimbot fire control.","offers":[{"@type":"Offer","name":"Monthly","price":"19.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-monthly"},{"@type":"Offer","name":"Yearly","price":"89.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-yearly"},{"@type":"Offer","name":"Lifetime","price":"179.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-lifetime"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work in multiplayer battles?","acceptedAnswer":{"@type":"Answer","text":"Yes. WT Assist is external and read-only: it reads the game from outside, with no injection, hooks or writes. No cheat can promise zero ban risk, so treat it as low risk rather than none."}},{"@type":"Question","name":"Do I need to be online?","acceptedAnswer":{"@type":"Answer","text":"Only for the licence check when the launcher starts and to download the current build. After that the overlay runs locally."}},{"@type":"Question","name":"Will it slow the game down?","acceptedAnswer":{"@type":"Answer","text":"The overlay runs in its own window at 37–40 Hz, about 10 ms of work per frame, and reads the game from outside."}},{"@type":"Question","name":"What happens when War Thunder updates?","acceptedAnswer":{"@type":"Answer","text":"The status line and the status page show the tested game build. When an update needs a new overlay build it is posted under Release in the forum and delivered by the launcher."}},{"@type":"Question","name":"Can I move it to another Mac?","acceptedAnswer":{"@type":"Answer","text":"One key binds to one Mac. A free device reset is available in Support & Bug Reports on the forum."}}]}]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#151514;--up:#1c1c1a;--ink:#e9e4d8;--dim:#a8a397;--line:#34332f;--ember:#e0713f}
@@ -74,7 +75,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 <header class="bar"><div class="w">
   <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a>
   <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="forum.html">Forum</a><a href="guide.html">Guides</a><a href="holdover.html">Tools</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="#pricing">Pricing</a></nav>
+  <nav id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="forum.html">Forum</a><a href="guide.html">Guides</a><a href="holdover.html">Calculators</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="#pricing">Pricing</a></nav>
 </div></header>
 <div class="stat" id="status"><div class="w"><span><a href="status.html" style="text-decoration:none"><b>Overlay 1.0.12</b></a> supports War Thunder 2.53.0.47</span><span>Last checked 30 December 2026</span><span>macOS 14+ Apple Silicon, external read-only</span></div></div>
 
@@ -98,7 +99,7 @@ figcaption{margin-top:12px;font-size:14px;color:var(--dim)}
 <section class="hero"><div class="w">
   <div>
     <h1>Learn the shot before you take it.</h1>
-    <p>WT Assist is an external, read-only overlay for War Thunder ground battles on macOS. It marks every enemy vehicle with its range and reload state, solves shell drop and lead for the shell you have loaded, and shows what the terrain hides — so you can see why a round landed short and correct the next one.</p>
+    <p>WT Assist is an external, read-only cheat for War Thunder ground battles on macOS. ESP boxes mark every enemy vehicle with its name, range and reload state, the ballistics solver draws drop and lead for the shell you have loaded, and RAGE is the aimbot: hold one key and it fires when the shot is on target.</p>
     <div class="acts"><a class="btn go" href="#pricing">Get access</a><a class="btn" href="forum.html">Open forum</a></div>
   </div>
   <figure>
@@ -122,7 +123,7 @@ figcaption{margin-top:12px;font-size:14px;color:var(--dim)}
       </svg>
       <dl class="read"><div><dt>Speed</dt><dd>36 km/h</dd></div><div><dt>Flight</dt><dd>0.75 s</dd></div><div><dt>Drop</dt><dd>2.8 m</dd></div><div><dt>Lead</dt><dd>7.5 m</dd></div></dl>
     </div>
-    <figcaption>Overlay preview: range, drop and lead are solved from the loaded shell.</figcaption>
+    <figcaption>ESP preview: range, drop and lead are solved from the loaded shell.</figcaption>
   </figure>
 </div></section>
 
@@ -162,14 +163,14 @@ aside dl div{display:flex;justify-content:space-between;padding:3px 0}aside dd{c
 @media(max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}.feat li{padding-bottom:22px}}
 </style>
 <section id="tools" style="background:var(--up)"><div class="w two">
-  <div><h2>What it does</h2><p>Six systems, each with its own switch in the INSERT menu. Leave them all on, or turn off what you don't need.</p></div>
+  <div><h2>What the cheat does</h2><p>Six systems, each with its own switch in the INSERT menu. Run all of them, or only the ones you want.</p></div>
   <ul class="feat">
-    <li><h3>Range boxes</h3><p>A 3D box around every enemy vehicle, with its name, distance and speed — including vehicles not yet spotted in Realistic Battles.</p></li>
+    <li><h3>ESP boxes</h3><p>A 3D box around every enemy vehicle, with its name, distance and speed — including vehicles not yet spotted in Realistic Battles.</p></li>
     <li><h3>Reload timers</h3><p>Reload, breech and repair timers on each vehicle, plus spawn protection so you know what is still invulnerable.</p></li>
     <li><h3>Shell drop</h3><p>Drop and flight time for the loaded shell, from its real muzzle velocity, with a drag-aware model — redrawn when you switch ammunition.</p></li>
     <li><h3>Lead marks</h3><p>An aim point ahead of moving vehicles, including 3-D lead for aircraft; guided SAMs fly to the crosshair, no lead needed.</p></li>
     <li><h3>Line of sight</h3><p>SHOT CLEAR or SHOT BLOCKED from 164 map heightfields before you take the shot.</p></li>
-    <li><h3>Fire control</h3><p>RAGE: hold one key. It keeps one target, waits for the turret and reload, and fires only when the shot is inside 0.55 m.</p></li>
+    <li><h3>Aimbot — RAGE</h3><p>Hold one key. RAGE keeps one target, waits for the turret and reload, and fires only when the shot is inside 0.55 m.</p></li>
   </ul>
 </div></section>
 
@@ -179,7 +180,7 @@ aside dl div{display:flex;justify-content:space-between;padding:3px 0}aside dd{c
 @media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr);gap:36px}}
 </style>
 <section><div class="w">
-  <h2>Inside the overlay</h2>
+  <h2>Inside the ESP</h2>
   <div class="shots">
     <figure><div class="shot"><svg viewBox="0 0 400 250" role="img" aria-label="Line plot of shell drop growing with distance, 6.5 metres at 1,000 metres and 28.7 metres at 2,000 metres">
       <path stroke="#34332f" d="M40 40H370M40 85H370M40 130H370M40 175H370"/><path fill="none" stroke="#5b5850" d="M40 40V200H370"/>
@@ -248,7 +249,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48p
 </div></section>
 </main>
 
-<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — range, ballistics and fire control for War Thunder ground battles on macOS. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="shells.html">Shells</a> · <a href="arcade.html">Rangefinder</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
+<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — the external cheat overlay for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, aimbot fire control. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="shells.html">Shells</a> · <a href="arcade.html">Rangefinder</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
 
 <script>
 {

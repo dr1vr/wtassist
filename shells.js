@@ -79,3 +79,42 @@
   });
   calc();
 })();
+
+/* shells.js — table search and type filter for shells.html. */
+(function () {
+  'use strict';
+  var q = document.getElementById('fs');
+  var kinds = document.getElementById('kinds');
+  var body = document.getElementById('srows');
+  var count = document.getElementById('count');
+  var none = document.getElementById('none');
+  if (!q || !kinds || !body) return;
+  var rows = Array.prototype.slice.call(body.rows);
+  var kind = 'all';
+
+  function apply() {
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (r) {
+      var label = (r.cells[0].textContent + ' ' + r.cells[1].textContent).toLowerCase();
+      var show = (kind === 'all' || r.getAttribute('data-kind') === kind) &&
+        (!term || label.indexOf(term) !== -1);
+      r.hidden = !show;
+      if (show) shown++;
+    });
+    if (none) none.hidden = shown !== 0;
+    if (count) count.textContent = shown + ' of ' + rows.length + ' shells';
+  }
+
+  q.addEventListener('input', apply);
+  kinds.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-kind]');
+    if (!b) return;
+    kind = b.getAttribute('data-kind');
+    Array.prototype.forEach.call(kinds.querySelectorAll('button'), function (x) {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    apply();
+  });
+  apply();
+})();
