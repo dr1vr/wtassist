@@ -203,9 +203,9 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webk
   <div>
     <h2 id="how">How to play</h2>
     <ol class="steps">
-      <li><span><b>Read the scale.</b> The bracket along the bottom of the field is a fixed distance in metres. It changes with every target, so measure each one fresh.</span></li>
+      <li><span><b>Read the scale.</b> The bracket along the bottom of the field is a fixed distance in metres; it changes with every target, so measure each one fresh. Measure from the gun to the orange dot at the centre of the vehicle — that dot is the exact range point, not the edge of the sprite.</span></li>
       <li><span><b>Set the range.</b> Use the −10 / +10 and −100 / +100 dial, the slider, or type a number. Arrow keys step 10 m, Shift with an arrow steps 100 m, and the wheel steps 10 m over the field.</span></li>
-      <li><span><b>Fire and correct.</b> The fall of shot is marked and called SHORT or LONG. A near miss says how far to move; a hit destroys the target and draws a new one after 0.75 seconds.</span></li>
+      <li><span><b>Fire and correct.</b> The fall of shot is marked and called SHORT or LONG. A shot inside the dashed ring around the target is a hit; a near miss says how far to move, and a hit draws a new target after 0.75 seconds.</span></li>
       <li><span><b>Score and keys.</b> A first-shot hit is worth 300, the second 200, the third 100, and any later hit 50. A dead-centre hit adds 50, and each consecutive first-shot hit adds 50 more, up to 200. A round lasts 60 seconds, and a shell already in flight still counts. Space fires, P pauses, M toggles sound. The best score is kept in this browser.</span></li>
     </ol>
     <p class="fine">Rangefinder is free and runs entirely in your browser.</p>
@@ -273,7 +273,7 @@ function newTarget() {
   S.tgt = {
     view, dist: Math.round(view * rnd(.28, .93)), ang: rnd(-1.1, 1.1),
     // the hit window tightens from 5% to 3.2% of the visible range
-    tol: Math.round(view * Math.max(.032, .05 - S.hits * .0015)),
+    tol: Math.round(view * Math.max(.04, .06 - S.hits * .0015)),
     kind: Math.floor(Math.random() * 3), face: rnd(0, TAU), seed: rnd(0, 1000), marks: [], dead: false
   };
   drawTerrain();
@@ -377,8 +377,10 @@ function draw() {
     if (i >= T.marks.length - 2) { const left = q.x > W - 80; text(fmt(m), q.x + (left ? -11 : 11), clamp(q.y + 5, 16, H), c.strokeStyle, 14, left ? 'right' : 'left') }
   });
   if (!T.dead) {
-    c.strokeStyle = EMBER; c.lineWidth = 1.5; c.setLineDash([4, 5]); c.beginPath(); c.arc(p.x, p.y, Math.max(6, T.tol / T.view * R), 0, TAU); c.stroke(); c.setLineDash([]);
     drawTarget(p, T);
+    c.strokeStyle = EMBER; c.lineWidth = 1.5; c.setLineDash([4, 5]); c.beginPath(); c.arc(p.x, p.y, Math.max(9, T.tol / T.view * R), 0, TAU); c.stroke(); c.setLineDash([]);
+    c.fillStyle = DARK; c.beginPath(); c.arc(p.x, p.y, 4.2, 0, TAU); c.fill();
+    c.fillStyle = EMBER; c.beginPath(); c.arc(p.x, p.y, 2.7, 0, TAU); c.fill();
   }
   drawGun(a, flight ? Math.max(0, 8 - flight.k * 40) : 0);
   drawScale();
