@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overlay builder — build your WT Assist config.json | WT Assist</title>
+<meta name="description" content="Build a real config.json for the WT Assist cheat overlay for War Thunder on macOS: pick ESP boxes, names, range and reload bar, aimbot FOV and RAGE tolerance, ballistics, radar, colours and loop rate, preview the overlay, copy the file.">
+<link rel="canonical" href="https://wtassist.net/config.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wtassist.net/config.html">
+<meta property="og:title" content="Overlay builder — WT Assist config.json">
+<meta property="og:description" content="Configure the WT Assist cheat overlay for War Thunder on macOS: ESP, aimbot FOV and RAGE tolerance, ballistics, radar, colours. Copy the config.json and drop it into the runtime folder.">
+<meta name="theme-color" content="#151514">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="support.css">
+<link rel="stylesheet" href="support_rs.css">
+<link rel="stylesheet" href="ravensight.css">
+<style>
+/* config page only — RAVENSIGHT tokens live in ravensight.css */
+main:focus{outline:none}
+a{text-underline-offset:3px;text-decoration-color:var(--ember)}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.88em;color:var(--ink);overflow-wrap:anywhere}
+
+/* builder layout */
+.builder{padding-block:clamp(32px,4vw,56px)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,2.6vw,36px);align-items:start}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* controls */
+.controls{padding:0 20px}
+.grp{padding:16px 0 12px;border-top:1px solid var(--line)}
+.grp:first-child{border-top:0}
+.grp>h3{display:flex;gap:10px;align-items:baseline;font-size:17px;letter-spacing:-.01em}
+.grp>h3 .n{font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ember);letter-spacing:.08em}
+.grp>p{font-size:14px;color:var(--dim);margin:6px 0 6px;line-height:1.5}
+.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;line-height:1.25;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border:1px solid #5b5850;border-radius:3px;background:var(--bg);display:grid;place-content:center;cursor:pointer}
+.check input:checked{background:var(--ember);border-color:var(--ember)}
+.check input:checked::after{content:"";width:9px;height:5px;border:solid #17120f;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.field{padding:8px 0 4px}
+.field .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.field label{font-size:15px}
+.field .hint{display:block;font-size:13px;color:var(--dim);line-height:1.45}
+.field output{font:500 14px/1.4 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink);white-space:nowrap}
+input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var(--ember);cursor:pointer;background:transparent}
+select{min-height:40px;max-width:100%;padding:0 10px;border:1px solid #5b5850;border-radius:3px;background:var(--up);color:var(--ink);font:500 15px/1.2 "Schibsted Grotesk",Arial,sans-serif;cursor:pointer}
+.colorrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:4px 0}
+.colorrow label{font-size:15px}
+.colorrow .cw{display:flex;align-items:center;gap:10px}
+.colorrow code{font-size:13px;color:var(--dim);min-width:62px;text-align:right}
+input[type=color]{width:46px;height:36px;padding:2px;border:1px solid #5b5850;border-radius:3px;background:var(--bg);cursor:pointer}
+.reset{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 0 18px;border-top:1px solid var(--line)}
+.reset span{font-size:13px;color:var(--dim)}
+
+/* preview */
+.pv{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:3px 3px 0 0;background:#1a1917}
+.pv text{font-family:"Schibsted Grotesk",Arial,sans-serif}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.read div{padding:12px 14px;border-left:1px solid var(--line);min-width:0}
+.read div:first-child{border-left:0}
+.read dt{font-size:12px;color:var(--dim);line-height:1.3}
+.read dd{font-size:16px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}.read div:nth-child(3){border-left:0}.read div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* json output */
+.panel.json{margin-top:18px;overflow:hidden}
+.json-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line);background:rgba(233,228,216,.03)}
+.json-bar p{font-size:13px;color:var(--dim)}
+.json-bar b{color:var(--ink);font-weight:500}
+pre.code{margin:0;padding:16px;max-height:440px;overflow:auto;font:13px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink);background:var(--bg);tab-size:2;white-space:pre}
+pre.code:focus-visible{outline-offset:-3px}
+
+/* how to apply */
+.sec{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,72px);align-items:start}
+.two h2~p{margin-top:14px;color:var(--dim);max-width:46ch}
+.two h2~p+p{margin-top:10px}
+.two h2~p a{color:var(--ink)}
+@media(max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none}
+.steps>li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 20px;padding:22px 0 26px;border-top:1px solid var(--line)}
+.steps>li:last-child{border-bottom:1px solid var(--line)}
+.steps .n{font-size:14px;font-weight:500;color:var(--ember);padding-top:5px;letter-spacing:.04em}
+.steps h3{font-size:20px;letter-spacing:-.012em;margin-bottom:8px}
+.steps p{color:var(--dim);max-width:74ch}
+.steps p+p{margin-top:10px}
+.steps p b{color:var(--ink);font-weight:500}
+.term{margin:12px 0 4px;border:1px solid var(--line);border-radius:4px;background:var(--up);overflow:hidden}
+.term-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:9px 14px;border-bottom:1px solid var(--line);background:rgba(233,228,216,.03);font-size:13px;color:var(--dim)}
+.term-bar span:first-child{color:var(--ink);font-weight:500}
+.term-body{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px}
+.term-body .cmd{flex:1 1 280px;min-width:0;font-size:14px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.term-body .prompt{color:var(--ember);margin-right:6px;user-select:none}
+.term-body code{font:inherit;color:inherit}
+@media(max-width:560px){.steps>li{grid-template-columns:40px minmax(0,1fr);gap:2px 12px;padding:20px 0 24px}.steps h3{font-size:19px}.controls{padding:0 16px}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="raven" viewBox="0 0 64 64">
+    <path fill="currentColor" d="M3 33 13 13 30 7 44 16 62 30 41 30 32 37 37 53 25 44 21 60 11 45Z"/>
+    <path fill="currentColor" d="M42 33.5H56L37 40 35.5 38Z"/>
+    <path fill="#151514" d="M29 19 40 22.5 31.5 25.5Z"/>
+    <path fill="none" stroke="#151514" stroke-width="1.6" d="M13 13 20 31 11 45M20 31 25 44M20 31 32 37"/>
+  </symbol>
+  <symbol id="tank" viewBox="0 0 200 80">
+    <path fill="#0d0d0c" d="M14 52H186L176 74 164 79H38L24 74Z"/>
+    <g fill="#2c2b27"><circle cx="42" cy="66" r="9"/><circle cx="65" cy="67" r="9"/><circle cx="88" cy="67" r="9"/><circle cx="111" cy="67" r="9"/><circle cx="134" cy="67" r="9"/><circle cx="157" cy="66" r="9"/></g>
+    <path fill="#3b3932" d="M8 50 22 38H168L192 48 188 57H12Z"/>
+    <path fill="#4a473e" d="M62 38 70 18 80 14H118L134 24 138 38Z"/>
+    <path fill="#4a473e" d="M0 24H70V30H0ZM0 22H9V32H0Z"/>
+    <path fill="#6d685b" d="M80 14H118L134 24 131 25 117 17H80ZM22 38H168L192 48H187L167 41H20Z"/>
+    <path fill="#3b9233" d="M92 8H110V14H92Z" opacity="0"/>
+    <path fill="#3b3932" d="M92 8H110V14H92Z"/>
+  </symbol>
+</svg>
+
+<header class="bar"><div class="w">
+  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a>
+  <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="forum.html">Forum</a><a href="guide.html">Guides</a><a href="holdover.html">Calculators</a><a href="config.html" aria-current="page">Config</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="index.html#pricing">Pricing</a></nav>
+</div></header>
+<div class="stat"><div class="w"><span><a href="status.html"><b>Overlay 1.0.12</b></a> supports War Thunder 2.53.0.47</span><span>Last checked 30 December 2026</span><span>macOS 14+ Apple Silicon, external read-only</span></div></div>
+
+<main id="main" tabindex="-1">
+
+<section class="phead" aria-labelledby="h1"><div class="w">
+  <p class="kick">Overlay builder</p>
+  <h1 id="h1">Build your overlay config.</h1>
+  <p class="lede">Pick what the ESP draws, set the aimbot FOV and RAGE tolerance, choose colours, then copy the config.json. It is the same file the INSERT menu writes: every key below is a real key from the current WT Assist cheat build, and the preview redraws as you change them.</p>
+</div></section>
+
+<section class="builder" id="builder" aria-label="Overlay builder"><div class="w grid">
+  <form class="panel controls" id="settings" aria-label="Overlay settings">
+    <div class="grp" role="group" aria-labelledby="g-esp">
+      <h3 id="g-esp"><span class="n">01</span>ESP</h3>
+      <p>What the overlay draws on every enemy vehicle in view. ESP is read from game memory and drawn on the overlay window.</p>
+      <div class="switches">
+        <label class="check"><input type="checkbox" id="f-boxes" data-path="esp.boxes" data-kind="toggle" data-on="1.0" data-off="0.0" checked>ESP boxes</label>
+        <label class="check"><input type="checkbox" id="f-names" data-path="esp.names" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Vehicle names</label>
+        <label class="check"><input type="checkbox" id="f-distance" data-path="esp.distance" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Distance</label>
+        <label class="check"><input type="checkbox" id="f-reload" data-path="esp.reload" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Reload bar</label>
+        <label class="check"><input type="checkbox" id="f-gun" data-path="esp.gun_direction" data-kind="toggle" data-on="true" data-off="false">Gun direction</label>
+        <label class="check"><input type="checkbox" id="f-rays" data-path="esp.aim_rays" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Aim rays</label>
+        <label class="check"><input type="checkbox" id="f-ghosts" data-path="esp.ghosts" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Ghosts</label>
+        <label class="check"><input type="checkbox" id="f-xray" data-path="esp.xray" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Module X-ray</label>
+      </div>
+    </div>
+
+    <div class="grp" role="group" aria-labelledby="g-aim">
+      <h3 id="g-aim"><span class="n">02</span>Aimbot / RAGE</h3>
+      <p>Hold the aim key and the aimbot pulls the gun onto the chosen target. RAGE is the fire control: it shoots when the shot is on target within the tolerance.</p>
+      <div class="switches">
+        <label class="check"><input type="checkbox" id="f-aim" data-path="aimbot.enabled" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Aimbot enabled</label>
+        <label class="check"><input type="checkbox" id="f-lead" data-path="aimbot.lead_marker" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Lead marker</label>
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-fov">FOV radius</label><output for="f-fov">30 px</output></div>
+        <input type="range" id="f-fov" min="30" max="400" step="10" value="30" data-path="aimbot.fov_radius" data-kind="number" data-unit="px" data-dec="0">
+        <span class="hint">Circle around the crosshair. Targets outside it are ignored.</span>
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-tol">RAGE tolerance</label><output for="f-tol">0.55 m</output></div>
+        <input type="range" id="f-tol" min="0.2" max="2.0" step="0.05" value="0.55" data-path="aimbot.rage_tol_m" data-kind="number" data-unit="m" data-dec="2">
+        <span class="hint">Allowed miss distance in metres before RAGE fires. Tighter is slower, looser fires earlier.</span>
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-smooth">Smoothing</label><output for="f-smooth">0.55</output></div>
+        <input type="range" id="f-smooth" min="0.1" max="0.95" step="0.05" value="0.55" data-path="aimbot.smoothing" data-kind="number" data-unit="" data-dec="2">
+        <span class="hint">Higher values move the aim more gradually.</span>
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-gain">Aimbot gain</label><output for="f-gain">0.35</output></div>
+        <input type="range" id="f-gain" min="0.05" max="1.0" step="0.05" value="0.35" data-path="aimbot.gain" data-kind="number" data-unit="" data-dec="2">
+        <span class="hint">Pull strength towards the target each frame.</span>
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-prio">Target priority</label></div>
+        <select id="f-prio" data-path="aimbot.priority" data-kind="select">
+          <option value="nearest" selected>Nearest to crosshair</option>
+          <option value="fastest">Fastest moving</option>
+          <option value="largest">Largest on screen</option>
+        </select>
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-point">Aim point</label></div>
+        <select id="f-point" data-path="aimbot.aim_point_mode" data-kind="select" data-numeric="1">
+          <option value="0">Center</option>
+          <option value="1">Turret</option>
+          <option value="2">Lower front plate</option>
+          <option value="3" selected>Auto</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grp" role="group" aria-labelledby="g-bal">
+      <h3 id="g-bal"><span class="n">03</span>Ballistics</h3>
+      <p>Drop and lead are solved from the loaded shell. With auto ammo on, the shell speed comes from the game; the speed below is the fallback.</p>
+      <div class="switches">
+        <label class="check"><input type="checkbox" id="f-ammo" data-path="ballistics.auto_ammo" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Auto ammo (game)</label>
+        <label class="check"><input type="checkbox" id="f-rel" data-path="ballistics.relative_lead" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Air lead (own speed)</label>
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-speed">Bullet speed</label><output for="f-speed">800 m/s</output></div>
+        <input type="range" id="f-speed" min="100" max="2000" step="50" value="800" data-path="ballistics.bullet_speed" data-kind="number" data-unit="m/s" data-dec="0">
+        <span class="hint">Muzzle velocity used when auto ammo is off or the shell is unknown.</span>
+      </div>
+    </div>
+
+    <div class="grp" role="group" aria-labelledby="g-rad">
+      <h3 id="g-rad"><span class="n">04</span>Radar and warnings</h3>
+      <p>The radar panel lists nearby vehicles with range and bearing. The missile warning flags a lock on you.</p>
+      <div class="switches">
+        <label class="check"><input type="checkbox" id="f-radar" data-path="radar.enabled" data-kind="toggle" data-on="1.0" data-off="0.0">Radar panel</label>
+        <label class="check"><input type="checkbox" id="f-warn" data-path="warnings.missile_lock" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Missile warning</label>
+        <label class="check"><input type="checkbox" id="f-allies" data-path="radar.show_allies" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Radar allies</label>
+        <label class="check"><input type="checkbox" id="f-enemies" data-path="radar.show_enemies" data-kind="toggle" data-on="1.0" data-off="0.0" checked>Radar enemies</label>
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-radius">Radar radius</label><output for="f-radius">100 px</output></div>
+        <input type="range" id="f-radius" min="50" max="200" step="10" value="100" data-path="radar.radius" data-kind="number" data-unit="px" data-dec="0">
+      </div>
+    </div>
+
+    <div class="grp" role="group" aria-labelledby="g-ovl">
+      <h3 id="g-ovl"><span class="n">05</span>Overlay and loop</h3>
+      <p>Colours are stored as [B, G, R] byte arrays, the order the overlay draws in. The pickers convert for you.</p>
+      <div class="colorrow">
+        <label for="f-boxcol">Box, label and reload colour</label>
+        <div class="cw"><code id="h-f-boxcol">#ff0000</code><input type="color" id="f-boxcol" value="#ff0000" data-path="overlay.box_color_bgr" data-kind="color"></div>
+      </div>
+      <div class="colorrow">
+        <label for="f-leadcol">Lead marker colour</label>
+        <div class="cw"><code id="h-f-leadcol">#ffff00</code><input type="color" id="f-leadcol" value="#ffff00" data-path="overlay.lead_color_bgr" data-kind="color"></div>
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-tscale">Text scale</label><output for="f-tscale">0.60</output></div>
+        <input type="range" id="f-tscale" min="0.4" max="1.2" step="0.05" value="0.6" data-path="overlay.text_scale" data-kind="number" data-unit="" data-dec="2">
+      </div>
+      <div class="field">
+        <div class="top"><label for="f-fps">Loop rate</label><output for="f-fps">50 Hz</output></div>
+        <input type="range" id="f-fps" min="20" max="120" step="5" value="50" data-path="loop_fps" data-kind="number" data-unit="Hz" data-dec="0">
+        <span class="hint">How often the overlay refreshes per second. 37–50 Hz is the tested range.</span>
+      </div>
+    </div>
+
+    <div class="reset">
+      <button class="btn sm" type="button" id="reset">Reset to defaults</button>
+      <span>Defaults are the shipped config.json values.</span>
+    </div>
+  </form>
+
+  <div class="out">
+    <figure class="panel" aria-labelledby="pv-cap">
+      <svg class="pv" id="pv" viewBox="0 0 640 400" role="img" aria-label="Live preview of the overlay: an enemy vehicle with an ESP box, label, reload bar, FOV ring, lead marker and radar, drawn in the selected colours">
+        <defs>
+          <linearGradient id="pSky" x2="0" y2="1"><stop stop-color="#23221f"/><stop offset="1" stop-color="#4b453b"/></linearGradient>
+          <linearGradient id="pGr" x2="0" y2="1"><stop stop-color="#2a2823"/><stop offset="1" stop-color="#131312"/></linearGradient>
+        </defs>
+        <path fill="url(#pSky)" d="M0 0H640V400H0Z"/>
+        <path fill="#403c34" d="M0 150 60 128 130 142 200 112 280 140 360 118 450 146 540 118 640 140V400H0Z"/>
+        <path fill="#322f29" d="M0 186 100 166 200 184 320 162 440 182 560 162 640 178V400H0Z"/>
+        <path fill="url(#pGr)" d="M0 230C130 214 240 226 350 220S560 208 640 218V400H0Z"/>
+        <path fill="#191815" d="M0 318C120 292 220 326 330 314S560 296 640 318V400H0Z"/>
+        <ellipse cx="336" cy="236" rx="84" ry="6" fill="#0d0d0c"/>
+        <use href="#tank" x="256" y="172" width="160" height="64"/>
+
+        <!-- FOV ring -->
+        <g id="pvFovG">
+          <circle id="pvFov" cx="320" cy="200" r="13.5" fill="none" stroke="#e0713f" stroke-width="1.5" stroke-dasharray="3 6"/>
+          <text id="pvFovTxt" x="320" y="178" text-anchor="middle" font-size="11.5" fill="#a8a397" stroke="#151514" stroke-width="3" paint-order="stroke">FOV 30 px</text>
+        </g>
+        <!-- ghosts: last seen positions -->
+        <g id="pvGhosts" fill="none" stroke-width="1.4" stroke-dasharray="5 5">
+          <rect x="134" y="156" width="184" height="88" opacity=".16"/>
+          <rect x="188" y="156" width="184" height="88" opacity=".32"/>
+        </g>
+        <!-- module x-ray -->
+        <g id="pvXray" fill="none" stroke-width="1.2" opacity=".85">
+          <rect x="262" y="206" width="26" height="22"/>
+          <rect x="304" y="184" width="60" height="20"/>
+          <rect x="342" y="208" width="22" height="20"/>
+          <rect x="390" y="204" width="18" height="14"/>
+        </g>
+        <!-- aim ray -->
+        <line id="pvRay" x1="320" y1="200" x2="452" y2="184" stroke-width="1.4" stroke-dasharray="2 5" opacity=".7"/>
+        <!-- lead marker -->
+        <g id="pvLeadG" fill="none">
+          <path id="pvLeadPath" d="M92 396Q190 150 444 184" stroke-width="2" stroke-dasharray="7 6"/>
+          <circle cx="452" cy="184" r="9" stroke-width="2"/>
+          <circle cx="452" cy="184" r="2.5" stroke="none"/>
+          <path d="M464 184H500" stroke-width="1.5"/>
+          <text x="452" y="218" text-anchor="middle" font-size="14" stroke="none">Lead 7.5 m</text>
+        </g>
+        <!-- gun direction -->
+        <g id="pvGun" stroke="#e9e4d8" stroke-width="2" fill="none">
+          <path d="M322 192 388 173"/>
+          <path d="M388 173 376 170M388 173 380 184" stroke-width="1.8"/>
+        </g>
+        <!-- ESP box -->
+        <path id="pvBox" fill="none" stroke-width="1.6" d="M244 168V156H260M412 156H428V168M428 232V244H412M260 244H244V232"/>
+        <!-- reload bar -->
+        <g id="pvReloadG">
+          <rect x="244" y="252" width="184" height="4" fill="#e9e4d8" opacity=".22"/>
+          <rect id="pvReload" x="244" y="252" width="125" height="4"/>
+          <text id="pvReloadTxt" x="428" y="272" text-anchor="end" font-size="13">Reload 4.2 s</text>
+        </g>
+        <!-- labels -->
+        <text id="pvName" x="244" y="148" font-size="14">T-72B3</text>
+        <text id="pvDist" x="428" y="148" text-anchor="end" font-size="13">1,240 m</text>
+        <!-- crosshair -->
+        <g id="pvCross" stroke="#e9e4d8" stroke-width="1.4" opacity=".7" fill="none">
+          <circle cx="320" cy="200" r="6"/>
+          <path d="M320 182V192M320 208V218M302 200H312M328 200H338"/>
+        </g>
+        <!-- radar -->
+        <g id="pvRadarG">
+          <rect id="pvRadarBg" x="38" y="262" width="76" height="94" fill="#161614" opacity=".86" stroke="#34332f" stroke-width="1"/>
+          <circle id="pvRadarRing" cx="76" cy="316" r="26" fill="none" stroke="#a8a397" stroke-width="1.2" opacity=".7"/>
+          <path id="pvRadarCross" d="M50 316H102M76 290V342" stroke="#a8a397" stroke-width="1" opacity=".3"/>
+          <text id="pvRadarTxt" x="46" y="252" font-size="11" fill="#a8a397" letter-spacing="1.2">RADAR</text>
+          <g id="pvRadarBlips"></g>
+        </g>
+        <!-- missile warning -->
+        <g id="pvWarn">
+          <path d="M486 36 492 24 498 36Z" fill="#e0713f"/>
+          <text x="620" y="36" text-anchor="end" font-size="13" font-weight="600" letter-spacing="1.2" fill="#e0713f">MISSILE LOCK</text>
+        </g>
+      </svg>
+      <dl class="read" aria-label="Current settings summary">
+        <div><dt>FOV radius</dt><dd id="r-fov">30 px</dd></div>
+        <div><dt>RAGE tolerance</dt><dd id="r-tol">0.55 m</dd></div>
+        <div><dt>Priority</dt><dd id="r-prio">nearest</dd></div>
+        <div><dt>Loop rate</dt><dd id="r-fps">50 Hz</dd></div>
+      </dl>
+      <figcaption class="dim" id="pv-cap" style="padding:10px 14px;border-top:1px solid var(--line);font-size:13px">Live preview, illustrative scale. Box colour marks the target unless you change it; ESP, lead and radar draw on top of the game.</figcaption>
+    </figure>
+
+    <div class="panel json" id="output">
+      <div class="json-bar">
+        <p><b>config.json</b> — <span id="json-state">complete file, 2-space indent, read-only</span></p>
+        <button class="btn sm go" type="button" id="copy-json" data-copy="json" data-label="Copy config.json">Copy config.json</button>
+      </div>
+      <pre class="code" id="json" tabindex="0" aria-label="Generated config.json"></pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="apply"><div class="w two">
+  <div>
+    <h2>How to apply</h2>
+    <p>Copy the config.json above, quit the overlay, replace the file in the current runtime folder and start WT Assist again. Values load on start.</p>
+    <p>Or skip the file: the INSERT menu changes most of the same keys live and saves them to the same config.json when it closes.</p>
+    <p>The <a href="guide.html">guides</a> explain every ESP and aimbot (RAGE) setting in detail. If WT Assist is not installed yet, start with the <a href="download.html">download page</a>.</p>
+  </div>
+  <ol class="steps">
+    <li>
+      <span class="n mono" aria-hidden="true">01</span>
+      <div>
+        <h3>Quit the overlay</h3>
+        <p>Press <kbd>END</kbd>. WT Assist writes config.json when it closes, so replace the file only after the overlay has stopped.</p>
+      </div>
+    </li>
+    <li>
+      <span class="n mono" aria-hidden="true">02</span>
+      <div>
+        <h3>Replace config.json</h3>
+        <p>In Finder choose <b>Go &gt; Go to Folder</b> (<kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>G</kbd>), paste <code>~/Library/Application Support/WTAssist</code>, open the <code>runtime-*</code> folder and replace <code>config.json</code> with the file you copied. Or from Terminal, with the file saved in Downloads:</p>
+        <div class="term">
+          <div class="term-bar"><span>Terminal / zsh</span><span>Replaces config.json in the runtime folder</span></div>
+          <div class="term-body">
+            <div class="cmd mono"><span class="prompt" aria-hidden="true">$</span><code id="apply-cmd">cp ~/Downloads/config.json "$HOME/Library/Application Support/WTAssist"/runtime-*/config.json</code></div>
+            <button class="btn sm" type="button" data-copy="apply-cmd" data-label="Copy command" aria-label="Copy terminal command">Copy command</button>
+          </div>
+        </div>
+        <p class="dim">Each build keeps its own <code>runtime-*</code> folder. If there is more than one, use the newest.</p>
+      </div>
+    </li>
+    <li>
+      <span class="n mono" aria-hidden="true">03</span>
+      <div>
+        <h3>Start WT Assist again</h3>
+        <p>Start the cheat as usual. If you would rather tune in battle, press <kbd>INSERT</kbd> and change the same values live: the menu edits ESP, FOV, RAGE tolerance, gain, smoothing, ballistics, radar and missile warning, and saves the same config.json. Colours, text scale and loop rate are set on this page only.</p>
+      </div>
+    </li>
+  </ol>
+</div></section>
+
+</main>
+
+<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — the external cheat overlay for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, aimbot fire control. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="config.html">Config</a> · <a href="shells.html">Shells</a> · <a href="arcade.html">Rangefinder</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
+
+<script>
+{
+const menu=o=>{document.getElementById('nav').classList.toggle('open',o);document.getElementById('menu').setAttribute('aria-expanded',o)};
+document.getElementById('menu').addEventListener('click',()=>menu(!document.getElementById('nav').classList.contains('open')));
+document.getElementById('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+}
+document.querySelectorAll("[data-copy]").forEach(function (btn) {
+  var label = btn.getAttribute("data-label") || "Copy";
+  btn.addEventListener("click", function () {
+    var el = document.getElementById(btn.getAttribute("data-copy"));
+    if (!el) return;
+    var text = el.textContent.trim();
+    var done = function (ok) {
+      btn.textContent = ok ? "Copied" : "Select + copy";
+      window.setTimeout(function () { btn.textContent = label; }, 1800);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-100px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
+});
+</script>
+<script src="config.js"></script>
+<script src="support.js"></script>
+<img src="https://api.wtassist.net/hit?p=config" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy">
+</body></html>
