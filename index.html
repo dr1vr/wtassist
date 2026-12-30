@@ -206,6 +206,23 @@ aside dl div{display:flex;justify-content:space-between;padding:3px 0}aside dd{c
 </div></section>
 
 <style>
+.shots-real{display:grid;gap:32px;margin-top:36px}
+.shots-real figure{margin:0}.shots-real a{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0d0d0c}
+.shots-real img{display:block;width:100%;height:auto}
+.shots-real figcaption{margin-top:12px;font-size:15px;color:var(--dim);max-width:82ch}
+.shots-real b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px;font-size:16px}
+</style>
+<section id="screens"><div class="w">
+  <h2>The cheat in a real battle</h2>
+  <p class="dim" style="margin-top:14px;max-width:64ch">In-game captures with the overlay running — no mock-ups. Red ESP boxes and labels sit on every enemy vehicle, the amber box marks the target under the reticle, and the ring is the aimbot's field of view.</p>
+  <div class="shots-real">
+    <figure><a href="assets/shot_battle.jpg" target="_blank" rel="noopener"><img src="assets/shot_battle.jpg" width="1400" height="573" loading="lazy" alt="ESP overlay in battle: red boxes with vehicle names and distances over enemy tanks across a field"></a><figcaption><b>Behind cover — ESP boxes across the field</b>Every enemy in view is boxed and labelled with its vehicle name and distance, including tanks that are still hull-down behind the ridge. Enemy markers also sit on the minimap.</figcaption></figure>
+    <figure><a href="assets/shot_scope.jpg" target="_blank" rel="noopener"><img src="assets/shot_scope.jpg" width="1400" height="573" loading="lazy" alt="Gunner sight with ESP boxes over enemy vehicles hidden in bushes, a LOCK label at the reticle and the aimbot FOV ring"></a><figcaption><b>Gunner sight — boxes through foliage</b>In the scope the boxes stay on the enemy through bushes, with the LOCK label at the reticle, the target box and the field-of-view ring the aimbot works inside.</figcaption></figure>
+    <figure><a href="assets/shot_third.jpg" target="_blank" rel="noopener"><img src="assets/shot_third.jpg" width="1400" height="573" loading="lazy" alt="Third-person view with ESP boxes on enemy tanks, an amber target box and the aimbot FOV ring"></a><figcaption><b>Third person — target box and FOV ring</b>Tanks in the open are tracked as they move. The amber box is the current target; pressing and holding the aim key fires only inside the ring.</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border:1px solid var(--line);border-radius:4px}
 .plans article{display:flex;flex-direction:column;padding:clamp(24px,3vw,40px);border-left:1px solid var(--line)}.plans article:first-child{border:0}
 .price{font-size:clamp(38px,4.4vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:22px 0 8px}
