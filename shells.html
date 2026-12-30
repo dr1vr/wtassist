@@ -1,193 +1,408 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>War Thunder shell ballistics: drop, flight time and lead | WT Assist</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shells — flight time, drop and lead reference | WT Assist</title>
+<meta name="description" content="Flight time and gravity drop for 17 War Thunder shells at 500, 1,000, 1,500 and 2,000 m. Filter, sort, or work out any other range with the hold-over and lead calculator. Free, in your browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c0b">
 <link rel="canonical" href="https://wtassist.net/shells.html">
-<meta name="description" content="Flight time and gravity drop for 17 War Thunder shells at 500, 1,000, 1,500 and 2,000 m, with a range, drop and lead calculator. Free, runs in your browser.">
-<meta name="theme-color" content="#000000">
-<meta property="og:type" content="website"><meta property="og:url" content="https://wtassist.net/shells.html">
-<meta property="og:title" content="War Thunder shell ballistics — drop, flight time and lead">
-<meta property="og:description" content="Flight time and drop for 17 shells at 500 to 2,000 m, with a range and lead calculator. Free, runs in your browser.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WT Assist">
+<meta property="og:url" content="https://wtassist.net/shells.html">
+<meta property="og:title" content="Shells — flight time, drop and lead reference | WT Assist">
+<meta property="og:description" content="Flight time and drop for 17 War Thunder shells at 500 to 2,000 m, with a range, hold-over and lead calculator. Free, in your browser.">
 <meta property="og:image" content="https://wtassist.net/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WT Assist overlay in War Thunder on macOS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="War Thunder shell ballistics — drop, flight time and lead">
-<meta name="twitter:description" content="Flight time and drop for 17 shells at 500 to 2,000 m, with a range and lead calculator. Free, runs in your browser.">
+<meta name="twitter:title" content="Shells — flight time, drop and lead reference | WT Assist">
+<meta name="twitter:description" content="Flight time and drop for 17 War Thunder shells at 500 to 2,000 m, with a range, hold-over and lead calculator. Free, in your browser.">
 <meta name="twitter:image" content="https://wtassist.net/assets/og.jpg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/icon-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Saira+Extra+Condensed:wght@600;800&display=swap">
 <link rel="stylesheet" href="support.css">
-<link rel="stylesheet" href="crt.css">
 <style>
-/* Shells — CRT skin (VT323, black / green / orange; base, fonts, scanlines, header, footer and chat come from crt.css) */
-:root{--panel:#000;--panel-2:#050805;--soot:#000;--bone:var(--hi);--text:var(--hi);--dust:var(--soft);--muted:var(--soft);--sig:var(--orange);--sig-hi:var(--orange);--ok:var(--green);--green-2:var(--soft);--red:var(--orange);--d:VT323,var(--mono);--b:VT323,var(--mono);--m:VT323,var(--mono);--pad:clamp(16px,3vw,32px)}
-html{scroll-padding-top:76px}
-body{font:22px/1.32 VT323,var(--mono);text-shadow:0 0 7px rgb(61 255 116/.36);font-variant-ligatures:none}
-h1,h2,h3{font-family:var(--d);font-weight:400;margin:0;text-wrap:balance}
-h1{font-size:clamp(46px,6.2vw,84px);line-height:.94;color:var(--green);text-shadow:0 0 16px rgb(61 255 116/.3)}
-h1 .hl{color:var(--orange);text-shadow:0 0 14px rgb(255 157 46/.4)}
-h3{font-size:26px;line-height:1.1;color:var(--hi)}
-p{margin:0;max-width:60ch}
-.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--orange);color:#000;padding:6px 14px;text-decoration:none;text-shadow:none}
-.skip:focus{left:8px;top:8px}
+:root{--bg:#0b0c0b;--panel:#131513;--p2:#1b1e1a;--line:#31362e;--edge:#6b7565;--ink:#dce1d5;--dim:#9ba392;--lime:#a8ff1e;--amber:#f4b41a;--lime-hi:#c4ff63;--head:"Saira Extra Condensed","Arial Narrow",Impact,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px;scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:dark;background:var(--bg) repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 1px 4px);color:var(--ink);font:14px/1.6 var(--mono);font-variant-ligatures:none;overflow-x:clip}
+.w{width:min(1320px,100% - 32px);margin-inline:auto}
 main:focus{outline:none}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(36px,4.6vw,52px);line-height:.95;text-transform:uppercase;color:#fff}
+h3{font-weight:600;font-size:25px;line-height:1.1;color:#fff}
+p{margin:0;max-width:68ch}
+a{color:var(--lime);text-underline-offset:4px}
+a:hover{color:var(--lime-hi)}
+.dim{color:var(--dim)}
+.vh{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;z-index:60;background:var(--amber);color:#0b0c0b;padding:8px 14px;font-weight:700;text-decoration:none}
+.skip:focus{left:8px;top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--edge);background:var(--p2);font:800 22px/1 var(--head);letter-spacing:.03em;text-transform:uppercase;color:var(--ink);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--lime);color:var(--lime)}
+.btn.go{background:var(--lime);border-color:var(--lime);color:#0b0c0b;box-shadow:inset 0 -4px #6fae0c}
+.btn.go:hover{background:var(--lime-hi);color:#0b0c0b}
 
-/* sticky terminal nav */
-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:4px 20px;padding:6px var(--pad);min-height:54px;background:rgb(0 0 0/.94);border-bottom:2px solid var(--line);flex-wrap:wrap}
-.logo{font:27px/1 var(--d);text-decoration:none;display:flex;gap:8px;align-items:center;min-height:40px;margin-right:auto;color:var(--green);white-space:nowrap;text-shadow:0 0 12px rgb(61 255 116/.3)}
-.logo::before{content:">";color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.36)}
-.logo svg{width:32px;flex:none}
-nav .l{text-decoration:none;color:var(--soft);font:21px/1 var(--m);display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;padding:6px 0;white-space:nowrap;text-shadow:none}
-nav .l:hover{color:var(--orange)}
-.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:4px 18px;border:2px solid var(--orange);background:var(--orange);color:#000;font:23px/1.1 var(--m);text-decoration:none;cursor:pointer;border-radius:0;white-space:nowrap;text-shadow:none;transition:background .15s,color .15s,border-color .15s}
-.btn:hover{background:#000;color:var(--orange)}
-.btn.g{background:none;color:var(--green);border-color:var(--green)}
-.btn.g:hover{background:var(--green);color:#000}
-nav .btn{min-height:40px;padding:2px 13px;font-size:22px}
+/* shared chrome: ticker, header (same as index.html / status.html) */
+.tick{overflow:hidden;background:var(--lime);color:#0b0c0b;font-weight:700;white-space:nowrap;border-bottom:1px solid #000}
+.tick a{display:block;color:inherit;text-decoration:none}.tick a:hover{color:inherit}
+.tick div{display:inline-flex;animation:tk 48s linear infinite}
+.tick:hover div{animation-play-state:paused}
+.tick span{padding:5px 28px}
+@keyframes tk{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:9;background:#0f110f;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:stretch;min-height:52px}
+.logo{display:flex;align-items:center;gap:10px;font:800 28px/1 var(--head);color:#fff;margin-right:22px;white-space:nowrap;text-decoration:none}
+.logo:hover{color:#fff}
+.logo svg{width:34px;height:34px;flex:none}
+nav{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
+nav a{display:flex;align-items:center;padding:0 15px;border-left:1px solid var(--line);white-space:nowrap;text-decoration:none}
+nav a:last-child{border-right:1px solid var(--line)}
+nav a:hover{background:var(--p2);color:var(--lime)}
+nav a[aria-current=page]{background:var(--p2);color:var(--lime)}
+.me{display:flex;align-items:center;padding-left:16px;color:var(--dim);white-space:nowrap;text-decoration:none}
+.me:hover{color:var(--lime)}
+@media(max-width:1140px){.me{display:none}}
+@media(max-width:600px){html{scroll-padding-top:104px}header .w{flex-wrap:wrap}.logo{height:48px}nav{flex:0 0 calc(100% + 32px);margin-inline:-16px;border-top:1px solid var(--line)}nav a{flex:1 0 auto;justify-content:center;height:44px;padding:0 11px;font-size:13px}nav a:first-child{border-left:0}}
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--line);background:radial-gradient(70% 100% at 82% 30%,#26321599,#0000 70%),repeating-linear-gradient(90deg,#ffffff06 0 1px,#0000 1px 44px),repeating-linear-gradient(0deg,#ffffff06 0 1px,#0000 1px 44px)}
+.hero .w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px clamp(28px,4vw,56px);align-items:end;padding-block:clamp(30px,4vw,52px) clamp(24px,3vw,38px)}
+h1{font-weight:800;font-size:clamp(58px,7.4vw,102px);line-height:.86;color:var(--lime);white-space:nowrap;text-transform:uppercase}
+.hero p{max-width:58ch}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(46px,14.4vw,96px)}}
 
-/* intro */
-header{position:relative;padding:clamp(26px,4.2vw,52px) var(--pad) 6px;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(280px,.78fr);gap:16px 48px;align-items:end}
-.kick{font:21px/1.3 var(--m);color:var(--soft);margin-bottom:10px}
-.kick::before{content:"$ ";color:var(--orange)}
-.kick span{color:var(--orange)}
-header p{font-size:22px;line-height:1.32;color:var(--soft);margin-bottom:16px;max-width:46ch}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-section{padding:clamp(40px,5.4vw,74px) var(--pad) 0}
-.intro{display:grid;grid-template-columns:1.2fr .8fr;gap:8px 48px;align-items:end;margin-bottom:20px}
-.intro p{color:var(--soft);font-size:22px;line-height:1.3}
+/* filter bar + category tabs */
+.tables{padding-block:22px clamp(36px,5vw,60px)}
+.bar{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:12px 20px;align-items:center;padding-bottom:14px}
+.find{position:relative}
+.find svg{position:absolute;left:13px;top:13px;pointer-events:none}
+.find input{width:100%;height:44px;padding:0 44px 0 40px;border:1px solid var(--edge);border-radius:0;background:#070807;color:var(--ink);font:500 16px var(--mono);appearance:none}
+.find input::placeholder{color:var(--dim);opacity:1}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:hover{border-color:var(--lime)}
+.find button{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--dim);font:500 22px/1 var(--mono);cursor:pointer}
+.find button:hover{color:var(--lime)}
+.find button:focus-visible{outline-offset:-4px}
+fieldset{border:0;margin:0;padding:0;display:flex;min-width:0}
+.cls label{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 auto;min-height:44px;padding:0 10px;border:1px solid var(--line);margin-left:-1px;font-size:13px;font-weight:700;color:var(--dim);cursor:pointer;white-space:nowrap;background:#0d0f0d}
+.cls label:first-of-type{margin-left:0}
+.cls input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cls label:hover{color:var(--ink)}
+.cls small{font-size:12px;font-weight:400;opacity:.8}
+.cls label:has(:checked){z-index:1;border-color:var(--lime);color:var(--lime);background:#182008;box-shadow:inset 0 -3px var(--lime)}
+.cls label:has(:focus-visible){z-index:2;outline:2px solid var(--amber);outline-offset:3px}
+@media(max-width:1080px){.bar{grid-template-columns:minmax(0,1fr)}.bar .find{max-width:460px}}
+@media(max-width:640px){.cls{flex-wrap:wrap}.cls label{flex:1 1 auto;padding:0 6px;font-size:12.5px;gap:4px}.cls small{display:none}}
 
-/* terminal window plates */
-.plate{border:2px solid var(--green);background:#000;box-shadow:0 0 34px rgb(61 255 116/.12);position:relative}
-.cap{display:flex;justify-content:space-between;gap:16px;font:21px/1.3 var(--m);color:#000;background:var(--green);padding:2px 14px;text-shadow:none}
-.cap span:first-child::before{content:"> "}
-.cap span:last-child{white-space:nowrap}
+/* table */
+.tb{border:1px solid var(--line);background:var(--panel)}
+.scroll{overflow-x:auto;overscroll-behavior-x:contain}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;table-layout:fixed;min-width:1120px}
+.c1{width:14%}.c2{width:9%}.c3{width:7.5%}.c4{width:7.5%}.c5{width:10%}
+thead th{position:sticky;top:53px;z-index:2;padding:0;background:#171a16;border-bottom:1px solid var(--edge);vertical-align:bottom}
+thead button{display:flex;align-items:center;justify-content:flex-end;gap:6px;width:100%;min-height:48px;padding:6px 10px;border:0;background:none;color:var(--dim);font:700 13px/1.2 var(--mono);cursor:pointer;text-align:right}
+thead th:nth-child(-n+2) button{justify-content:flex-start;text-align:left}
+thead button:hover{color:var(--ink)}
+thead button:focus-visible{outline-offset:-3px}
+thead i{flex:none;width:9px;height:12px;opacity:.55;background:linear-gradient(currentColor,currentColor);clip-path:polygon(50% 0,100% 40%,0 40%,0 60%,100% 60%,50% 100%,0 60%,0 40%)}
+[aria-sort] button{color:var(--lime)}
+[aria-sort] i{opacity:1;height:7px}
+[aria-sort=ascending] i{clip-path:polygon(50% 0,100% 100%,0 100%)}
+[aria-sort=descending] i{clip-path:polygon(0 0,100% 0,50% 100%)}
+tbody th,tbody td{padding:0 10px;height:42px;border-bottom:1px solid var(--line);text-align:right;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+tbody th,tbody td:nth-child(2){text-align:left}
+tbody th{padding:0}
+tbody th button{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:8px 10px;border:0;background:none;color:var(--ink);font:700 14px/1.2 var(--mono);text-align:left;cursor:pointer}
+tbody th button:focus-visible{outline-offset:-3px}
+tbody td.k{color:var(--dim);font-size:13px}
+tbody td.num{color:var(--dim)}
+tbody td.v .ft{color:var(--ink)}
+tbody td.v .sep{color:var(--dim)}
+tbody td.v .dr{color:var(--amber)}
+tbody tr[data-kind=SAM] td.k{color:var(--amber)}
+tbody tr:hover{background:#1a1f17}
+tbody tr:hover th button{color:var(--lime)}
+tbody tr.on{background:#182008}
+tbody tr.on th{box-shadow:inset 3px 0 var(--lime)}
+tbody tr.on th button{color:var(--lime)}
+.none{padding:44px 16px;text-align:center}
+.none p{margin:auto}
+.none button{margin-top:12px;min-height:44px;padding:0 18px;border:1px solid var(--lime);background:none;color:var(--lime);font:700 14px var(--mono);cursor:pointer}
+.none button:hover{background:var(--lime);color:#0b0c0b}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding-top:10px;font-size:13px;color:var(--dim)}
+#cnt{color:var(--ink)}
+@media(max-width:760px){
+.scroll{overflow:visible}
+table,tbody{display:block;min-width:0}
+thead{display:block;background:#171a16;border-bottom:1px solid var(--edge)}
+thead tr{display:flex;flex-wrap:wrap}
+thead th{position:static;flex:0 1 auto;border:0;background:none}
+thead button{min-height:42px;padding:0 9px;font-size:12px;gap:3px;justify-content:center;text-align:center;white-space:nowrap}
+thead th:nth-child(-n+2) button{justify-content:center;text-align:center}
+thead i{width:7px;height:10px}
+tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);padding:2px 0 9px}
+tbody tr:last-child{border-bottom:0}
+tbody th,tbody td{height:auto;padding:4px 8px 0;border:0;text-align:left;white-space:normal;align-self:start;font-size:13px}
+tbody th{grid-column:1/-1;padding:0}
+tbody th button{min-height:44px;padding:7px 10px 1px;font-size:16px}
+tbody td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:600;line-height:1.6;color:var(--dim);letter-spacing:.02em;white-space:nowrap}
+tbody td.v{margin-top:5px}
+tbody td.v .sep{display:none}
+tbody td.v .ft,tbody td.v .dr{display:block;font-size:13px;line-height:1.55}
+tbody tr.on th{box-shadow:inset 3px 0 var(--lime)}
+}
 
-/* calculator */
-.out{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line);background:linear-gradient(180deg,rgb(61 255 116/.05),transparent 60%)}
-.out div{padding:12px 16px 13px;border-right:2px solid rgb(20 100 44/.55)}
-.out div:last-child{border-right:0}
-.out b{display:block;font:clamp(34px,3.4vw,52px)/1.05 var(--d);font-variant-numeric:tabular-nums;color:var(--hi);margin-bottom:2px}
-.out .hot b{color:var(--orange);text-shadow:0 0 12px rgb(255 157 46/.36)}
-.out span{display:block;font:20px/1.2 var(--m);color:var(--soft);text-shadow:none}
-.ctl{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:12px 16px;padding:14px 16px 16px;border-top:2px solid var(--line)}
-label{display:block;font:20px/1.2 var(--m);color:var(--soft);text-shadow:none}
-input[type=number],select{width:100%;margin-top:5px;background:#000;border:2px solid var(--line-2);color:var(--hi);font:22px/1.2 var(--m);height:42px;padding:0 10px;border-radius:0;text-shadow:none;color-scheme:dark}
-input[type=number]:focus,select:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
-.warn{font:20px/1.3 var(--m);color:var(--orange);padding:0 16px}
-.warn:not(:empty){padding-bottom:12px}
-.hint{font:22px/1.3 var(--m);color:var(--hi);padding:12px 16px 14px;border-top:2px solid var(--line);background:linear-gradient(180deg,rgb(255 157 46/.08),transparent 75%)}
-.hint::before{content:"$ ";color:var(--orange)}
-.hint b{color:var(--orange);font-weight:400}
-.airnote{font:20px/1.35 var(--m);color:var(--soft);padding:10px 16px 12px;border-top:2px solid var(--line);text-shadow:none}
-.airnote b{color:var(--orange);font-weight:400}
+/* amber calculator band */
+.calc{margin-top:clamp(8px,2vw,20px);background:var(--amber);color:#0b0c0b}
+.calc .w{padding-block:24px 22px}
+.calc-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(24px,3vw,44px);align-items:center}
+.calc h2{font-size:clamp(34px,3.8vw,42px);line-height:.9;color:#0b0c0b;white-space:nowrap}
+.calc h2 span{display:block}
+.in{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:10px}
+.in label{display:block;font-size:12.5px;font-weight:700;padding-bottom:5px;white-space:nowrap}
+.in input,.in select{width:100%;height:46px;padding:0 11px;border:2px solid #0b0c0b;border-radius:0;background:#0b0c0b;color:var(--ink);font:600 15px var(--mono);appearance:none}
+.in select{background:#0b0c0b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f4b41a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:30px;text-overflow:ellipsis}
+.in input::placeholder{color:var(--dim)}
+.in [aria-invalid=true]{border-color:#ff3b30;box-shadow:0 0 0 2px #ff3b30}
+.calc :focus-visible{outline-color:#0b0c0b}
+.out{margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #0b0c0b;padding-top:14px}
+.out>div{padding:0 14px;border-left:1px solid rgba(11,12,11,.35);min-width:0}
+.out>div:first-child{padding-left:0;border-left:0}
+.out dt{font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.out dd{margin:2px 0 0;font:800 clamp(32px,3.4vw,42px)/1 var(--head);white-space:nowrap;font-variant-numeric:tabular-nums}
+.out small{font:700 13px var(--mono);margin-left:4px;letter-spacing:0}
+.msg{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(11,12,11,.35);font-size:14px;font-weight:600;line-height:1.5;max-width:none;min-height:21px}
+.msg b{font-weight:800}
+.note{margin-top:4px;font-size:12.5px;font-weight:500;line-height:1.55;color:rgba(11,12,11,.8);max-width:112ch}
+@media(max-width:1080px){.calc-top{grid-template-columns:minmax(0,1fr)}.calc h2 span{display:inline}}
+@media(max-width:860px){.in{grid-template-columns:repeat(2,minmax(0,1fr))}.f-shell,.f-range{grid-column:1/-1}}
+@media(max-width:600px){.out{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}.out>div:nth-child(3){padding-left:0;border-left:0}.out>div:nth-child(4){padding-left:12px}.in label{white-space:normal}}
+/* notes, FAQ, CTA band */
+.sec{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,60px)}
+.sec.plain{border-top:0}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.notes>div{background:var(--panel);padding:20px}
+.notes .n{display:block;font:700 12px/1 var(--mono);color:var(--amber);letter-spacing:.08em;margin-bottom:10px}
+.notes p{color:var(--dim);font-size:13.5px;margin-top:8px;max-width:none}
+.notes p b{color:var(--ink);font-weight:700}
+.notes .fx{margin-top:10px;padding:8px 10px;border:1px solid var(--line);background:#0b0d0b;color:var(--ink);font-size:12.5px;line-height:1.7;overflow-x:auto}
+@media(max-width:820px){.notes{grid-template-columns:minmax(0,1fr)}.notes>div{padding:16px}}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;font-weight:600;color:#f0f3ea}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1;flex:none}
+details[open] summary::after{content:"−"}
+summary:hover{color:var(--lime)}
+.faq details p{color:var(--dim);padding:0 32px 18px 0;font-size:13.5px;max-width:none}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}.faq details p{padding-right:0}}
+.ctaband{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px 40px;align-items:center;padding:clamp(22px,3.4vw,38px);border:1px solid var(--line);background:var(--panel)}
+.ctaband h2{margin-bottom:10px}
+.ctaband p{color:var(--dim)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:1000px){.ctaband{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}}
+@media(max-width:480px){.ctaband .btn{flex:1 1 100%}}
 
-/* ballistics table */
-.scroll{overflow-x:auto;background:#000;overscroll-behavior-x:contain}
-table{width:100%;border-collapse:collapse;font:21px/1.25 var(--m);font-variant-numeric:tabular-nums}
-th{font-weight:400;color:var(--orange);font-size:20px;vertical-align:bottom}
-th,td{text-align:right;padding:7px 11px;border-bottom:1px solid rgb(20 100 44/.6);white-space:nowrap}
-tbody tr:last-child td{border-bottom:0}
-th:first-child,td:first-child{text-align:left;padding-left:14px}
-th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){text-align:right}
-td:last-child,th:last-child{padding-right:14px}
-td{color:var(--hi)}
-td:nth-child(2){color:var(--green)}
-td:first-child{color:var(--orange);text-shadow:0 0 7px rgb(255 157 46/.3)}
-.ft{color:var(--soft)}
-.sl{color:var(--dim)}
-.dr{color:var(--hi)}
-tbody tr:hover{background:rgb(61 255 116/.06)}
-th.rng{color:var(--hi);font-size:21px}
-.tfoot{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:9px 14px 10px;border-top:2px solid var(--line);font:20px/1.3 var(--m);color:var(--soft);text-shadow:none}
-.tfoot b{color:var(--orange);font-weight:400}
-.swipe{display:none;margin-top:8px;font:20px/1.3 var(--m);color:var(--orange);text-shadow:none}
-
-/* notes + links */
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.notes li{border:2px solid var(--line);background:linear-gradient(180deg,rgb(61 255 116/.05),transparent 60%);padding:15px 18px 18px}
-.notes .num{display:block;font:21px/1 var(--m);color:var(--orange);margin-bottom:8px;text-shadow:none}
-.notes h3{font-size:28px;margin-bottom:8px;color:var(--hi)}
-.notes p{color:var(--soft);font-size:21px;line-height:1.32}
-.notes p b{color:var(--hi);font-weight:400}
-.links{margin-top:24px}
-.links a{text-decoration:none}
-
-footer{margin-top:clamp(48px,6vw,84px);border-top:2px solid var(--line);padding:18px var(--pad) 26px;display:flex;justify-content:space-between;gap:8px 40px;flex-wrap:wrap;color:var(--dim);font:20px/1.4 var(--m);background:#000}
-footer a{color:var(--orange)!important;text-decoration:none!important;border-bottom:1px solid rgb(255 157 46/.45);min-height:40px;padding-bottom:1px}
-footer a:hover{color:var(--green)!important;border-color:var(--green)}
-
-@media(max-width:1100px){nav{gap:4px 14px}nav .l{font-size:20px}}
-@media(max-width:1000px){header,.intro{grid-template-columns:minmax(0,1fr)}nav .l{display:none}.ctl{grid-template-columns:1fr 1fr}.out{grid-template-columns:1fr 1fr}.out div:nth-child(2){border-right:0}.out div:nth-child(1),.out div:nth-child(2){border-bottom:2px solid var(--line)}.notes{grid-template-columns:minmax(0,1fr)}.swipe{display:block}}
-@media(max-width:600px){footer{padding-bottom:86px}.cap{flex-wrap:wrap;gap:0 12px;padding:3px 12px;font-size:19px}}
-@media(max-width:560px){.hint,.airnote{padding-left:12px;padding-right:12px;font-size:20px}.ctl{grid-template-columns:1fr}.ctl label:first-child{grid-column:1/-1}nav{padding:4px 14px;min-height:50px;gap:6px 10px}.logo{font-size:24px;gap:6px}.logo svg{width:28px}nav .btn{min-height:40px;padding:2px 11px;font-size:21px}header{padding-top:22px}header .row .btn{flex:1 1 100%}.out div{padding:10px 11px 12px}.out b{font-size:34px}.links .btn{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body>
+/* footer (same 5-column footer as index.html / status.html) */
+footer{border-top:1px solid var(--line);background:#000;padding-block:26px;margin-top:0}
+footer .logo{margin-right:0}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:24px}
+.ft .logo{font-size:24px;margin:0 0 8px}
+.ft .logo svg{width:28px;height:28px}
+.ft h3{font:800 21px/1 var(--head);color:var(--amber);text-transform:uppercase;margin-bottom:6px}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft li a,.ft li{display:block;padding:3px 0}
+.ft a{text-decoration:none}
+.ft p{font-size:13px;line-height:1.6}
+.ft a[aria-current=page]{color:var(--lime)}
+.end{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 24px;font-size:13px;color:var(--dim)}
+@media(max-width:860px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}.ft li a{padding:10px 0}footer{padding-bottom:76px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://wtassist.net/shells.html#page","name":"Shells — flight time, drop and lead reference | WT Assist","url":"https://wtassist.net/shells.html","description":"Flight time and gravity drop for 17 War Thunder shells at 500, 1,000, 1,500 and 2,000 m, with a range, hold-over and lead calculator.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"WT Assist","url":"https://wtassist.net/"}},{"@type":"Dataset","@id":"https://wtassist.net/shells.html#dataset","name":"Shell flight time and drop at 500 to 2,000 m","description":"Flight time and gravity drop for 17 tank and SAM shells at 500, 1,000, 1,500 and 2,000 m under a flat-fire drag model (k = 0.00013 /m).","url":"https://wtassist.net/shells.html","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"WT Assist","url":"https://wtassist.net/"},"variableMeasured":["Muzzle velocity","Flight time","Gravity drop","Hold-over","Lead"]},{"@type":"FAQPage","@id":"https://wtassist.net/shells.html#faq","mainEntity":[{"@type":"Question","name":"Where do these numbers come from?","acceptedAnswer":{"@type":"Answer","text":"The shell list (name, type, calibre, mass and muzzle velocity) is the same data that feeds the Holdover calculator. Flight time and drop are worked out with its flat-fire model, the same one the overlay uses for drop and lead, so table and calculator agree at any range you enter."}},{"@type":"Question","name":"Why does my in-game drop differ slightly?","acceptedAnswer":{"@type":"Answer","text":"The model is a flat-fire approximation: it ignores superelevation and wind, your scope is zeroed at a set distance, and shell type changes how much velocity carries downrange. In game the overlay reads the live shell velocity from the shell selector, which can differ from the stat-card figure listed here."}},{"@type":"Question","name":"Is this free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No account, no install and no key. For more tools, open the Holdover calculator, play the rangefinder game, or compare plans on the pricing section of the home page."}}]}]}
+</script>
+</head>
+<body>
 <a class="skip" href="#top">Skip to content</a>
-<nav aria-label="Main"><a class="logo" href="#top"><svg viewBox="0 0 34 22" style="width:34px" aria-hidden="true"><path d="M1 20Q16-9 33 15" fill="none" stroke="#ff9d2e" stroke-width="3"/><path d="M1 20H33" stroke="#3dff74" stroke-width="1.5"/></svg>Shells</a>
-<a class="l" href="index.html">Home</a><a class="l" href="guide.html">Guide</a><a class="l" href="holdover.html">Calculator</a><a class="l" href="forum.html">Forum</a><a class="l" href="status.html">Status</a><a class="btn" href="#calc">Open calculator</a></nav>
+<div class="tick"><a href="status.html" aria-label="Status: undetected, build 1.0.12, updated today"><div aria-hidden="true" id="tk"><span>STATUS: UNDETECTED · BUILD 1.0.12 · UPDATED TODAY</span><span>PRIVATE CUSTOMERS' LOUNGE · OPENS WITH YOUR LICENCE KEY · FREE TOOLS: HOLDOVER / SHELLS / RANGFINDER</span></div></a></div>
+<header><div class="w">
+<a class="logo" href="index.html" aria-label="WT Assist home"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M1 10V1h9M24 1h9v9M33 24v9h-9M10 33H1v-9" fill="none" stroke="#f4b41a" stroke-width="2"/><path d="M6 10l4 14 3.5-9 3.5 9 4-14M18 10h11M24.5 10v14" fill="none" stroke="#a8ff1e" stroke-width="3"/></svg>WT ASSIST</a>
+<nav aria-label="Main">
+<a href="forum.html">Threads</a>
+<a href="forum.html">Boards</a>
+<a href="index.html#screens">Screens</a>
+<a href="index.html#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+<a href="guide.html">Guide</a>
+<a href="status.html">Status</a>
+<a href="holdover.html">Tools</a>
+</nav>
+<a class="me" href="forum.html">Browsing as guest — log in on the forum</a>
+</div></header>
+
 <main id="top" tabindex="-1">
-<header><div><p class="kick">Free reference <span>//</span> 17 shells, 500 to 2,000 m</p><h1>Shell drop, <span class="hl">on file</span></h1></div><div><p>Flight time and gravity drop for the shells in the Holdover shell list, worked out with the same flat-fire model and set out at four ranges.</p><div class="row"><a class="btn" href="#calc">Work out a range</a><a class="btn g" href="#table">Read the table</a></div></div></header>
+<section class="hero"><div class="w"><h1>Shell reference</h1><p>Muzzle velocity, flight time and drop for the shells in the ballistics model — at 500, 1000, 1500 and 2000 m. Filter it, sort it, or plug an unknown range into the calculator under the table.</p></div></section>
 
-<section id="calc" aria-label="Range, drop and lead calculator"><div class="intro"><h2>Range, drop and lead</h2><p>Pick a shell, set the distance to the target, and describe how the target is moving. Flight time, drop and lead follow from the same model as the table.</p></div>
-<div class="plate"><div class="cap"><span>Fig. 1: Firing solution</span><span>flat fire · k = 0.00013 /m</span></div>
-<div class="out" aria-live="off"><div class="hot"><b id="ot">—</b><span>Flight time, s</span></div><div><b id="od">—</b><span>Drop, m</span></div><div><b id="om">—</b><span>Hold over, mils</span></div><div><b id="ol">—</b><span>Lead, m</span></div></div>
-<div class="ctl"><label>Shell<select id="sh">
-<option value="3UBM22">3UBM22 — APFSDS, 1,500 m/s</option>
-<option value="3UO8">3UO8 — HE, 1,000 m/s</option>
-<option value="BR-240SP">BR-240SP — APBC, 760 m/s</option>
-<option value="BR-240">BR-240 — APHEBC, 760 m/s</option>
-<option value="OF-243">OF-243 — HE, 343 m/s</option>
-<option value="3BM42">3BM42 — APFSDS, 1,700 m/s</option>
-<option value="3BM46">3BM46 — APFSDS, 1,700 m/s</option>
-<option value="3BK18M">3BK18M — HEATFS, 905 m/s</option>
-<option value="3BM60">3BM60 — APFSDS, 1,660 m/s</option>
-<option value="3OF26">3OF26 — HE, 850 m/s</option>
-<option value="DM23">DM23 — APFSDS, 1,650 m/s</option>
-<option value="DM33">DM33 — APFSDS, 1,650 m/s</option>
-<option value="M774">M774 — APFSDS, 1,501 m/s</option>
-<option value="M829A1">M829A1 — APFSDS, 1,670 m/s</option>
-<option value="M830A1">M830A1 — HEAT-MP, 1,410 m/s</option>
-<option value="9M37M">9M37M — SAM, 550 m/s</option>
-<option value="9M33M3">9M33M3 — SAM, 600 m/s</option>
-</select></label><label>Target distance, m<input type="number" id="R" min="50" max="3000" step="10" value="1000" inputmode="numeric"></label><label>Target speed, km/h<input type="number" id="sp" min="0" max="300" step="1" value="30" inputmode="numeric"></label><label>Aspect angle, °<input type="number" id="aa" min="0" max="180" step="1" value="90" inputmode="numeric"></label></div>
-<div class="hint" id="say" role="status"></div>
-<div class="airnote"><b>Aspect angle:</b> 0° = moving straight at you (head-on), 90° = crossing (full lead), 180° = moving straight away. <b>Model:</b> k = 0.00013 /m for every shell (the shell data has no speed at 1,000 m); v(x) = v₀·e<sup>−kx</sup>; flight time t = (e<sup>kR</sup> − 1) / (k·v₀); drop = g/(4k²v₀²)·(e<sup>2kR</sup> − 1 − 2kR), g = 9.81 m/s²; hold over = drop / R × 1,000 mils; lead = v<sub>target</sub>·t·sin(aspect). Flat fire: superelevation and wind are ignored.</div>
-<div class="warn" id="w" role="status"></div></div></section>
+<section class="tables" aria-label="Shell reference table"><div class="w">
+<div class="bar">
+<div class="find"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#9ba392" stroke-width="2" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M12 12l5 5"/></svg><input type="search" id="q" placeholder="Filter shells" aria-label="Filter by shell, type, calibre or muzzle velocity" autocomplete="off" spellcheck="false"><button type="button" id="clr" aria-label="Clear filter" hidden>×</button></div>
+<fieldset class="cls" id="cls"><legend class="vh">Shell type</legend>
+<label><input type="radio" name="c" id="c-all" value="" checked>All <small data-c="">17</small></label>
+<label><input type="radio" name="c" value="APFSDS">APFSDS <small data-c="APFSDS">8</small></label>
+<label><input type="radio" name="c" value="HEATFS">HEATFS <small data-c="HEATFS">1</small></label>
+<label><input type="radio" name="c" value="HEAT-MP">HEAT-MP <small data-c="HEAT-MP">1</small></label>
+<label><input type="radio" name="c" value="HE">HE <small data-c="HE">3</small></label>
+<label><input type="radio" name="c" value="APBC/APHEBC">APBC/APHEBC <small data-c="APBC/APHEBC">2</small></label>
+<label><input type="radio" name="c" value="SAM">SAM <small data-c="SAM">2</small></label>
+</fieldset>
+</div>
+<div class="tb">
+<div class="scroll" tabindex="0" role="region" aria-label="Shell ballistics table, scrolls sideways when narrow">
+<table><caption class="vh">Flight time and gravity drop for 17 shells at 500, 1,000, 1,500 and 2,000 metres</caption>
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col><col><col><col></colgroup>
+<thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table>
+</div>
+<div class="none" id="none" hidden><p>No shell matches this filter.</p><button type="button" id="all">Show all 17</button></div>
+</div>
+<div class="under"><span id="cnt" role="status"></span><span id="unit">Cell: flight time / drop · k = 0.00013 /m · select a row to load it below</span></div>
+</div></section>
 
-<section id="table"><div class="intro"><h2>Flight time and drop by range</h2><p>Every shell in the list at four ranges. Each cell reads flight time first, then gravity drop below the line of aim.</p></div>
-<div class="plate"><div class="cap"><span>Fig. 2: Shell ballistics table</span><span>17 shells · k = 0.00013 /m</span></div>
-<div class="scroll" tabindex="0" role="region" aria-label="Shell ballistics table, scrolls sideways"><table>
-<thead><tr><th scope="col">Shell</th><th scope="col">Type</th><th scope="col">Calibre, mm</th><th scope="col">Mass, kg</th><th scope="col">Muzzle velocity, m/s</th><th scope="col" class="rng">500 m</th><th scope="col" class="rng">1,000 m</th><th scope="col" class="rng">1,500 m</th><th scope="col" class="rng">2,000 m</th></tr></thead>
-<tbody>
-<tr><td>3UBM22</td><td>APFSDS</td><td>57</td><td>0.95</td><td>1,500</td><td><span class="ft">0.34 s</span><span class="sl"> / </span><span class="dr">0.57 m</span></td><td><span class="ft">0.71 s</span><span class="sl"> / </span><span class="dr">2.38 m</span></td><td><span class="ft">1.10 s</span><span class="sl"> / </span><span class="dr">5.61 m</span></td><td><span class="ft">1.52 s</span><span class="sl"> / </span><span class="dr">10.45 m</span></td></tr>
-<tr><td>3UO8</td><td>HE</td><td>57</td><td>2.80</td><td>1,000</td><td><span class="ft">0.52 s</span><span class="sl"> / </span><span class="dr">1.28 m</span></td><td><span class="ft">1.07 s</span><span class="sl"> / </span><span class="dr">5.36 m</span></td><td><span class="ft">1.66 s</span><span class="sl"> / </span><span class="dr">12.62 m</span></td><td><span class="ft">2.28 s</span><span class="sl"> / </span><span class="dr">23.51 m</span></td></tr>
-<tr><td>BR-240SP</td><td>APBC</td><td>45</td><td>1.43</td><td>760</td><td><span class="ft">0.68 s</span><span class="sl"> / </span><span class="dr">2.22 m</span></td><td><span class="ft">1.41 s</span><span class="sl"> / </span><span class="dr">9.28 m</span></td><td><span class="ft">2.18 s</span><span class="sl"> / </span><span class="dr">21.85 m</span></td><td><span class="ft">3.01 s</span><span class="sl"> / </span><span class="dr">40.71 m</span></td></tr>
-<tr><td>BR-240</td><td>APHEBC</td><td>45</td><td>1.43</td><td>760</td><td><span class="ft">0.68 s</span><span class="sl"> / </span><span class="dr">2.22 m</span></td><td><span class="ft">1.41 s</span><span class="sl"> / </span><span class="dr">9.28 m</span></td><td><span class="ft">2.18 s</span><span class="sl"> / </span><span class="dr">21.85 m</span></td><td><span class="ft">3.01 s</span><span class="sl"> / </span><span class="dr">40.71 m</span></td></tr>
-<tr><td>OF-243</td><td>HE</td><td>45</td><td>2.10</td><td>343</td><td><span class="ft">1.51 s</span><span class="sl"> / </span><span class="dr">10.89 m</span></td><td><span class="ft">3.11 s</span><span class="sl"> / </span><span class="dr">45.55 m</span></td><td><span class="ft">4.83 s</span><span class="sl"> / </span><span class="dr">107.29 m</span></td><td><span class="ft">6.66 s</span><span class="sl"> / </span><span class="dr">199.86 m</span></td></tr>
-<tr><td>3BM42</td><td>APFSDS</td><td>125</td><td>4.85</td><td>1,700</td><td><span class="ft">0.30 s</span><span class="sl"> / </span><span class="dr">0.44 m</span></td><td><span class="ft">0.63 s</span><span class="sl"> / </span><span class="dr">1.85 m</span></td><td><span class="ft">0.97 s</span><span class="sl"> / </span><span class="dr">4.37 m</span></td><td><span class="ft">1.34 s</span><span class="sl"> / </span><span class="dr">8.14 m</span></td></tr>
-<tr><td>3BM46</td><td>APFSDS</td><td>125</td><td>4.85</td><td>1,700</td><td><span class="ft">0.30 s</span><span class="sl"> / </span><span class="dr">0.44 m</span></td><td><span class="ft">0.63 s</span><span class="sl"> / </span><span class="dr">1.85 m</span></td><td><span class="ft">0.97 s</span><span class="sl"> / </span><span class="dr">4.37 m</span></td><td><span class="ft">1.34 s</span><span class="sl"> / </span><span class="dr">8.14 m</span></td></tr>
-<tr><td>3BK18M</td><td>HEATFS</td><td>125</td><td>19.00</td><td>905</td><td><span class="ft">0.57 s</span><span class="sl"> / </span><span class="dr">1.56 m</span></td><td><span class="ft">1.18 s</span><span class="sl"> / </span><span class="dr">6.54 m</span></td><td><span class="ft">1.83 s</span><span class="sl"> / </span><span class="dr">15.41 m</span></td><td><span class="ft">2.52 s</span><span class="sl"> / </span><span class="dr">28.71 m</span></td></tr>
-<tr><td>3BM60</td><td>APFSDS</td><td>125</td><td>4.60</td><td>1,660</td><td><span class="ft">0.31 s</span><span class="sl"> / </span><span class="dr">0.46 m</span></td><td><span class="ft">0.64 s</span><span class="sl"> / </span><span class="dr">1.94 m</span></td><td><span class="ft">1.00 s</span><span class="sl"> / </span><span class="dr">4.58 m</span></td><td><span class="ft">1.38 s</span><span class="sl"> / </span><span class="dr">8.53 m</span></td></tr>
-<tr><td>3OF26</td><td>HE</td><td>125</td><td>23.00</td><td>850</td><td><span class="ft">0.61 s</span><span class="sl"> / </span><span class="dr">1.77 m</span></td><td><span class="ft">1.26 s</span><span class="sl"> / </span><span class="dr">7.42 m</span></td><td><span class="ft">1.95 s</span><span class="sl"> / </span><span class="dr">17.47 m</span></td><td><span class="ft">2.69 s</span><span class="sl"> / </span><span class="dr">32.54 m</span></td></tr>
-<tr><td>DM23</td><td>APFSDS</td><td>120</td><td>3.80</td><td>1,650</td><td><span class="ft">0.31 s</span><span class="sl"> / </span><span class="dr">0.47 m</span></td><td><span class="ft">0.65 s</span><span class="sl"> / </span><span class="dr">1.97 m</span></td><td><span class="ft">1.00 s</span><span class="sl"> / </span><span class="dr">4.64 m</span></td><td><span class="ft">1.38 s</span><span class="sl"> / </span><span class="dr">8.64 m</span></td></tr>
-<tr><td>DM33</td><td>APFSDS</td><td>120</td><td>3.80</td><td>1,650</td><td><span class="ft">0.31 s</span><span class="sl"> / </span><span class="dr">0.47 m</span></td><td><span class="ft">0.65 s</span><span class="sl"> / </span><span class="dr">1.97 m</span></td><td><span class="ft">1.00 s</span><span class="sl"> / </span><span class="dr">4.64 m</span></td><td><span class="ft">1.38 s</span><span class="sl"> / </span><span class="dr">8.64 m</span></td></tr>
-<tr><td>M774</td><td>APFSDS</td><td>105</td><td>3.70</td><td>1,501</td><td><span class="ft">0.34 s</span><span class="sl"> / </span><span class="dr">0.57 m</span></td><td><span class="ft">0.71 s</span><span class="sl"> / </span><span class="dr">2.38 m</span></td><td><span class="ft">1.10 s</span><span class="sl"> / </span><span class="dr">5.60 m</span></td><td><span class="ft">1.52 s</span><span class="sl"> / </span><span class="dr">10.44 m</span></td></tr>
-<tr><td>M829A1</td><td>APFSDS</td><td>120</td><td>4.60</td><td>1,670</td><td><span class="ft">0.31 s</span><span class="sl"> / </span><span class="dr">0.46 m</span></td><td><span class="ft">0.64 s</span><span class="sl"> / </span><span class="dr">1.92 m</span></td><td><span class="ft">0.99 s</span><span class="sl"> / </span><span class="dr">4.53 m</span></td><td><span class="ft">1.37 s</span><span class="sl"> / </span><span class="dr">8.43 m</span></td></tr>
-<tr><td>M830A1</td><td>HEAT-MP</td><td>120</td><td>11.40</td><td>1,410</td><td><span class="ft">0.37 s</span><span class="sl"> / </span><span class="dr">0.64 m</span></td><td><span class="ft">0.76 s</span><span class="sl"> / </span><span class="dr">2.70 m</span></td><td><span class="ft">1.17 s</span><span class="sl"> / </span><span class="dr">6.35 m</span></td><td><span class="ft">1.62 s</span><span class="sl"> / </span><span class="dr">11.83 m</span></td></tr>
-<tr><td>9M37M</td><td>SAM</td><td>120</td><td>10.00</td><td>550</td><td><span class="ft">0.94 s</span><span class="sl"> / </span><span class="dr">4.24 m</span></td><td><span class="ft">1.94 s</span><span class="sl"> / </span><span class="dr">17.72 m</span></td><td><span class="ft">3.01 s</span><span class="sl"> / </span><span class="dr">41.73 m</span></td><td><span class="ft">4.15 s</span><span class="sl"> / </span><span class="dr">77.73 m</span></td></tr>
-<tr><td>9M33M3</td><td>SAM</td><td>200</td><td>20.00</td><td>600</td><td><span class="ft">0.86 s</span><span class="sl"> / </span><span class="dr">3.56 m</span></td><td><span class="ft">1.78 s</span><span class="sl"> / </span><span class="dr">14.89 m</span></td><td><span class="ft">2.76 s</span><span class="sl"> / </span><span class="dr">35.06 m</span></td><td><span class="ft">3.81 s</span><span class="sl"> / </span><span class="dr">65.31 m</span></td></tr>
-</tbody></table></div>
-<div class="tfoot"><span><b>Reading a cell:</b> 0.71 s / 2.38 m means 0.71 s of flight and 2.38 m of drop.</span><span>Source: shell data in Holdover's ammo list (game stat cards and tooltips).</span></div></div>
-<p class="swipe">Swipe the table sideways to see all four ranges.</p></section>
+<section class="calc" id="calc" aria-labelledby="ch"><div class="w">
+<div class="calc-top">
+<h2 id="ch">Any other <span>distance</span></h2>
+<div class="in">
+<div class="f-shell"><label for="sh">Shell</label><select id="sh"></select></div>
+<div class="f-range"><label for="R">Target distance, m</label><input id="R" type="number" inputmode="numeric" min="50" max="3000" step="10" value="1000" aria-describedby="msg"></div>
+<div class="f-sp"><label for="sp">Target speed, km/h</label><input id="sp" type="number" inputmode="numeric" min="0" max="300" step="1" value="30" aria-describedby="msg"></div>
+<div class="f-aa"><label for="aa">Aspect angle, °</label><input id="aa" type="number" inputmode="numeric" min="0" max="180" step="1" value="90" aria-describedby="msg"></div>
+</div>
+</div>
+<dl class="out" aria-live="off">
+<div><dt>Flight time</dt><dd><span id="ot">—</span><small>s</small></dd></div>
+<div><dt>Drop</dt><dd><span id="od">—</span><small>m</small></dd></div>
+<div><dt>Hold-over</dt><dd><span id="om">—</span><small>mils</small></dd></div>
+<div><dt id="ldt">Lead</dt><dd><span id="ol">—</span><small>m</small></dd></div>
+</dl>
+<p class="msg" id="msg" role="status"></p>
+<p class="note">Aspect angle: 0° = head-on, 90° = crossing (full lead), 180° = moving away. Flat-fire model: k = 0.00013 /m for every shell, g = 9.81 m/s²; superelevation and wind are ignored.</p>
+</div></section>
 
-<section id="notes"><h2>Notes</h2>
-<ol class="notes">
-<li><span class="num">01</span><h3>The model</h3><p>Flat-fire model, ignores superelevation and wind. Every shell uses k = 0.00013 /m, because the shell data lists no speed at 1,000 m. <b>Flight time</b> t(R) = (e<sup>kR</sup> − 1) / (k·v₀); <b>drop</b> g/(4k²v₀²)·(e<sup>2kR</sup> − 1 − 2kR), with g = 9.81 m/s². Expect close, not exact: the game uses its own drag model.</p></li>
-<li><span class="num">02</span><h3>Guided missiles</h3><p>Guided missiles (type SAM: 9M37M, 9M33M3) fly to the crosshair — no lead needed. Their rows in the table are the flat-fire model, kept for reference only.</p></li>
-<li><span class="num">03</span><h3>Shell choice</h3><p>How to pick: slower HEAT and HE shells drop more; APFSDS is flatter. At 1,000 m the table gives 1.85 m for 3BM42 (1,700 m/s), 6.54 m for 3BK18M (905 m/s) and 45.55 m for OF-243 (343 m/s).</p></li>
-</ol>
-<div class="row links"><a class="btn g" href="holdover.html">Full calculator, tank and air mode</a><a class="btn g" href="index.html#pricing">WT Assist plans &amp; pricing</a></div>
-</section>
-</main><footer><span>Shells, 29 December 2026. Free reference from <a href="index.html">WT Assist</a> — ESP, ballistics &amp; fire control for War Thunder on macOS. <a href="index.html#pricing">Plans &amp; pricing</a> · <a href="holdover.html">Holdover calculator</a> · <a href="guide.html">Field guide</a> · <a href="shells.html">Shells</a> · <a href="arcade.html">Arcade</a> · <a href="download.html">Download</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a></span><span>An independent reference, not affiliated with any game publisher.</span></footer>
-<script src="support.js" defer></script><script src="shells.js" defer></script><img src="https://api.wtassist.net/hit?p=shells" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy"></body></html>
+<section class="sec" id="notes"><div class="w"><h2>Notes</h2>
+<div class="notes">
+<div><span class="n">01</span><h3>Flat-fire model</h3><p>Every shell uses <b>k = 0.00013 /m</b>, because the shell data lists no speed at 1,000 m. Superelevation and wind are ignored, and g = 9.81 m/s². Expect close, not exact: the game uses its own drag model.</p>
+<p class="fx">t(R) = (e<sup>kR</sup> − 1) / (k·v₀)<br>drop = g / (4k²v₀²) · (e<sup>2kR</sup> − 1 − 2kR)</p></div>
+<div><span class="n">02</span><h3>Guided SAM missiles</h3><p><b>9M37M and 9M33M3</b> (type SAM) fly to the crosshair, so no lead is needed. Their rows in the table and their figures in the calculator are the flat-fire model, kept for reference only.</p></div>
+<div><span class="n">03</span><h3>How to pick a shell</h3><p>Slower HEAT and HE shells drop more; APFSDS is flatter. At 1,000 m, 3BM42 (1,700 m/s) drops 1.85 m, 3BK18M (905 m/s) 6.54 m and OF-243 (343 m/s) 45.55 m. Run any range in the <a href="holdover.html">Holdover calculator</a> or warm up with the <a href="arcade.html">rangefinder game</a>.</p></div>
+</div></div></section>
+
+<section class="sec" id="faq"><div class="w faq"><h2>Questions</h2><div>
+<details open><summary>Where do these numbers come from?</summary><p>The shell list (name, type, calibre, mass and muzzle velocity) is the same data that feeds the <a href="holdover.html">Holdover calculator</a>. Flight time and drop are worked out with its flat-fire model, the same one the overlay uses for drop and lead, so table and calculator agree at any range you enter.</p></details>
+<details><summary>Why does my in-game drop differ slightly?</summary><p>The model is a flat-fire approximation: it ignores superelevation and wind, your scope is zeroed at a set distance, and shell type changes how much velocity carries downrange. In game the overlay reads the live shell velocity from the shell selector, which can differ from the stat-card figure listed here.</p></details>
+<details><summary>Is this free?</summary><p>Yes. No account, no install and no key. For more tools, open the <a href="holdover.html">Holdover calculator</a>, play the <a href="arcade.html">rangefinder game</a>, or compare plans on the <a href="index.html#pricing">pricing section</a>.</p></details>
+</div></div></section>
+
+<section class="sec" id="more" aria-labelledby="more-h"><div class="w"><div class="ctaband">
+<div><h2 id="more-h">From table to turret</h2><p>Run any range in the Holdover calculator, sharpen your eye with the rangefinder game, or get drop and lead solved for the loaded shell in game. Questions go in the <a href="forum.html">forum</a>.</p></div>
+<div class="cta"><a class="btn go" href="holdover.html">Open Holdover</a><a class="btn" href="arcade.html">Rangefinder game</a><a class="btn" href="index.html#pricing">Pricing</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="w"><div class="ft">
+<div><a class="logo" href="index.html" aria-label="WT Assist home"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M1 10V1h9M24 1h9v9M33 24v9h-9M10 33H1v-9" fill="none" stroke="#f4b41a" stroke-width="2"/><path d="M6 10l4 14 3.5-9 3.5 9 4-14M18 10h11M24.5 10v14" fill="none" stroke="#a8ff1e" stroke-width="3"/></svg>WT ASSIST</a><p class="dim" style="max-width:44ch;margin-top:8px">WT Assist — ESP and fire control for War Thunder ground battles on macOS. Read-only, external, built for Apple Silicon.</p></div>
+<div><h3>Forum</h3><ul><li><a href="forum.html">Forum</a></li><li><a href="forum.html">Latest threads</a></li><li><a href="forum.html">All boards</a></li><li><a href="status.html">Status</a></li></ul></div>
+<div><h3>Product</h3><ul><li><a href="download.html">Download</a></li><li><a href="guide.html">Guide</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#screens">Screens</a></li></ul></div>
+<div><h3>Free tools</h3><ul><li><a href="holdover.html">Holdover calculator</a></li><li><a href="shells.html" aria-current="page">Shells reference</a></li><li><a href="arcade.html">Rangefinder game</a></li><li><a href="status.html">Status</a></li></ul></div>
+<div><h3>House rules</h3><ul class="dim"><li>No key sharing</li><li>Bug reports with build number</li><li>Keep it civil</li></ul></div>
+</div><div class="end"><span>WT Assist · build 1.0.12 · © 2026 · not affiliated with Gaijin Entertainment · War Thunder is a trademark of Gaijin Entertainment.</span></div></div></footer>
+
+<script src="support.js" defer></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const G=9.81,K=0.00013,D=[500,1000,1500,2000];
+/* Flat-fire model, same as Holdover: v(x)=v0*e^(-kx);
+   t=(e^(kR)-1)/(k*v0); drop=g/(4k^2*v0^2)*(e^(2kR)-1-2kR); lead=v*sin(aspect)*t. */
+function model(v0,R){const x=K*R;return {t:(Math.exp(x)-1)/(K*v0),drop:G/(4*K*K*v0*v0)*(Math.exp(2*x)-1-2*x)};}
+/* name, type, calibre mm, mass kg, muzzle velocity m/s */
+const RAW=[
+['3UBM22','APFSDS',57,0.95,1500],['3UO8','HE',57,2.80,1000],['BR-240SP','APBC',45,1.43,760],['BR-240','APHEBC',45,1.43,760],
+['OF-243','HE',45,2.10,343],['3BM42','APFSDS',125,4.85,1700],['3BM46','APFSDS',125,4.85,1700],['3BK18M','HEATFS',125,19.00,905],
+['3BM60','APFSDS',125,4.60,1660],['3OF26','HE',125,23.00,850],['DM23','APFSDS',120,3.80,1650],['DM33','APFSDS',120,3.80,1650],
+['M774','APFSDS',105,3.70,1501],['M829A1','APFSDS',120,4.60,1670],['M830A1','HEAT-MP',120,11.40,1410],['9M37M','SAM',120,10.00,550],['9M33M3','SAM',200,20.00,600]
+];
+const group=k=>(k==='APBC'||k==='APHEBC')?'APBC/APHEBC':k;
+const SHELLS=RAW.map(([n,k,cal,m,v],i)=>{const r={i,n,k,cat:group(k),cal,m,v,x:D.map(d=>model(v,d))};r.hay=[n,k,group(k),cal+' mm',m.toFixed(2)+' kg',int(v)+' m/s',v+' m/s'].join(' ').toLowerCase();return r;});
+function int(n){return n.toLocaleString('en-US');}
+const nf=(n,d)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* table: filter, category tabs, sort */
+const H=[['n','Shell'],['k','Type'],['cal','Calibre (mm)'],['m','Mass (kg)'],['v','Muzzle velocity (m/s)'],['d0','500 m'],['d1','1,000 m'],['d2','1,500 m'],['d3','2,000 m']];
+let key=null,dir=1,cat='',sel=SHELLS[0].n;
+$('hd').innerHTML=H.map(([k,l])=>`<th scope="col" data-k="${k}"><button type="button">${l}<i aria-hidden="true"></i></button></th>`).join('');
+const counts={};for(const r of SHELLS)counts[r.cat]=(counts[r.cat]||0)+1;
+for(const s of document.querySelectorAll('#cls small'))s.textContent=s.dataset.c===''?SHELLS.length:(counts[s.dataset.c]||0);
+const val=r=>key==='n'?r.n:key==='k'?r.k:key==='cal'?r.cal:key==='m'?r.m:key==='v'?r.v:r.x[+key.slice(1)].drop;
+function show(){
+ const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const L=SHELLS.filter(r=>(!cat||r.cat===cat)&&q.every(w=>r.hay.includes(w)));
+ if(key)L.sort((a,b)=>{const p=val(a),o=val(b);return (typeof p==='string'?p.localeCompare(o):p-o)*dir||a.i-b.i;});
+ $('bd').innerHTML=L.map(r=>`<tr data-kind="${r.k}" class="${r.n===sel?'on':''}"><th scope="row"><button type="button" data-n="${r.n}" aria-pressed="${r.n===sel}">${r.n}</button></th><td class="k" data-l="Type">${r.k}</td><td class="num" data-l="Calibre">${r.cal} mm</td><td class="num" data-l="Mass">${r.m.toFixed(2)} kg</td><td class="num" data-l="Muzzle vel.">${int(r.v)} m/s</td>${r.x.map((c,i)=>`<td class="v" data-l="${H[5+i][1]}"><span class="ft">${c.t.toFixed(2)} s</span><span class="sep"> / </span><span class="dr">${c.drop.toFixed(2)} m</span></td>`).join('')}</tr>`).join('');
+ for(const h of $('hd').children){if(h.dataset.k===key)h.setAttribute('aria-sort',dir>0?'ascending':'descending');else h.removeAttribute('aria-sort');}
+ $('none').hidden=!!L.length;$('clr').hidden=!$('q').value;
+ $('cnt').textContent=`${L.length} of ${SHELLS.length} shells`;
+}
+$('hd').onclick=e=>{const h=e.target.closest('th');if(!h)return;const k=h.dataset.k;if(k===key)dir=-dir;else{key=k;dir=1;}show();};
+$('q').oninput=show;
+$('q').onkeydown=e=>{if(e.key==='Escape'&&$('q').value){e.preventDefault();$('q').value='';show();}};
+$('clr').onclick=()=>{$('q').value='';show();$('q').focus();};
+$('all').onclick=()=>{$('q').value='';cat='';$('c-all').checked=true;show();$('q').focus();};
+$('cls').onchange=e=>{cat=e.target.value;show();};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('q').focus();}});
+
+/* amber calculator */
+$('sh').innerHTML=SHELLS.map(r=>`<option value="${r.n}">${r.n} — ${r.k}, ${int(r.v)} m/s</option>`).join('');
+$('sh').value=sel;
+function calc(){
+ const p=SHELLS.find(r=>r.n===sel)||SHELLS[0];
+ const raw={R:$('R').value.trim(),sp:$('sp').value.trim(),aa:$('aa').value.trim()};
+ const R=Number(raw.R),sp=Number(raw.sp),aa=Number(raw.aa);
+ const bad={R:raw.R===''||!(R>=50&&R<=3000),sp:raw.sp===''||!(sp>=0&&sp<=300),aa:raw.aa===''||!(aa>=0&&aa<=180)};
+ for(const k in bad)$(k).setAttribute('aria-invalid',bad[k]?'true':'false');
+ const clear=m=>{for(const id of ['ot','od','om','ol'])$(id).textContent='—';$('msg').textContent=m;};
+ if(raw.R===''||raw.sp===''||raw.aa==='')return clear('Enter a target distance, a target speed and an aspect angle.');
+ if(bad.R)return clear('Target distance runs from 50 to 3,000 m.');
+ if(bad.sp)return clear('Target speed runs from 0 to 300 km/h.');
+ if(bad.aa)return clear('Aspect angle runs from 0° (head-on) to 180° (moving away).');
+ const m=model(p.v,R),t=m.t,drop=m.drop,vt=sp/3.6,lead=vt*t*Math.sin(aa*Math.PI/180),mild=drop/R*1000,ang=Math.atan2(lead,R)*180/Math.PI,sam=p.k==='SAM';
+ $('ot').textContent=nf(t,2);$('od').textContent=nf(drop,2);$('om').textContent=nf(mild,1);
+ $('ol').textContent=sam||lead<0.05?'0':nf(lead,2);
+ $('ldt').textContent=sam?'Lead (guided)':'Lead';
+ let h;
+ if(sam){h=`<b>Guided missile (SAM).</b> Flies to the crosshair, so no lead is needed. Figures shown are the flat-fire model for reference. Flight time ${nf(t,2)} s.`;}
+ else if(lead<0.05){const tag=aa<=0.05?'Head-on':aa>=179.95?'Tail-chase':'No lead needed';h=`<b>${tag}.</b> Aim at the target, ${nf(drop,2)} m above it at ${int(R)} m — a hold over of ${nf(mild,1)} mils. Flight time ${nf(t,2)} s.`;}
+ else{h=`<b>How to use:</b> aim ${nf(lead,2)} m ahead of the target, on the side it is moving towards — ${nf(ang,ang<10?2:1)}° off its current position from your sight${Math.abs(aa-90)<0.05?', straight along its path':''}. Hold over ${nf(mild,1)} mils at ${int(R)} m. Flight time ${nf(t,2)} s.`;}
+ $('msg').innerHTML=h;
+}
+function load(n){sel=n;$('sh').value=n;show();calc();}
+$('bd').onclick=e=>{const t=e.target.closest('tr');if(!t)return;const n=t.querySelector('button').dataset.n;load(n);const b=$('bd').querySelector(`[data-n="${n}"]`);if(b)b.focus({preventScroll:true});};
+$('sh').addEventListener('change',e=>{sel=e.target.value;show();calc();});
+['R','sp','aa'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+show();calc();
+
+/* shared ticker */
+$('tk').innerHTML=$('tk').innerHTML.repeat(12);
+})();
+</script>
+<img src="https://api.wtassist.net/hit?p=shells" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" loading="lazy">
+</body>
+</html>
