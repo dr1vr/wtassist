@@ -31,8 +31,8 @@ button:active{background:var(--green);color:#000}
 :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 ::selection{background:var(--green);color:#000}
 [hidden]{display:none!important}
-#app{flex:1 0 auto;min-height:430px;max-width:1240px;margin:0 auto;padding:10px 16px 14px;display:grid;gap:8px;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"head" "hud" "field" "say" "ctl"}
-@media (max-width:600px){#app{min-height:min(600px,calc(100dvh - 127px))}}
+#app{flex:1 0 auto;width:100%;min-height:430px;max-width:1240px;margin:0 auto;padding:10px 16px 14px;display:grid;gap:8px;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"head" "hud" "field" "say" "ctl"}
+@media (max-width:600px){#app{min-height:520px;min-height:clamp(520px,78dvh,600px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* shared chrome: ticker, header, footer (from index.html / holdover.html) */
