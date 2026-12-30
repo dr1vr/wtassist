@@ -193,6 +193,7 @@ details p+p{margin-top:8px}
   .check-req-col{padding:20px 0 0}
 }
 @media(max-width:480px){.chk-list li{grid-template-columns:18px 64px minmax(0,1fr);gap:2px 8px}}
+.btn.done,.btn.go.done{border-color:#3c4a34;color:var(--ok)}.btn.go.done{background:none}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://wtassist.net/download.html#webpage","url":"https://wtassist.net/download.html","name":"Download WT Assist 1.0.12 for macOS","description":"Download WTAssist-macOS.zip (441 KB, sha256 6353d78e…d59b1) and install the WT Assist cheat overlay on an Apple Silicon Mac: four steps, what happens on start, requirements, pricing and answers.","inLanguage":"en","isPartOf":{"@id":"https://wtassist.net/#website"},"about":{"@id":"https://wtassist.net/#software"},"primaryImageOfPage":"https://wtassist.net/assets/og_download.jpg"},{"@type":"HowTo","@id":"https://wtassist.net/download.html#howto","name":"How to install WT Assist on macOS","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Terminal"}],"supply":[{"@type":"HowToSupply","name":"WTAssist-macOS.zip"},{"@type":"HowToSupply","name":"WT Assist licence key"}],"step":[{"@type":"HowToStep","position":1,"name":"Download and unzip","text":"Download WTAssist-macOS.zip, check its SHA-256 checksum, unzip it and open Terminal in the unzipped folder."},{"@type":"HowToStep","position":2,"name":"Run the installer","text":"Run bash install.sh https://api.wtassist.net --with-deps in Terminal. The first run installs the Python packages numpy, OpenCV and PyObjC and puts WT Assist.app on your Desktop."},{"@type":"HowToStep","position":3,"name":"Register this Mac","text":"Open WT Assist.app, choose Register, paste the licence key from the Gumroad receipt and pick a username and password. One key binds to one Mac; a reset is free."},{"@type":"HowToStep","position":4,"name":"Start War Thunder","text":"Start War Thunder and hold your aim key. INSERT opens the menu, END quits."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Download","item":"https://wtassist.net/download.html"}]}]}
@@ -412,7 +413,8 @@ document.querySelectorAll("[data-copy]").forEach(function (btn) {
     var text = el.textContent.trim();
     var done = function (ok) {
       btn.textContent = ok ? "Copied" : "Select + copy";
-      window.setTimeout(function () { btn.textContent = label; }, 1800);
+      btn.classList.toggle("done", !!ok);
+      window.setTimeout(function () { btn.textContent = label; btn.classList.remove("done"); }, 1800);
     };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });

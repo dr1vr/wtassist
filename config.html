@@ -96,6 +96,7 @@ pre.code:focus-visible{outline-offset:-3px}
 .term-body .prompt{color:var(--ember);margin-right:6px;user-select:none}
 .term-body code{font:inherit;color:inherit}
 @media(max-width:560px){.steps>li{grid-template-columns:40px minmax(0,1fr);gap:2px 12px;padding:20px 0 24px}.steps h3{font-size:19px}.controls{padding:0 16px}}
+.btn.done,.btn.go.done{border-color:#3c4a34;color:var(--ok)}.btn.go.done{background:none}
 </style>
 </head>
 <body id="top">
@@ -409,7 +410,8 @@ document.querySelectorAll("[data-copy]").forEach(function (btn) {
     var text = el.textContent.trim();
     var done = function (ok) {
       btn.textContent = ok ? "Copied" : "Select + copy";
-      window.setTimeout(function () { btn.textContent = label; }, 1800);
+      btn.classList.toggle("done", !!ok);
+      window.setTimeout(function () { btn.textContent = label; btn.classList.remove("done"); }, 1800);
     };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
