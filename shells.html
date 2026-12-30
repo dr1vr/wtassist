@@ -98,14 +98,15 @@ fieldset{border:0;margin:0;padding:0;display:flex;min-width:0}
 .cls label:has(:checked){z-index:1;border-color:var(--lime);color:var(--lime);background:#182008;box-shadow:inset 0 -3px var(--lime)}
 .cls label:has(:focus-visible){z-index:2;outline:2px solid var(--amber);outline-offset:3px}
 @media(max-width:1080px){.bar{grid-template-columns:minmax(0,1fr)}.bar .find{max-width:460px}}
-@media(max-width:640px){.cls{flex-wrap:wrap}.cls label{flex:1 1 auto;padding:0 6px;font-size:12.5px;gap:4px}.cls small{display:none}}
+@media(max-width:640px){.cls{flex-wrap:wrap}.cls label{flex:1 1 auto;padding:0 4px;font-size:12px;gap:3px}.cls small{display:none}}
 
 /* table */
 .tb{border:1px solid var(--line);background:var(--panel)}
-.scroll{overflow-x:auto;overscroll-behavior-x:contain}
-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;table-layout:fixed;min-width:1120px}
-.c1{width:14%}.c2{width:9%}.c3{width:7.5%}.c4{width:7.5%}.c5{width:10%}
-thead th{position:sticky;top:53px;z-index:2;padding:0;background:#171a16;border-bottom:1px solid var(--edge);vertical-align:bottom}
+.scroll{overscroll-behavior-x:contain}
+@media(max-width:1299px) and (min-width:761px){.scroll{overflow-x:auto}thead th{--thtop:0px}}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;table-layout:fixed;min-width:1240px}
+.c1{width:13.5%}.c2{width:9%}.c3{width:7.5%}.c4{width:7.5%}.c5{width:9.5%}
+thead th{position:sticky;top:var(--thtop,53px);z-index:2;padding:0;background:#171a16;border-bottom:1px solid var(--edge);vertical-align:bottom}
 thead button{display:flex;align-items:center;justify-content:flex-end;gap:6px;width:100%;min-height:48px;padding:6px 10px;border:0;background:none;color:var(--dim);font:700 13px/1.2 var(--mono);cursor:pointer;text-align:right}
 thead th:nth-child(-n+2) button{justify-content:flex-start;text-align:left}
 thead button:hover{color:var(--ink)}
@@ -123,9 +124,9 @@ tbody th button{display:flex;align-items:center;gap:8px;width:100%;min-height:42
 tbody th button:focus-visible{outline-offset:-3px}
 tbody td.k{color:var(--dim);font-size:13px}
 tbody td.num{color:var(--dim)}
-tbody td.v .ft{color:var(--ink)}
+tbody td.v .tm{color:var(--ink)}
 tbody td.v .sep{color:var(--dim)}
-tbody td.v .dr{color:var(--amber)}
+tbody td.v .dp{color:var(--amber)}
 tbody tr[data-kind=SAM] td.k{color:var(--amber)}
 tbody tr:hover{background:#1a1f17}
 tbody tr:hover th button{color:var(--lime)}
@@ -155,7 +156,7 @@ tbody th button{min-height:44px;padding:7px 10px 1px;font-size:16px}
 tbody td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:600;line-height:1.6;color:var(--dim);letter-spacing:.02em;white-space:nowrap}
 tbody td.v{margin-top:5px}
 tbody td.v .sep{display:none}
-tbody td.v .ft,tbody td.v .dr{display:block;font-size:13px;line-height:1.55}
+tbody td.v .tm,tbody td.v .dp{display:block;font-size:13px;line-height:1.55}
 tbody tr.on th{box-shadow:inset 3px 0 var(--lime)}
 }
 
@@ -356,7 +357,7 @@ function show(){
  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
  const L=SHELLS.filter(r=>(!cat||r.cat===cat)&&q.every(w=>r.hay.includes(w)));
  if(key)L.sort((a,b)=>{const p=val(a),o=val(b);return (typeof p==='string'?p.localeCompare(o):p-o)*dir||a.i-b.i;});
- $('bd').innerHTML=L.map(r=>`<tr data-kind="${r.k}" class="${r.n===sel?'on':''}"><th scope="row"><button type="button" data-n="${r.n}" aria-pressed="${r.n===sel}">${r.n}</button></th><td class="k" data-l="Type">${r.k}</td><td class="num" data-l="Calibre">${r.cal} mm</td><td class="num" data-l="Mass">${r.m.toFixed(2)} kg</td><td class="num" data-l="Muzzle vel.">${int(r.v)} m/s</td>${r.x.map((c,i)=>`<td class="v" data-l="${H[5+i][1]}"><span class="ft">${c.t.toFixed(2)} s</span><span class="sep"> / </span><span class="dr">${c.drop.toFixed(2)} m</span></td>`).join('')}</tr>`).join('');
+ $('bd').innerHTML=L.map(r=>`<tr data-kind="${r.k}" class="${r.n===sel?'on':''}"><th scope="row"><button type="button" data-n="${r.n}" aria-pressed="${r.n===sel}">${r.n}</button></th><td class="k" data-l="Type">${r.k}</td><td class="num" data-l="Calibre">${r.cal} mm</td><td class="num" data-l="Mass">${r.m.toFixed(2)} kg</td><td class="num" data-l="Muzzle vel.">${int(r.v)} m/s</td>${r.x.map((c,i)=>`<td class="v" data-l="${H[5+i][1]}"><span class="tm">${c.t.toFixed(2)} s</span><span class="sep"> / </span><span class="dp">${c.drop.toFixed(2)} m</span></td>`).join('')}</tr>`).join('');
  for(const h of $('hd').children){if(h.dataset.k===key)h.setAttribute('aria-sort',dir>0?'ascending':'descending');else h.removeAttribute('aria-sort');}
  $('none').hidden=!!L.length;$('clr').hidden=!$('q').value;
  $('cnt').textContent=`${L.length} of ${SHELLS.length} shells`;

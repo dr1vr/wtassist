@@ -214,11 +214,12 @@ form{padding:18px 20px 20px;border-right:1px solid var(--line);display:flex;flex
 </section>
 <style>
 .sec{padding-block:clamp(40px,5.5vw,64px) 0}
-.sec-h{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;margin-bottom:18px}
+.sec-h{display:block;margin-bottom:18px}
+.sec-h h2{margin-bottom:8px}
 .kick{flex-basis:100%;font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
 .sec-h h2,.faq h2,.cta-band h2{font:800 clamp(36px,4.6vw,56px)/.95 var(--disp);text-transform:uppercase;color:#fff}
 .sec-h p{color:var(--dim);max-width:74ch;font-size:14px}
-.sec-h .kick{flex-basis:100%;color:var(--g);font-size:12px}
+.sec-h .kick{color:var(--g);font-size:12px;margin-bottom:8px}
 .how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0}
 .how>div{border:1px solid var(--line);border-top:2px solid var(--g);background:var(--p);padding:15px 16px 18px}
 .how>div:nth-child(even){border-top-color:var(--a)}
@@ -461,7 +462,7 @@ function draw(){
   for(const v of tx){const x=X(v);o+=el('line',{x1:x,x2:x,y1:T,y2:H-B,stroke:'#20241d'})+el('text',{x,y:H-B+18,'text-anchor':v?'middle':'start'},num(v,txn))}
   o+=el('text',{x:W-Rp,y:H-4,'text-anchor':'end'},'Distance, m')+el('text',{x:L,y:13},'Drop, m');
   o+=el('line',{x1:X(0),x2:W-Rp,y1:y0,y2:y0,stroke:'#8b9585','stroke-width':1.5,'stroke-dasharray':'6 6'});
-  o+=el('text',{x:X(s.R*.34),y:y0-7,'text-anchor':'middle'},'line of sight');
+  o+=el('text',{x:X(s.R*(sm?.64:.34)),y:y0-7,'text-anchor':'middle'},'line of sight');
   const upto=pts.filter(p=>p[0]<s.R).concat([[s.R,d]]);
   o+='<g clip-path="url(#cp)">'
     +el('path',{d:path(upto)+'L'+xR.toFixed(1)+' '+y0.toFixed(1)+'L'+X(0).toFixed(1)+' '+y0.toFixed(1)+'Z',fill:'#f4b41a','fill-opacity':.12})
@@ -475,12 +476,12 @@ function draw(){
   else o+=el('text',{x:xR+dropW+10>W-Rp?W-Rp:xR+8,y:y1+20,'text-anchor':xR+dropW+10>W-Rp?'end':'start',style:amberStyle},dropText);
   /* target travel arrow and lead point */
   const avail=W-Rp-xR;let leadX=null;
-  if(ld>=0.005&&!sam&&avail>34){const len=Math.min(avail-4,Math.max(24,ld/s.R*pw));leadX=xR+len;
+  if(ld>=0.005&&!sam&&avail>22){const len=Math.min(avail-2,Math.max(20,ld/s.R*pw));leadX=xR+len;
     o+=el('line',{x1:xR+8,x2:leadX-2,y1:y1+0.01,y2:y1+0.01,stroke:'#f4b41a','stroke-width':2,'marker-end':'url(#ah)'});
     o+=el('rect',{x:leadX-4.5,y:y1-4.5,width:9,height:9,fill:'#131513',stroke:'#f4b41a','stroke-width':2,transform:`rotate(45 ${leadX.toFixed(1)} ${y1.toFixed(1)})`});
   }
   const note=sam?'Guided: aim at the target':ld>=0.005?'Lead '+fmtLead(ld)+' ahead':(s.ang===0?'Head-on: no lead':s.ang>=180?'Tail-chase: no lead':s.vt===0?'Target still: no lead':'No lead needed');
-  const noteW=note.length*7.9+8,noteY=Math.min(y1+20,H-B-6);
+  const noteW=note.length*7.9+8,noteY=Math.min(y1+23,H-B-5);
   o+=el('text',{x:xR+8+noteW>W-Rp?W-Rp:xR+8,y:noteY,'text-anchor':xR+8+noteW>W-Rp?'end':'start',style:amberStyle},note);
   if(cur!==null){const c=Math.min(cur,end),cx=X(c),cy=Y(dropAt(s.v0,c));
     o+=el('line',{x1:cx,x2:cx,y1:T,y2:H-B,stroke:'#dce1d5','stroke-opacity':.45})+el('circle',{cx,cy,r:5,fill:'#dce1d5',stroke:'#131513','stroke-width':2})}
