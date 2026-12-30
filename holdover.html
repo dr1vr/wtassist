@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Holdover calculator: tank gunnery, range trainer, map study | WT Assist</title>
-<meta name="description" content="Tank gunnery calculator for War Thunder: range, shell drop, flight time and lead — the maths behind the WT Assist cheat. Plus a mil-scale range trainer and map study, free in your browser.">
+<title>Holdover calculator: tank gunnery and map study | WT Assist</title>
+<meta name="description" content="Tank gunnery calculator for War Thunder: range, shell drop, flight time and lead — the maths behind the WT Assist cheat. Plus a map study view, free in your browser.">
 <link rel="canonical" href="https://wtassist.net/holdover.html">
 <meta property="og:title" content="WT Assist — Holdover: know the drop before you fire">
-<meta property="og:description" content="Shell drop, flight time and lead, a mil-scale range trainer and map study — the gunnery maths behind the WT Assist cheat for War Thunder ground battles on macOS.">
+<meta property="og:description" content="Shell drop, flight time and lead and a map study view — the gunnery maths behind the WT Assist cheat for War Thunder ground battles on macOS.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wtassist.net/holdover.html">
 <meta property="og:image" content="https://wtassist.net/assets/og_holdover.jpg">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="WT Assist — Holdover calculator: shell drop, flight time and lead">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WT Assist — Holdover: know the drop before you fire">
-<meta name="twitter:description" content="Shell drop, flight time and lead, a mil-scale range trainer and map study — the gunnery maths behind the WT Assist cheat for War Thunder ground battles on macOS.">
+<meta name="twitter:description" content="Shell drop, flight time and lead and a map study view — the gunnery maths behind the WT Assist cheat for War Thunder ground battles on macOS.">
 <meta name="twitter:image" content="https://wtassist.net/assets/og_holdover.jpg">
 <meta name="theme-color" content="#151514">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -94,7 +94,7 @@ tbody tr:last-child td{border-bottom:0}
 td:first-child,td:nth-child(2){color:var(--ink)}
 td:nth-child(2){font-weight:600}
 
-/* trainer + map split plates */
+/* map split plates */
 .split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);overflow:hidden}
 .split>.vizcol{min-width:0}
 .split>.side{border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px}
@@ -206,7 +206,7 @@ details p{padding:0 40px 22px 0;color:var(--dim);font-size:15px;max-width:66ch}
   <p class="kick">Calculator</p>
   <h1>Know the drop before you fire.</h1>
   <p class="lede">A gunnery bench for tank crews: work out holdover, flight time and lead, train your eye on a mil scale, and study sight lines before the match. It runs in your browser and never touches the game. The same shell-drop and lead maths sits behind the WT Assist cheat overlay and its RAGE fire control.</p>
-  <div class="acts"><a class="btn go" href="#calc">Open the calculator</a><a class="btn" href="#range">Range trainer</a><a class="btn" href="#map">Map study</a></div>
+  <div class="acts"><a class="btn go" href="#calc">Open the calculator</a><a class="btn" href="#map">Map study</a></div>
 </div></section>
 
 <section id="calc" class="sec"><div class="w">
@@ -245,22 +245,6 @@ details p{padding:0 40px 22px 0;color:var(--dim);font-size:15px;max-width:66ch}
   <div class="card" id="rc">
     <div><h3>Range card</h3><p>The same shell at every distance. Print it and keep it beside the keyboard. Lead assumes the target is crossing at the speed set in the Tank tab.</p><button class="btn sm" onclick="print()">Print the card</button></div>
     <div class="scroll"><table><thead><tr><th>Range</th><th>Hold, mils</th><th>Drop</th><th>Flight</th><th>Lead</th></tr></thead><tbody id="tb"></tbody></table></div>
-  </div>
-</div></section>
-
-<section id="range" class="sec"><div class="w">
-  <div class="intro"><h2>Judge the distance yourself.</h2><p>The target is 7 m long. Read its length on the scale, then multiply 7 by 1,000 and divide by the mils you read. Set that range and fire.</p></div>
-  <div class="panel split">
-    <div class="vizcol">
-      <div class="cap"><span>Fig. 2: Sight picture</span><span>1 tick = 1 mil</span></div>
-      <canvas id="sc" role="img" aria-label="Gun sight with a mil scale and a tank side-on"></canvas>
-    </div>
-    <div class="side">
-      <div class="say" id="say" role="status"></div>
-      <label>Your range <output id="go" for="g"></output><input type="range" id="g" min="300" max="2500" step="25" value="1000"></label>
-      <div class="row"><button class="btn go" id="fire">Fire</button><button class="btn" id="next">New target</button></div>
-      <div class="tally" id="ta"></div>
-    </div>
   </div>
 </div></section>
 
@@ -306,14 +290,13 @@ details p{padding:0 40px 22px 0;color:var(--dim);font-size:15px;max-width:66ch}
   <div class="intro"><h2>More from WT Assist.</h2><p>Reference tables and the guide to the cheat overlay, for when the calculation is done and the match is about to start.</p></div>
   <div class="links">
     <a class="panel" href="shells.html"><span class="tag">Reference</span><h3>Shell ballistics table</h3><p>Drop, flight time and lead for common War Thunder rounds side by side, so you can compare APFSDS, HEAT-FS and HE before you load.</p><span class="go">Open shells →</span></a>
-    <a class="panel" href="arcade.html"><span class="tag">Game</span><h3>Rangefinder</h3><p>A timed range-finding game: read the mil scale, set the distance and fire before the clock runs out.</p><span class="go">Open rangefinder →</span></a>
     <a class="panel" href="guide.html"><span class="tag">Guide</span><h3>WT Assist field guide</h3><p>How the cheat overlay works: ESP boxes, reload timers, shell drop and lead, line of sight and RAGE fire control.</p><span class="go">Open guide →</span></a>
   </div>
 </div></section>
 
 </main>
 
-<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — the external cheat overlay for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, aimbot fire control. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="config.html">Config</a> · <a href="shells.html">Shells</a> · <a href="arcade.html">Rangefinder</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
+<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — the external cheat overlay for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, aimbot fire control. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="config.html">Config</a> · <a href="shells.html">Shells</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
 
 <script>
 const $=i=>document.getElementById(i),G=9.81,f=(n,d=1)=>n.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -333,21 +316,6 @@ $('plot').setAttribute('viewBox',`0 0 ${W} ${H}`);$('plot').style.height=H+'px';
 $('plot').innerHTML=g+`<path d="M${L} ${B}L${e}Z" fill="#e0713f" opacity=".08"/><path d="M0 ${B}H${W}" stroke="#a8a397"/><path d="M${L} ${B}L${X} ${T}" stroke="#a8a397" stroke-dasharray="6 6"/><path d="M${L} ${B}L${e}" fill="none" stroke="#e0713f" stroke-width="3"/><path d="M${X} ${T}V${B}M${X-6} ${T}h12M${X-6} ${B}h12" stroke="#e9e4d8"/><circle cx="${X}" cy="${B}" r="5" fill="#e0713f"/><circle cx="${L}" cy="${B}" r="4" fill="#e9e4d8"/>`+el('',X-12,T-16,'Where the barrel points','end')+(sm?el('',X+7,(T+B)/2,f(o.drop)+' m','start','#e9e4d8'):el('',X+14,(T+B)/2,f(o.drop)+' m drop','start','#e9e4d8'))+(sm?'':el('',x(top[0]),y(top[1])+26,'Peak '+f(top[1])+' m','middle','#e0713f'));ground()}
 ['v0','v1','r','s'].forEach(i=>$(i).oninput=()=>{if(i[0]=='v')$('sh').value='';calc()});$('sh').onchange=()=>{const v=$('sh').value;if(v){[$('v0').value,$('v1').value]=v.split(',');calc()}};
 const fit=(c,h)=>{const w=c.clientWidth,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;const q=c.getContext('2d');q.setTransform(d,0,0,d,0,0);return[q,w,h]};
-let T={},n=0,hits=0,err=0;
-function target(){T={R:Math.round(450+Math.random()*1650),off:Math.random()*4-2,f:Math.random()<.5?1:-1,seed:Math.random()*9,shot:null};$('say').innerHTML='<b>Target up</b>How far is it?';$('fire').disabled=false;$('fire').style.opacity=1;scope()}
-function scope(){const c=$('sc');c.style.height=(innerWidth<560?300:470)+'px';const[q,w,h]=fit(c,innerWidth<560?300:470),P=w<560?w/26:w/44,cx=w/2,cy=h*.5;
-let s=q.createLinearGradient(0,0,0,h);s.addColorStop(0,'#22211e');s.addColorStop(.52,'#3d3a33');s.addColorStop(.521,'#3a3730');s.addColorStop(1,'#1c1b18');q.fillStyle=s;q.fillRect(0,0,w,h);
-for(const[b,a,co]of[[.45,20,'#34312b'],[.5,10,'#2c2a25']]){q.fillStyle=co;q.beginPath();q.moveTo(0,h);for(let x=0;x<=w;x+=6)q.lineTo(x,h*b+Math.sin(x/90+T.seed+a)*a*.6+Math.sin(x/37+T.seed*2)*a*.3);q.lineTo(w,h);q.fill()}
-s=q.createLinearGradient(0,h*.52,0,h);s.addColorStop(0,'#3a3730');s.addColorStop(1,'#1c1b18');q.fillStyle=s;q.fillRect(0,h*.54,w,h);
-const m=1000/T.R*P,tx=cx+T.off*P;q.save();q.translate(tx,cy);q.scale(m*T.f,m);q.fillStyle='rgba(0,0,0,.35)';q.fillRect(-3.6,1.12,7.2,.22);q.fillStyle='#121211';
-q.beginPath();[[-3.5,.0],[-3.1,-.25],[2.7,-.25],[3.5,.2],[3.3,.55],[-3.4,.55]].forEach(a=>q.lineTo(...a));q.fill();q.beginPath();[[-1.7,-.25],[-1.5,-1],[-.9,-1.15],[.6,-1.15],[1.3,-.65],[1.2,-.25]].forEach(a=>q.lineTo(...a));q.fill();q.fillRect(-.7,-1.35,.7,.25);q.fillRect(1.1,-.75,2.3,.15);
-q.fillStyle='#0b0b0a';q.beginPath();[[-3.4,.4],[3.4,.4],[3.1,.95],[2.6,1.2],[-2.7,1.2],[-3.2,.95]].forEach(a=>q.lineTo(...a));q.fill();q.fillStyle='#555148';for(let i=0;i<6;i++){q.beginPath();q.arc(-2.4+i*.95,.82,.3,0,7);q.fill()}q.restore();
-const ry=cy+Math.max(1.5*m,26);q.fillStyle='rgba(21,21,20,.86)';q.fillRect(0,ry-4,w,44);q.strokeStyle='#a8a397';q.fillStyle='#e9e4d8';q.lineWidth=1;q.font='500 12px "Schibsted Grotesk", Arial, sans-serif';q.textAlign='center';q.beginPath();q.moveTo(0,ry);q.lineTo(w,ry);const N=Math.floor(cx/P);for(let i=-N;i<=N;i++){const x=cx+i*P;q.moveTo(x,ry);q.lineTo(x,ry+(i%5?8:16));if(i%5==0&&Math.abs(x-cx)<cx-10)q.fillText(Math.abs(i),x,ry+32)}q.stroke();
-q.strokeStyle='#111110';q.lineWidth=2;q.beginPath();q.moveTo(cx,0);q.lineTo(cx,cy-Math.max(1.9*m,40));q.stroke();
-if(T.shot!=null){const y=Math.max(12,Math.min(h-12,cy-T.shot*m));q.strokeStyle='#e0713f';q.fillStyle='#e0713f';q.lineWidth=2.5;q.beginPath();q.arc(tx,y,11,0,7);q.stroke();q.beginPath();q.arc(tx,y,3.5,0,7);q.fill()}}
-function tally(){$('ta').innerHTML=n?`${hits} of ${n} hit<br>Average range error ${f(err/n,0)} m`:'No shots yet<br>Uses the shell from Fig. 1'}
-$('g').oninput=()=>$('go').textContent=f(+$('g').value,0)+' m';
-$('fire').onclick=()=>{const g=+$('g').value,a=solve(g);if(!a){$('say').innerHTML='<b class="miss">Out of reach</b>This shell cannot fly that far. Pick another in Fig. 1.';return}const y=fly(a.a,T.R).y;T.shot=y;const ok=y>-1.2&&y<1.15;n++;hits+=ok;err+=Math.abs(g-T.R);$('say').innerHTML=`<b class="${ok?'hit':'miss'}">${ok?'Hit':y>0?'Over':'Short'}</b>The target was at ${f(T.R,0)} m, or ${f(7000/T.R)} mils long. You set ${f(g,0)} m.`;$('fire').disabled=true;$('fire').style.opacity=.4;tally();scope()};$('next').onclick=target;
 let hills,img=null,A=[.17,.7],Bp=[.8,.3],WM=2000,base;
 function terrain(){for(let i=0;i<400;i++){roll();const z=t=>ht(A[0]+(Bp[0]-A[0])*t,A[1]+(Bp[1]-A[1])*t),a=z(0)+2.2,b=z(1)+1.3;let k=0;for(let t=.01;t<1&&!k;t+=.01)if(z(t)>a+(b-a)*t)k=t;if(k>.3&&k<.7)break}}
 function roll(){hills=Array.from({length:13},()=>[Math.random(),Math.random(),.07+Math.random()*.15,Math.random()*62-14])}
@@ -406,7 +374,7 @@ show(ft,fl,fa,h);$('ex2').textContent=W<560?'Schematic':'Top-down, schematic';dr
 function mode(m,focus){airMode=m==='air';[['tab-tank','pane-tank'],['tab-air','pane-air']].forEach(([t,p])=>{const on=(t==='tab-air')===airMode;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on;if(focus&&on)$(t).focus()});$('ex').textContent=airMode?'Fig. 1: Air target lead':'Fig. 1: Shell path';if(airMode){$('ex2').textContent='Top-down, schematic';airCalc()}else calc()}
 ['tab-tank','tab-air'].forEach(id=>{$(id).onclick=()=>mode($(id).getAttribute('aria-controls')==='pane-air'?'air':'tank');$(id).onkeydown=e=>{const i=id==='tab-air'?1:0;let j=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=1-i;if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=1-i;if(e.key==='Home')j=0;if(e.key==='End')j=1;if(j!=null){e.preventDefault();mode(j?'air':'tank',true)}}});
 ['av0','av1','aR','as','aa'].forEach(i=>$(i).oninput=()=>{if(i[0]==='a'&&i[1]==='v')$('ash').value='';airCalc()});$('ash').onchange=()=>{const v=$('ash').value;if(v){[$('av0').value,$('av1').value]=v.split(',');airCalc()}};
-const all=()=>{drawMap();calc();scope();airCalc()};terrain();$('g').oninput();tally();target();all();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(all,80)});document.fonts.ready.then(all);
+const all=()=>{drawMap();calc();airCalc()};terrain();all();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(all,80)});document.fonts.ready.then(all);
 </script>
 <script>
 {const m=document.getElementById('menu'),n=document.getElementById('nav'),set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};m.addEventListener('click',()=>set(!n.classList.contains('open')));n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
