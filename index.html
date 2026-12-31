@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WT Assist — ESP and aimbot cheat for War Thunder on macOS</title>
 <meta name="description" content="WT Assist is an external, read-only cheat for War Thunder ground battles on macOS: ESP boxes and reload timers on every enemy, shell drop and lead for the loaded round, terrain line of sight and the RAGE aimbot.">
 <meta property="og:title" content="WT Assist — the external cheat for War Thunder on macOS">
@@ -11,329 +11,728 @@
 <meta property="og:url" content="https://wtassist.net/">
 <meta property="og:image" content="https://wtassist.net/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#151514">
+<meta name="twitter:title" content="WT Assist — the external cheat for War Thunder on macOS">
+<meta name="twitter:description" content="External, read-only cheat for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop, lead marks, line of sight and RAGE aimbot fire control.">
+<meta name="twitter:image" content="https://wtassist.net/assets/og.jpg">
+<meta name="theme-color" content="#a9cbbf">
 <link rel="canonical" href="https://wtassist.net/">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
 <link rel="stylesheet" href="support.css">
 <link rel="stylesheet" href="support_rs.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"WT Assist","operatingSystem":"macOS 14+, Apple Silicon","applicationCategory":"GameApplication","description":"WT Assist is an external, read-only cheat for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, line of sight and RAGE aimbot fire control.","offers":[{"@type":"Offer","name":"Monthly","price":"19.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-monthly"},{"@type":"Offer","name":"Yearly","price":"89.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-yearly"},{"@type":"Offer","name":"Lifetime","price":"179.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-lifetime"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work in multiplayer battles?","acceptedAnswer":{"@type":"Answer","text":"Yes. WT Assist is external and read-only: it reads the game from outside, with no injection, hooks or writes. No cheat can promise zero ban risk, so treat it as low risk rather than none."}},{"@type":"Question","name":"Do I need to be online?","acceptedAnswer":{"@type":"Answer","text":"Only for the licence check when the launcher starts and to download the current build. After that the overlay runs locally."}},{"@type":"Question","name":"Will it slow the game down?","acceptedAnswer":{"@type":"Answer","text":"The overlay runs in its own window at 37–40 Hz, about 10 ms of work per frame, and reads the game from outside."}},{"@type":"Question","name":"What happens when War Thunder updates?","acceptedAnswer":{"@type":"Answer","text":"The status line and the status page show the tested game build. When an update needs a new overlay build it is posted under Release in the forum and delivered by the launcher."}},{"@type":"Question","name":"Can I move it to another Mac?","acceptedAnswer":{"@type":"Answer","text":"One key binds to one Mac. A free device reset is available in Support & Bug Reports on the forum."}}]}]}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#151514;--up:#1c1c1a;--ink:#e9e4d8;--dim:#a8a397;--line:#34332f;--ember:#e0713f}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-.w{width:min(1240px,100% - clamp(32px,8vw,112px));margin-inline:auto}
-section{padding-block:clamp(56px,8vw,112px);border-top:1px solid var(--line)}
-h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
-h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:18px;font-weight:600;line-height:1.3}
-p{text-wrap:pretty}a{color:inherit}.dim,small{color:var(--dim)}small{font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid #5b5850;border-radius:3px;background:none;color:var(--ink);font:600 16px/1 "Schibsted Grotesk",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
-.btn:hover{border-color:var(--ink)}.btn.go{background:var(--ember);border-color:var(--ember);color:#17120f}.btn.go:hover{background:#ee8352}
-:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{
+  --enamel:#a9cbbf;      /* turret interior paint */
+  --enamel-deep:#86b0a2;
+  --ink:#0e1f1c;
+  --ink-2:#1b3630;
+  --bone:#f1f6f0;
+  --tracer:#d62b0a;
+  --display:"Anybody",Impact,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --data:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --pad:clamp(18px,3.4vw,56px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--enamel);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-stretch:130%;font-weight:800;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,4.9vw,76px)}
+section{padding:clamp(72px,9vw,144px) var(--pad);scroll-margin-top:0}
+:focus-visible{outline:3px solid var(--tracer);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--enamel)}
+canvas{display:block;width:100%}
 
-/* Gumroad overlay buttons keep the site look */
-a.gumroad-button{display:inline-flex !important;align-items:center !important;justify-content:center !important;min-height:48px !important;padding:0 24px !important;border:1px solid #5b5850 !important;border-radius:3px !important;background:transparent !important;background-image:none !important;color:var(--ink) !important;font:600 16px/1 "Schibsted Grotesk",Arial,sans-serif !important;text-transform:none !important;letter-spacing:0 !important;text-shadow:none !important;box-shadow:none !important}
-a.gumroad-button:hover{border-color:var(--ink) !important}
-a.gumroad-button.go{background:var(--ember) !important;border-color:var(--ember) !important;color:#17120f !important}
-a.gumroad-button.go:hover{background:#ee8352 !important}
-a.gumroad-button .logo-full{display:none !important}
+.btn{display:inline-block;background:var(--tracer);color:#fff;font:600 17px/1 var(--body);text-decoration:none;padding:17px 24px;border:0;border-radius:4px;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink)}
+.btn.alt{background:var(--ink);color:var(--bone)}
+.btn.alt:hover{background:var(--tracer)}
+
+/* nav */
+.nav{display:flex;align-items:center;gap:clamp(15px,2.1vw,30px);padding:18px var(--pad);position:relative;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font:800 19px/1 var(--display);font-stretch:130%;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:34px;height:26px}
+.nav a.link{text-decoration:none;font-weight:500;padding:8px 0;border-bottom:2px solid transparent}
+.nav a.link:hover{border-color:var(--ink)}
+.nav .btn{padding:12px 17px;font-size:16px;white-space:nowrap}
+
+/* hero */
+.hero{padding:clamp(10px,1.6vw,26px) var(--pad) clamp(28px,3vw,48px)}
+.hero-top{display:grid;grid-template-columns:max-content minmax(270px,1fr);gap:clamp(28px,4vw,72px);align-items:end;margin-bottom:clamp(20px,2.4vw,36px)}
+h1{font-size:clamp(42px,6.3vw,112px);line-height:.9;font-weight:900}
+.hero-copy{max-width:430px}
+.hero-copy p{margin-bottom:18px;font-size:18px;line-height:1.45}
+.hero-copy .hero-note{margin:16px 0 0;font-size:14px;line-height:1.5;color:#1b3630d9}
+.hero-note a{font-weight:600;text-underline-offset:3px}
+.slot{background:var(--ink);border-radius:30px;padding:13px 13px 0;color:var(--bone)}
+.slot canvas{height:clamp(400px,calc(100svh - 390px),680px);border-radius:19px;cursor:crosshair;touch-action:pan-y}
+.readout{display:flex;align-items:center;flex-wrap:wrap;gap:6px clamp(18px,3vw,46px);padding:13px 14px 15px;font:500 21px/1.2 var(--data)}
+.readout b{font-weight:700;font-variant-numeric:tabular-nums}
+.readout span{white-space:nowrap}
+.readout .hint{margin-left:auto;font:400 15px/1.3 var(--body);color:#b9d2c9;white-space:normal}
+.readout button{background:none;border:1px solid #58786f;border-radius:4px;color:inherit;font:500 15px/1 var(--body);padding:10px 14px;min-width:78px;cursor:pointer}
+.readout button:hover{background:var(--bone);color:var(--ink)}
+
+/* tag */
+.tag-sec{background:var(--ink);color:var(--bone)}
+.tag-sec h2{max-width:14ch}
+.tag{display:grid;grid-template-columns:1fr 1.75fr 1.25fr;margin-top:clamp(40px,5vw,80px)}
+.cell{background:var(--bone);color:var(--ink);height:clamp(120px,16vw,250px);display:flex;align-items:center;gap:.16em;padding:0 clamp(16px,2.2vw,38px);font:700 clamp(50px,8.2vw,136px)/1 var(--data);white-space:nowrap;overflow:hidden}
+.fact:first-child .cell{border-radius:14px 0 0 14px;transition:background .15s,color .15s}
+.fact:last-child .cell{border-radius:0 14px 14px 0}
+.fact+.fact .cell{border-left:2px solid var(--enamel-deep)}
+.cell.loaded{background:var(--tracer);color:#fff}
+.ring{--p:0;width:.62em;height:.62em;flex:none;border-radius:50%;background:conic-gradient(currentColor calc(var(--p)*1%),#0e1f1c2e 0);-webkit-mask:radial-gradient(circle,transparent 48%,#000 50%);mask:radial-gradient(circle,transparent 48%,#000 50%)}
+#bigT{font-variant-numeric:tabular-nums}
+.fact div:last-child{padding:26px clamp(16px,2.2vw,38px) 0;max-width:430px}
+.fact h3{font-size:23px;margin-bottom:10px}
+.fact p{color:#c4d8d0}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,104px);align-items:center}
+.calc>div>p{max-width:46ch;margin:22px 0 34px;font-size:18px}
+.sl{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin-bottom:20px}
+.sl label{font-weight:600}
+.sl output{font:700 28px/1 var(--data);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--tracer);cursor:pointer}
+.view{background:var(--ink);color:var(--bone);border-radius:30px;padding:clamp(18px,2.4vw,34px)}
+.view svg{display:block;width:100%;max-height:520px}
+.answer{font:800 clamp(23px,2.5vw,37px)/1.12 var(--display);font-stretch:120%;letter-spacing:-.02em;margin:20px 0 14px;font-variant-numeric:tabular-nums}
+.nums{display:flex;flex-wrap:wrap;gap:4px 28px;font:500 22px/1.3 var(--data);color:#c4d8d0}
+.nums b{color:var(--bone);font-weight:700}
+
+/* screenshots */
+.shots{background:var(--enamel-deep)}
+.shots-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin-top:clamp(36px,4.5vw,72px)}
+figure{display:flex;flex-direction:column}
+figcaption{padding-top:14px;max-width:52ch}
+figcaption b{font-weight:700}
+.win{background:var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 26px 50px -22px #0e1f1c99;flex:1;display:flex;flex-direction:column}
+.bar{display:flex;gap:8px;padding:12px 14px}
+.bar i{width:12px;height:12px;border-radius:50%;background:#4b6a62}
+.win canvas{height:clamp(300px,34vw,540px);flex:1}
+.win img{display:block;width:100%;height:auto;flex:1;object-fit:cover;background:#0b1815}
+.s1,.s4{grid-column:span 7}
+.s2,.s3{grid-column:span 5}
+.prefs-wrap{grid-column:1/-1}
+.win figcaption{padding:15px clamp(18px,2.4vw,32px) 22px;max-width:none;color:var(--bone)}
+.win .more{color:var(--bone)}
+.win .prefs .more{color:var(--ink)}
+.prefs{background:var(--bone);flex:1;padding:26px clamp(18px,2.4vw,32px) 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(22px,3.4vw,52px);align-content:start}
+.prefs-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:10px}
+.prefs strong{font:800 23px/1.1 var(--display);font-stretch:120%}
+.more{font-weight:600;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--tracer);transition:color .15s}
+.more:hover{color:var(--tracer)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #0e1f1c24;font-weight:500}
+.tog{width:42px;height:24px;border-radius:12px;background:var(--ink);position:relative}
+.tog::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;right:3px}
+.tog.off{background:#9fb3ac}.tog.off::after{right:auto;left:3px}
+.key{font:600 18px/1 var(--data);background:#0e1f1c17;border-radius:4px;padding:6px 9px}
+
+/* pricing */
+.pricing{background:var(--bone)}
+.pricing h2{max-width:15ch}
+.pricing>.intro{margin-top:20px;max-width:50ch;font-size:18px}
+.plans{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:stretch;margin-top:clamp(40px,5vw,76px)}
+.plan{padding:clamp(24px,2.6vw,42px);display:flex;flex-direction:column;border:2px solid var(--ink)}
+.plan:first-child{border-right:0;border-radius:18px 0 0 18px}
+.plan:last-child{border-left:0;border-radius:0 18px 18px 0}
+.plan.main{background:var(--ink);color:var(--bone);margin:-26px 0;border-radius:18px;padding-top:calc(clamp(24px,2.6vw,42px) + 26px);padding-bottom:calc(clamp(24px,2.6vw,42px) + 26px)}
+.plan h3{font-size:25px}
+.price{font:700 clamp(58px,6.6vw,108px)/.9 var(--data);margin:24px 0 8px;white-space:nowrap}
+.plan .sub{min-height:3.1em;font-size:16px;line-height:1.45;color:#1b3630}
+.plan.main .sub{color:#c4d8d0}
+.plan .sub b{font-weight:700;color:var(--ink);background:var(--enamel);border-radius:3px;padding:1px 7px;white-space:nowrap}
+.plan.main .sub b{color:var(--ink);background:var(--enamel)}
+.plan ul{list-style:none;padding:0;margin:20px 0 32px}
+.plan li{padding:10px 0;border-top:1px solid #0e1f1c2b}
+.plan.main li{border-color:#f1f6f02e}
+.plan .btn{margin-top:auto;text-align:center}
+.plan.main .btn:hover{background:var(--bone);color:var(--ink)}
+.note{margin-top:clamp(58px,5vw,88px);max-width:96ch;padding-left:clamp(14px,1.6vw,20px);border-left:4px solid var(--tracer);font-size:16px;line-height:1.55}
+.note a{font-weight:600;text-underline-offset:3px;text-decoration-thickness:1.5px}
+
+/* Gumroad overlay buttons: keep the design's .btn look over the script's injected styles */
+a.gumroad-button{display:inline-block !important;width:auto !important;min-height:0 !important;height:auto !important;margin:auto 0 0 !important;padding:17px 24px !important;border:0 !important;border-radius:4px !important;background:var(--tracer) !important;background-image:none !important;color:#fff !important;font:600 17px/1 var(--body) !important;text-transform:none !important;letter-spacing:0 !important;text-shadow:none !important;box-shadow:none !important;text-decoration:none !important;opacity:1 !important}
+a.gumroad-button:hover{background:var(--ink) !important;color:var(--bone) !important}
+a.gumroad-button.alt{background:var(--ink) !important;color:var(--bone) !important}
+a.gumroad-button.alt:hover{background:var(--tracer) !important;color:#fff !important}
+.plan.main a.gumroad-button:hover{background:var(--bone) !important;color:var(--ink) !important}
+a.gumroad-button.gumroad-button .logo-full,.gumroad-button .logo-full{display:none !important}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,6vw,104px);align-items:start}
+details{border-top:2px solid var(--ink)}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:21px 0;font-weight:600;font-size:20px;line-height:1.3;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:13px;height:13px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding:0 48px 24px 0;max-width:62ch}
+
+/* footer */
+footer{background:var(--tracer);color:#fff;padding:clamp(48px,6vw,88px) var(--pad) 0;overflow:hidden}
+.foot{display:flex;flex-wrap:wrap;gap:24px 44px;align-items:flex-end;justify-content:space-between}
+.foot p{max-width:36ch;font-size:19px;line-height:1.4}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 26px}
+.foot nav a{font-weight:600;text-underline-offset:4px}
+footer :focus-visible{outline-color:#fff}
+.foot small{display:block;margin-top:8px;font-size:14px;opacity:.9}
+
+/* mobile menu (design has no links under 920px) */
+.mmenu{display:none;position:relative}
+.mmenu summary{display:block;padding:11px 14px;border:1.5px solid var(--ink);border-radius:4px;font:600 15px/1 var(--body);cursor:pointer;list-style:none}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary::after{display:none}
+.mmenu[open] summary{background:var(--ink);color:var(--bone)}
+.mmenu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:220px;display:flex;flex-direction:column;padding:8px;background:var(--ink);color:var(--bone);border-radius:12px;box-shadow:0 24px 46px -14px #0e1f1ccc}
+.mmenu nav a{padding:11px 14px;border-radius:6px;font-weight:500;text-decoration:none}
+.mmenu nav a:hover{background:#ffffff1c}
+.word{font:900 11.4vw/.76 var(--display);font-stretch:120%;letter-spacing:-.045em;color:var(--ink);margin:clamp(44px,6vw,90px) 0 -.05em;white-space:nowrap;text-align:center}
+
+@media(max-width:920px){
+  .nav a.link{display:none}
+  .mmenu{display:block}
+  .nav{gap:10px}
+  .nav .btn{padding:11px 14px;font-size:15px}
+  .mmenu summary{padding:11px 14px}
+  .brand{font-size:18px}
+  .hero-top,.calc,.faq{grid-template-columns:minmax(0,1fr)}
+  .prefs{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:clamp(40px,11.4vw,92px)}
+  .slot{border-radius:22px;padding:9px 9px 0}
+  .slot canvas{height:clamp(360px,56svh,520px);border-radius:14px}
+  .readout .hint{margin-left:0;width:100%;order:9}
+  .tag{grid-template-columns:minmax(0,1fr);gap:34px}
+  .cell,.fact:first-child .cell,.fact:last-child .cell{height:116px;font-size:74px;border-radius:12px}
+  .fact+.fact .cell{border-left:0}
+  .fact div:last-child{padding:18px 0 0}
+  .s1,.s2,.s3,.s4,.prefs-wrap{grid-column:1/-1}
+  .plans{grid-template-columns:minmax(0,1fr);gap:16px}
+  .plan,.plan:first-child,.plan:last-child{border:2px solid var(--ink);border-radius:18px}
+  .plan.main{margin:0;padding:clamp(24px,2.6vw,42px)}
+  .note{margin-top:36px}
+}
+@media(max-width:480px){
+  .nav{gap:8px;padding-top:14px;padding-bottom:14px}
+  .brand{font-size:16.5px;gap:8px}
+  .brand svg{width:28px;height:22px}
+  .nav .btn{padding:10px 12px;font-size:14px}
+  .mmenu summary{padding:10px 12px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"WT Assist","operatingSystem":"macOS 14+, Apple Silicon","applicationCategory":"GameApplication","description":"WT Assist is an external, read-only cheat for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, line of sight and RAGE aimbot fire control.","offers":[{"@type":"Offer","name":"Monthly","price":"19.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-monthly"},{"@type":"Offer","name":"Yearly","price":"89.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-yearly"},{"@type":"Offer","name":"Lifetime","price":"179.99","priceCurrency":"USD","url":"https://simcolabs.gumroad.com/l/wt-assist-lifetime"}]},{"@type":"FAQPage","@id":"https://wtassist.net/#faq","mainEntity":[{"@type":"Question","name":"Is it allowed? What about ban risk?","acceptedAnswer":{"@type":"Answer","text":"WT Assist runs in its own click-through window over the game: no injection, no kernel extension, nothing written to the game files. That keeps it external and read-only. No cheat can promise zero ban risk."}},{"@type":"Question","name":"Which Mac do I need?","acceptedAnswer":{"@type":"Answer","text":"Any Apple Silicon Mac, M1 to M4, on macOS 14 or later, with War Thunder through Steam or standalone. The one-time install needs Python 3.10 or newer."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"Yes. A 24-hour trial key is free: ask once a month in Support & Bug Reports on the forum — a free forum account is all it takes. It runs the full overlay in your own battles."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"Pick a plan. Checkout opens right on the page through Gumroad — card, PayPal, Apple Pay or Google Pay. One key covers one Mac, with a free device reset if you change computers."}},{"@type":"Question","name":"What happens when War Thunder updates?","acceptedAnswer":{"@type":"Answer","text":"The status page names the game version the current overlay supports — 1.0.12 covers 2.53.0.47. When a patch breaks it, the launcher updates the overlay. No reinstall, no new key."}},{"@type":"Question","name":"Can I change parts of the HUD?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every field has its own switch: in the Overlay Builder before you launch, or in the INSERT menu in-game. F8 toggles the ESP, and you hold R for RAGE."}}]}]}</script>
 </head>
 <body id="top">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="raven" viewBox="0 0 64 64">
-    <path fill="currentColor" d="M3 33 13 13 30 7 44 16 62 30 41 30 32 37 37 53 25 44 21 60 11 45Z"/>
-    <path fill="currentColor" d="M42 33.5H56L37 40 35.5 38Z"/>
-    <path fill="#151514" d="M29 19 40 22.5 31.5 25.5Z"/>
-    <path fill="none" stroke="#151514" stroke-width="1.6" d="M13 13 20 31 11 45M20 31 25 44M20 31 32 37"/>
-  </symbol>
-  <symbol id="tank" viewBox="0 0 200 80">
-    <path fill="#0d0d0c" d="M14 52H186L176 74 164 79H38L24 74Z"/>
-    <g fill="#2c2b27"><circle cx="42" cy="66" r="9"/><circle cx="65" cy="67" r="9"/><circle cx="88" cy="67" r="9"/><circle cx="111" cy="67" r="9"/><circle cx="134" cy="67" r="9"/><circle cx="157" cy="66" r="9"/></g>
-    <path fill="#3b3932" d="M8 50 22 38H168L192 48 188 57H12Z"/>
-    <path fill="#4a473e" d="M62 38 70 18 80 14H118L134 24 138 38Z"/>
-    <path fill="#4a473e" d="M0 24H70V30H0ZM0 22H9V32H0Z"/>
-    <path fill="#6d685b" d="M80 14H118L134 24 131 25 117 17H80ZM22 38H168L192 48H187L167 41H20Z"/>
-    <path fill="#3b3932" d="M92 8H110V14H92Z"/>
-  </symbol>
-</svg>
-
-<style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .w{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:24px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:.06em;text-decoration:none;min-height:44px}
-.logo svg{width:34px;height:34px}
-nav{display:flex;gap:28px}nav a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--dim);text-decoration:none}
-nav a:hover,nav a[aria-current]{color:var(--ink)}
-#menu{display:none}
-.stat{border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}
-.stat .w{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:11px}
-.stat b{font-weight:500;color:var(--ink)}
-@media(max-width:860px){
- #menu{display:inline-flex;min-height:44px;padding:0 16px;font-size:15px}
- nav{display:none;position:absolute;inset:100% 0 auto;background:var(--bg);border-bottom:1px solid var(--line);padding:8px clamp(16px,4vw,56px) 16px;flex-direction:column;gap:0}
- nav.open{display:flex}nav a{min-height:48px;font-size:17px;border-top:1px solid var(--line)}nav a:first-child{border:0}}
-</style>
-<header class="bar"><div class="w">
-  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a>
-  <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="forum.html">Forum</a><a href="guide.html">Guides</a><a href="holdover.html">Calculators</a><a href="config.html">Config</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="#pricing">Pricing</a></nav>
-</div></header>
-<div class="stat" id="status"><div class="w"><span><a href="status.html" style="text-decoration:none"><b>Overlay 1.0.12</b></a> supports War Thunder 2.53.0.47</span><span>Last checked 30 December 2026</span><span>macOS 14+ Apple Silicon, external read-only</span></div></div>
+<header class="nav">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 34 26" aria-hidden="true"><path fill="currentColor" d="M0 26 9 6C12 1 20-1 25 4l9 8-13 2-7 12z"/><circle cx="19" cy="7.6" r="2.3" fill="#d62b0a"/></svg>
+    WT Assist
+  </a>
+  <a class="link" href="#hud">HUD</a>
+  <a class="link" href="#calculator">Calculator</a>
+  <a class="link" href="#screens">Screenshots</a>
+  <a class="link" href="#pricing">Pricing</a>
+  <a class="link" href="#faq">FAQ</a>
+  <a class="link" href="forum.html">Forum</a>
+  <a class="link" href="guide.html">Guide</a>
+  <a class="btn alt" href="#pricing">Get the app</a>
+  <details class="mmenu">
+    <summary>Menu</summary>
+    <nav aria-label="Menu">
+      <a href="#hud">HUD</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="forum.html">Forum</a>
+      <a href="guide.html">Guide</a>
+      <a href="download.html">Download</a>
+    </nav>
+  </details>
+</header>
 
 <main>
-<style>
-.hero{border:0;padding-block:clamp(40px,6vw,84px)}
-.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
-h1{font-size:clamp(38px,4.7vw,60px)}
-.hero p{margin:22px 0 30px;font-size:18px;color:var(--dim);max-width:44ch}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.shot{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--up)}
-.shot svg{display:block;width:100%;height:auto;aspect-ratio:16/10}
-.shot text{font:500 17px "Schibsted Grotesk",Arial,sans-serif;fill:var(--ink)}
-.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
-.read div{padding:14px 16px;border-left:1px solid var(--line)}.read div:first-child{border:0}
-.read dt{font-size:13px;color:var(--dim)}.read dd{font-size:18px;font-weight:600;white-space:nowrap}
-figcaption{margin-top:12px;font-size:14px;color:var(--dim)}
-.hero .kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);font-weight:600;margin-bottom:16px}
-@media(max-width:940px){.hero .w{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.hero .shot svg{aspect-ratio:4/3}.read div{padding:12px 8px}.read dd{font-size:15px}}
-</style>
-<section class="hero"><div class="w">
-  <div>
-    <p class="kick">War Thunder cheat · ESP + aimbot</p>
-    <h1>Learn the shot before you take it.</h1>
-    <p>WT Assist is the cheat for War Thunder ground battles on Mac: ESP on every enemy, drop and lead for the shell you have loaded, RAGE aimbot on one key. External, read-only, 441 KB. Nothing else on macOS comes close.</p>
-    <div class="acts"><a class="btn go" href="#pricing">Get access</a><a class="btn" href="forum.html">Open forum</a></div>
-  </div>
-  <figure>
-    <div class="shot">
-      <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated overlay: a vehicle marked by a range box, reload timer, lead mark and shell path">
-        <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#23221f"/><stop offset="1" stop-color="#4b453b"/></linearGradient><linearGradient id="gr" x2="0" y2="1"><stop stop-color="#2a2823"/><stop offset="1" stop-color="#131312"/></linearGradient></defs>
-        <path fill="url(#sky)" d="M0 0H640V400H0Z"/>
-        <path fill="#403c34" d="M0 176 70 150 150 168 238 128 330 164 420 138 520 170 640 134V400H0Z"/>
-        <path fill="#322f29" d="M0 208 110 186 230 206 370 182 500 204 640 184V400H0Z"/>
-        <path fill="url(#gr)" d="M0 250C140 232 240 246 350 240S560 226 640 238V400H0Z"/>
-        <path fill="#191815" d="M0 330C120 300 210 338 330 326S560 306 640 330V400H0Z"/>
-        <ellipse cx="376" cy="257" rx="84" ry="6" fill="#0d0d0c"/>
-        <use href="#tank" x="296" y="194" width="160" height="64"/>
-        <path fill="none" stroke="#e9e4d8" stroke-width="1.5" d="M286 200V184H302M450 184H466V200M466 252V268H450M302 268H286V252"/>
-        <text x="286" y="172">1,240 m</text><text x="466" y="172" text-anchor="end">Reload 4.2 s</text>
-        <path stroke="#e9e4d8" stroke-opacity=".3" stroke-width="3" d="M286 280H466"/><path stroke="#e9e4d8" stroke-width="3" d="M286 280H392"/>
-        <path fill="none" stroke="#e0713f" stroke-width="2" stroke-dasharray="7 6" d="M110 400C140 250 180 150 226 224"/>
-        <circle cx="226" cy="226" r="9" fill="none" stroke="#e0713f" stroke-width="2"/><circle cx="226" cy="226" r="2.5" fill="#e0713f"/>
-        <path stroke="#e0713f" stroke-width="1.5" d="M239 226H284"/>
-        <text x="226" y="258" text-anchor="middle">Lead 7.5 m</text>
-      </svg>
-      <dl class="read"><div><dt>Speed</dt><dd>36 km/h</dd></div><div><dt>Flight</dt><dd>0.75 s</dd></div><div><dt>Drop</dt><dd>2.8 m</dd></div><div><dt>Lead</dt><dd>7.5 m</dd></div></dl>
+<div class="hero">
+  <div class="hero-top">
+    <h1>See who’s<br>reloading.</h1>
+    <div class="hero-copy">
+      <p>WT Assist is an external, read-only cheat for War Thunder ground battles on macOS. It puts a name, distance and reload timer on every enemy vehicle, then shows you where to aim.</p>
+      <a class="btn" href="download.html">Download for macOS</a>
+      <p class="hero-note">Overlay 1.0.12 for War Thunder 2.53.0.47 · macOS 14+ · Apple Silicon M1–M4 · read-only, nothing written to game files. <a href="status.html">Status</a></p>
     </div>
-    <figcaption>ESP preview: range, drop and lead are solved from the loaded shell.</figcaption>
-  </figure>
-</div></section>
-
-<style>
-.forum{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(36px,5vw,72px)}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}
-.tabs{display:flex;gap:4px}.tabs button{min-height:44px;padding:0 12px;background:none;border:0;border-bottom:2px solid transparent;color:var(--dim);font:500 15px "Schibsted Grotesk",Arial,sans-serif;cursor:pointer}
-.tabs button:hover{color:var(--ink)}.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--ember)}
-table{width:100%;border-collapse:collapse}th{font-weight:500;font-size:14px;color:var(--dim);text-align:left;padding:10px 12px 10px 0}
-td{border-top:1px solid var(--line);padding:13px 12px 13px 0;vertical-align:baseline;font-size:15px;color:var(--dim)}
-td.t{font-size:16px;font-weight:500;color:var(--ink);width:58%}td.t span{color:var(--dim);font-weight:400;margin-right:8px}td.t .Release{color:var(--ember)}
-.n{text-align:right;padding-right:0}.l{white-space:nowrap}td.n{padding-right:0}
-aside>div{border-top:1px solid var(--line);padding:18px 0 24px}aside h3{font-size:16px;margin-bottom:10px}
-aside{font-size:15px;color:var(--dim)}aside h3,aside b{color:var(--ink)}aside b{font-weight:500}
-aside dl div{display:flex;justify-content:space-between;padding:3px 0}aside dd{color:var(--ink)}
-.shout li+li{margin-top:10px}.shout time{float:right;margin-left:12px;font-size:13px}
-@media(max-width:940px){.forum{grid-template-columns:minmax(0,1fr)}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}aside>div:last-child{grid-column:1/-1}}
-@media(max-width:560px){th.a,td.a,th.l,td.l{display:none}aside{grid-template-columns:minmax(0,1fr)}td.t{width:auto}.tabs button:first-child{padding-left:0}}
-</style>
-<section id="forum"><div class="w forum">
-  <div id="guides">
-    <div class="head"><h2>Latest threads</h2><div class="tabs" id="tabs" role="group" aria-label="Filter threads by tag"><button aria-pressed="true">All</button><button aria-pressed="false">Release</button><button aria-pressed="false">Guide</button><button aria-pressed="false">Help</button></div></div>
-    <table><thead><tr><th>Thread</th><th class="a">Author</th><th class="n">Replies</th><th class="n l">Last post</th></tr></thead><tbody id="rows"></tbody></table>
   </div>
-  <aside aria-label="Community">
-    <div><h3>Online now</h3><p>wtassist (Staff), ren (Mod), kestrel, brick</p></div>
-    <div><h3>Community</h3><dl><div><dt>Members</dt><dd>4</dd></div><div><dt>Threads</dt><dd>24</dd></div><div><dt>Posts</dt><dd>64</dd></div></dl></div>
-    <div class="shout"><h3>Shoutbox</h3><ul><li><time>13:31</time><b>wtassist</b> 1.0.12 is out — faster lobbies, missile cadence fixed.</li><li><time>13:24</time><b>ren</b> LOCK label guide is up in Guides &amp; Tips.</li><li><time>13:02</time><b>kestrel</b> The shells table is handy for HEAT vs APFSDS.</li><li><time>12:40</time><b>brick</b> Anyone tried RAGE in Arcade?</li></ul><p style="margin-top:16px"><small>Counts come from the forum and move as it grows.</small></p></div>
-  </aside>
-</div></section>
-
-<style>
-.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px)}
-.two>div>p{margin-top:18px;color:var(--dim);max-width:38ch}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,56px)}
-.feat li{border-top:1px solid var(--line);padding:20px 0 30px}.feat p{margin-top:8px;color:var(--dim)}
-@media(max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}.feat li{padding-bottom:22px}}
-</style>
-<section id="tools" style="background:var(--up)"><div class="w two">
-  <div><h2>What the cheat does</h2><p>Six systems, each with its own switch in the INSERT menu. Leave everything on, or take only the ones you need.</p><p style="margin-top:12px"><a href="config.html" style="color:var(--ember)">Set every switch in the overlay builder</a> · <a href="wt-assist-review.html" style="color:var(--ember)">Read the WT Assist review</a></p></div>
-  <ul class="feat">
-    <li><h3>ESP boxes (wallhack)</h3><p>A 3D box around every enemy vehicle, with its name, distance and speed — including vehicles not yet spotted in Realistic Battles.</p></li>
-    <li><h3>Reload timers</h3><p>Reload, breech and repair timers on each vehicle, plus spawn protection so you know what is still invulnerable.</p></li>
-    <li><h3>Shell drop</h3><p>Drop and flight time for the loaded shell, from its real muzzle velocity, with a drag-aware model — redrawn when you switch ammunition.</p></li>
-    <li><h3>Lead marks</h3><p>An aim point ahead of moving vehicles, including 3-D lead for aircraft; guided SAMs fly to the crosshair, no lead needed.</p></li>
-    <li><h3>Line of sight</h3><p>SHOT CLEAR or SHOT BLOCKED from 164 map heightfields before you take the shot.</p></li>
-    <li><h3>Aimbot — RAGE</h3><p>Hold one key. RAGE keeps one target, waits for the turret and reload, and fires only when the shot is inside 0.55 m.</p></li>
-  </ul>
-</div></section>
-
-<style>
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
-.shots .shot{background:var(--up)}.shots text{font-size:19px;fill:var(--dim)}.shots b{display:block;font-weight:600;font-size:16px;color:var(--ink)}
-@media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr);gap:36px}}
-</style>
-<section><div class="w">
-  <h2>Inside the ESP</h2>
-  <div class="shots">
-    <figure><div class="shot"><svg viewBox="0 0 400 250" role="img" aria-label="Line plot of shell drop growing with distance, 6.5 metres at 1,000 metres and 28.7 metres at 2,000 metres">
-      <path stroke="#34332f" d="M40 40H370M40 85H370M40 130H370M40 175H370"/><path fill="none" stroke="#5b5850" d="M40 40V200H370"/>
-      <path fill="none" stroke="#e9e4d8" stroke-width="2.5" d="M40 40C105 42 122 46 122 47 160 52 180 62 205 70 240 82 260 98 287 112 320 134 345 155 370 176"/>
-      <g fill="#e0713f"><circle cx="122" cy="47" r="5"/><circle cx="205" cy="70" r="5"/><circle cx="287" cy="112" r="5"/><circle cx="370" cy="176" r="5"/></g>
-      <text x="205" y="104" text-anchor="middle">6.5 m</text><text x="352" y="193" text-anchor="end">28.7 m</text><text x="122" y="226" text-anchor="middle">500</text><text x="205" y="226" text-anchor="middle">1,000</text><text x="370" y="226" text-anchor="end">2,000 m</text></svg></div>
-      <figcaption><b>Drop by distance</b>3BK18M at 905 m/s: 6.5 m at 1,000 m, 28.7 m at 2,000 m (flat-fire drag model).</figcaption></figure>
-    <figure><div class="shot"><svg viewBox="0 0 400 250" role="img" aria-label="Top view of a gun, a crossing target and the aim point ahead of it">
-      <g fill="none" stroke="#34332f"><circle cx="200" cy="215" r="60"/><circle cx="200" cy="215" r="115"/><circle cx="200" cy="215" r="170"/></g>
-      <path stroke="#a8a397" stroke-width="1.5" d="M200 205 290 72"/><path stroke="#e0713f" stroke-width="2" stroke-dasharray="7 6" d="M200 205 160 72"/>
-      <path stroke="#e9e4d8" stroke-width="1.5" d="M272 72H176M186 66 176 72 186 78"/>
-      <path fill="#e9e4d8" d="M274 62H308V82H274Z"/><circle cx="160" cy="72" r="9" fill="none" stroke="#e0713f" stroke-width="2"/>
-      <path fill="#e9e4d8" d="M190 205H210V232H190ZM198 190H202V205H198Z"/>
-      <text x="320" y="78">Target</text><text x="140" y="78" text-anchor="end">Aim here</text><text x="222" y="228">You</text></svg></div>
-      <figcaption><b>Lead plot</b>Top view: lead for a crossing target at 36 km/h, 800 m, 3BM42.</figcaption></figure>
-    <figure><div class="shot"><svg viewBox="0 0 400 250" role="img" aria-label="Shot grouping with seven hits on a target and three misses below and right">
-      <path stroke="#34332f" d="M200 24V226M40 125H360"/><use href="#tank" x="90" y="78" width="220" height="88"/>
-      <g fill="#e9e4d8"><circle cx="188" cy="112" r="5"/><circle cx="204" cy="122" r="5"/><circle cx="214" cy="108" r="5"/><circle cx="178" cy="128" r="5"/><circle cx="226" cy="126" r="5"/><circle cx="198" cy="136" r="5"/><circle cx="240" cy="114" r="5"/></g>
-      <g stroke="#e0713f" stroke-width="2.5"><path d="M262 182 272 192M272 182 262 192M290 172 300 182M300 172 290 182M232 188 242 198M242 188 232 198"/></g>
-      <text x="40" y="44">7 hits</text><text x="360" y="222" text-anchor="end">3 short</text></svg></div>
-      <figcaption><b>Fire gate</b>Ten rounds at one target — RAGE fires only when the shot is inside 0.55 m.</figcaption></figure>
+  <div class="slot dark">
+    <canvas id="sight" tabindex="0" role="img" aria-label="Playable demo of the WT Assist HUD. Four enemy vehicles cross a field, each labelled with reload time, name and distance. Use the arrow keys to aim and Space to fire."></canvas>
+    <div class="readout">
+      <span>Target <b id="rN">PUMA</b></span>
+      <span>Range <b id="rD">460 m</b></span>
+      <span>Flight <b id="rT">0.60 s</b></span>
+      <span>Drop <b id="rP">1.7 m</b></span>
+      <span>Lead <b id="rL">3.6 m</b></span>
+      <span class="hint">Put the chevron on the red diamond and click to fire.</span>
+      <button id="pause" type="button">Pause</button>
+    </div>
   </div>
-</div></section>
+</div>
 
-<style>
-.shots-real{display:grid;gap:32px;margin-top:36px}
-.shots-real figure{margin:0}.shots-real a{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0d0d0c}
-.shots-real img,.shots-real video{display:block;width:100%;height:auto}
-.shots-real video{background:#0d0d0c}
-.shots-real figcaption{margin-top:12px;font-size:15px;color:var(--dim);max-width:84ch}
-.shots-real b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px;font-size:16px}
-.shots-real kbd{font:500 13px/1 ui-monospace,"SF Mono",Menlo,monospace;padding:2px 6px;border:1px solid var(--line);border-radius:2px;color:var(--ink)}
-</style>
-<section id="screens"><div class="w">
-  <h2>The cheat in a real battle</h2>
-  <p class="dim" style="margin-top:14px;max-width:66ch">Screen captures from War Thunder 2.53 with overlay 1.0.12 running in Ground Battles: a 2S38, the HUD exactly as it draws. Red labels carry each enemy's vehicle, range and state; the line at the top left is the overlay's own status — enemies, shell, FOV, line of sight. <a href="war-thunder-cheat-mac.html" style="color:var(--ember)">War Thunder cheats on Mac: what actually works</a>.</p>
-  <div class="shots-real">
-    <figure><video autoplay loop muted playsinline preload="metadata" poster="assets/demo_poster.jpg" width="1280" height="544" aria-label="Ten seconds of gameplay with the WT Assist overlay: a 2S38 driving in third person with enemy labels across the field, then the gunner sight on a target"><source src="assets/demo.mp4" type="video/mp4"><source src="assets/demo.webm" type="video/webm"></video><figcaption><b>Ten seconds in battle — third person, then the gunner sight</b>A 2S38 crossing El Alamein: enemy labels across the field, kill feed and minimap markers, then the target in the scope. <a href="assets/demo.mp4" target="_blank" rel="noopener">Open the clip as MP4</a>.</figcaption></figure>
-    <figure><a href="assets/shot_third.jpg" target="_blank" rel="noopener"><img src="assets/shot_third.jpg" width="1600" height="678" loading="lazy" alt="Third-person view from a 2S38 with red ESP labels on enemy vehicles across the field: Leopard 2 (PzBtl 123) 839m, Lvkv 9040C 776m, Rooikat MTTD 1045m, CRV Block 2 1139m BREECH"></a><figcaption><b>Third person — every enemy across the field</b>Leopard 2 (PzBtl 123) at 839 m with its artillery timer, Lvkv 9040C at 776 m, Rooikat MTTD at 1,045 m, CRV Block 2 at 1,139 m with breech state. Kill feed and minimap markers come with it.</figcaption></figure>
-    <figure><a href="assets/shot_scope.jpg" target="_blank" rel="noopener"><img src="assets/shot_scope.jpg" width="1600" height="678" loading="lazy" alt="Gunner sight on a Leopard 2 (PzBtl 123) at 617 metres with a target box, a yellow lead line, the text LEAD 0.72s DROP 0.9m and the aimbot FOV ring at the crosshair"></a><figcaption><b>Gunner sight — target box, lead line and drop</b>Leopard 2 (PzBtl 123) at 617 m: the box sits on the vehicle, the yellow line is the lead and the solution reads LEAD 0.72 s · DROP 0.9 m. The ring at the crosshair is RAGE's 30 px field of view.</figcaption></figure>
-    <figure><a href="assets/shot_battle.jpg" target="_blank" rel="noopener"><img src="assets/shot_battle.jpg" width="1600" height="678" loading="lazy" alt="Wide gunner sight on a rock ridge with ESP labels: CRV Block 2 1095m BREECH, Leopard 2 (PzBtl 123) 938m and PUMA 683m"></a><figcaption><b>Scope, wide — what sits behind the rock</b>CRV Block 2 at 1,095 m with its breech out, Leopard 2 at 938 m and PUMA at 683 m, each with its own box, while range, ammo and the kill feed stay on screen.</figcaption></figure>
-    <figure><a href="assets/shot_smoke.jpg" target="_blank" rel="noopener"><img src="assets/shot_smoke.jpg" width="1600" height="678" loading="lazy" alt="Gunner sight with explosion smoke beside a rock ridge and red ESP labels on a group of enemy vehicles, with artillery timers"></a><figcaption><b>After the hit — smoke does not hide anything</b>A cluster of enemy vehicles along the ridge line, each still boxed with its vehicle name, range and artillery timer while the smoke is still in the air.</figcaption></figure>
+<section class="tag-sec dark" id="hud">
+  <h2>One label. The whole situation.</h2>
+  <div class="tag">
+    <div class="fact">
+      <div class="cell" id="bigCell" aria-hidden="true"><span class="ring" id="bigR"></span><span id="bigT">6.4</span></div>
+      <div><h3>Reload</h3><p>The ring fills as the gun is loaded. When the label turns red, that vehicle can shoot. Reload, breech and repair timers are read straight from the game, on every enemy in view — spotted or not, in Realistic too.</p></div>
+    </div>
+    <div class="fact">
+      <div class="cell" aria-hidden="true">Leopard 2</div>
+      <div><h3>Name</h3><p>Every enemy in view carries its vehicle name, including the ones nobody on your team has spotted yet. Know what you are facing before you can make out its shape, and decide whether to take the shot or find another angle.</p></div>
+    </div>
+    <div class="fact">
+      <div class="cell" aria-hidden="true">1080 m</div>
+      <div><h3>Distance</h3><p>Range in metres with the target’s speed beside it, updated as you both move. The same figure feeds the drop and lead marks for the loaded shell.</p></div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<style>
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border:1px solid var(--line);border-radius:4px}
-.plans article{display:flex;flex-direction:column;padding:clamp(24px,3vw,40px);border-left:1px solid var(--line)}.plans article:first-child{border:0}
-.price{font-size:clamp(38px,4.4vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1;margin:22px 0 8px}
-.plans ul{margin:24px 0 32px;color:var(--dim)}.plans li{padding:9px 0;border-top:1px solid var(--line)}.plans .btn{margin-top:auto}
-#note{min-height:26px;margin-top:18px;color:var(--dim)}
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:28px;border-top:1px solid var(--line)}
-.trust li{padding:18px 0 0 20px;font-size:15px;color:var(--dim);border-left:1px solid var(--line)}
-.trust li:first-child{border-left:0;padding-left:0}
-.trust b{display:block;color:var(--ink);font-weight:600;font-size:16px;margin-bottom:4px}
-@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.plans article{border-left:0;border-top:1px solid var(--line)}.trust{grid-template-columns:1fr 1fr;gap:0 24px}.trust li:nth-child(3){border-left:0;padding-left:0}}
-@media(max-width:560px){.trust{grid-template-columns:minmax(0,1fr)}.trust li{border-left:0;padding-left:0}}
-</style>
-<section id="pricing" style="background:var(--up)"><div class="w">
-  <h2>Pricing</h2><p class="dim" style="margin-top:14px">Every plan buys the same full cheat. The only difference is how long the key lives. Instant delivery by Gumroad, USD, one key per Mac.</p>
+<section id="calculator">
+  <div class="calc">
+    <div>
+      <h2>The shell falls. The target moves.</h2>
+      <p>WT Assist works out drop and lead together and marks the point to aim at in your sight, for whichever shell is loaded. Try it with your own numbers.</p>
+      <div class="sl"><label for="iD">Range</label><output id="oD" for="iD"></output><input id="iD" type="range" min="300" max="2000" step="10" value="900"></div>
+      <div class="sl"><label for="iS">Target speed</label><output id="oS" for="iS"></output><input id="iS" type="range" min="0" max="60" step="1" value="32"></div>
+      <div class="sl"><label for="iV">Muzzle velocity</label><output id="oV" for="iV"></output><input id="iV" type="range" min="500" max="1400" step="10" value="800"></div>
+      <a class="more" href="holdover.html">Open the full calculator →</a>
+    </div>
+    <div class="view">
+      <svg viewBox="0 0 560 600" role="img" aria-label="Gunner's view of a moving tank with the calculated aim point above and ahead of it">
+        <g id="grid" stroke="#35564d" stroke-width="1"></g>
+        <g id="gT" fill="#a9cbbf">
+          <rect x="-3.4" y="-1" width="6.8" height="1" rx=".45"/>
+          <path d="M-3.5-1-3.2-1.6 2.4-1.65 3.6-1.05zM-1.6-1.6-1.4-2.4.9-2.45 1.7-1.95 1.6-1.6z"/>
+          <rect x="1.4" y="-2.25" width="3.6" height=".17"/>
+        </g>
+        <path id="gL" fill="none" stroke="#f1f6f0" stroke-width="2" stroke-dasharray="5 6"/>
+        <g id="gA" fill="none" stroke="#ff5a36" stroke-width="4"><path d="M0-15 15 0 0 15-15 0z"/><circle r="2.5" fill="#ff5a36" stroke="none"/></g>
+      </svg>
+      <p class="answer" id="ans" aria-live="polite"></p>
+      <div class="nums"><span>Flight <b id="cT"></b></span><span>Drop <b id="cP"></b></span><span>Lead <b id="cL"></b></span><span>Grid 10 mil</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="shots" id="screens">
+  <h2>On your screen</h2>
+  <div class="shots-grid">
+    <figure class="s1">
+      <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shot_third.jpg" width="1600" height="678" alt="War Thunder third-person view with WT Assist ESP labels: vehicle names, distances and reload timers over every enemy tank in view"></div>
+      <figcaption><b>Third person</b> — every enemy across the field.</figcaption>
+    </figure>
+    <figure class="s2">
+      <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shot_scope.jpg" width="1600" height="678" alt="War Thunder gunner sight with the WT Assist target box, lead line and shell drop mark on a Leopard 2" loading="lazy"></div>
+      <figcaption><b>Gunner sight</b> — target box, lead line and drop.</figcaption>
+    </figure>
+    <figure class="s3">
+      <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shot_battle.jpg" width="1600" height="678" alt="Wide gunner sight showing enemy vehicles beside a rock, each boxed and named by WT Assist" loading="lazy"></div>
+      <figcaption><b>Scope, wide</b> — what sits behind the rock.</figcaption>
+    </figure>
+    <figure class="s4">
+      <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shot_smoke.jpg" width="1600" height="678" alt="Smoke billowing after a hit while WT Assist keeps labels and timers on the enemy vehicles behind it" loading="lazy"></div>
+      <figcaption><b>After the hit</b> — smoke hides nothing.</figcaption>
+    </figure>
+    <div class="win prefs-wrap">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="prefs" aria-label="HUD settings panel with switches for each label field">
+        <div class="prefs-head"><strong>HUD settings</strong><a class="more" href="config.html">Build your own config →</a></div>
+        <div class="row">ESP boxes <span class="tog" aria-hidden="true"></span></div>
+        <div class="row">Vehicle name <span class="tog" aria-hidden="true"></span></div>
+        <div class="row">Distance <span class="tog" aria-hidden="true"></span></div>
+        <div class="row">Reload / breech timers <span class="tog" aria-hidden="true"></span></div>
+        <div class="row">Aim rays <span class="tog" aria-hidden="true"></span></div>
+        <div class="row">X-Ray <span class="tog off" aria-hidden="true"></span></div>
+        <div class="row">RAGE field of view <span class="tog" aria-hidden="true"></span></div>
+        <div class="row">Threat levels <span class="tog" aria-hidden="true"></span></div>
+        <div class="row">Minimap markers <span class="tog" aria-hidden="true"></span></div>
+      </div>
+      <figcaption><b>Settings.</b> Every label field has its own switch — turn off what you would rather judge by eye. The same options live in the INSERT menu, or in the <a class="more" href="config.html">Overlay Builder</a> before you launch.</figcaption>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <h2>Choose your tour.</h2>
+  <p class="intro">Every plan is the whole app: full ESP, ballistics and RAGE aimbot. The only difference is how long the key lasts.</p>
   <div class="plans">
-    <article><h3>Monthly</h3><p class="price">$19.99</p><p class="dim">30 days of access</p><ul><li>Full overlay and ballistics</li><li>One Mac per key</li><li>Forum support</li></ul><a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-monthly" rel="noopener">Choose Monthly</a></article>
-    <article><h3>Yearly</h3><p class="price">$89.99</p><p class="dim">12 months, about $7.50 a month · save 62%</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn go gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" rel="noopener">Choose Yearly</a></article>
-    <article><h3>Lifetime</h3><p class="price">$179.99</p><p class="dim">One payment, no expiry</p><ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul><a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" rel="noopener">Choose Lifetime</a></article>
+    <div class="plan">
+      <h3>Monthly</h3>
+      <div class="price">$19.99</div>
+      <p class="sub">30 days of access</p>
+      <ul><li>Full ESP, ballistics and RAGE aimbot</li><li>One Mac per key</li><li>Forum support</li></ul>
+      <a class="btn alt gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-monthly" rel="noopener">Choose Monthly</a>
+    </div>
+    <div class="plan main dark">
+      <h3>Yearly</h3>
+      <div class="price">$89.99</div>
+      <p class="sub">365 days, about $7.50 a month · <b>save 62%</b></p>
+      <ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul>
+      <a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" rel="noopener">Choose Yearly</a>
+    </div>
+    <div class="plan">
+      <h3>Lifetime</h3>
+      <div class="price">$179.99</div>
+      <p class="sub">One payment, no expiry</p>
+      <ul><li>Everything in Monthly</li><li>One Mac per key</li><li>Private forum (Insider Lounge)</li></ul>
+      <a class="btn alt gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-lifetime" rel="noopener">Choose Lifetime</a>
+    </div>
   </div>
-  <p id="note" role="status">Free 24-hour trial keys: ask once a month in <a href="forum.html?c=support">Support &amp; Bug Reports</a> on the forum — a free forum account is all it takes. Checkout opens right here on the page — card, PayPal, Apple Pay or Google Pay via Gumroad · one key = one Mac · free device reset.</p>
-  <ul class="trust">
-    <li><b>Instant delivery</b>Key by e-mail from Gumroad, right after payment.</li>
-    <li><b>One key, one Mac</b>Free device reset in the forum if you change Macs.</li>
-    <li><b>Updates included</b>New builds arrive through the launcher; nothing to reinstall.</li>
-    <li><b>Payment</b>Card, PayPal, Apple Pay or Google Pay via Gumroad.</li>
-  </ul>
-</div></section>
+  <p class="note">Free 24-hour trial keys: ask once a month in <a href="forum.html?c=support">Support &amp; Bug Reports</a> on the forum — a free forum account is all it takes. Checkout opens right here on the page — card, PayPal, Apple Pay or Google Pay via Gumroad · one key = one Mac · free device reset.</p>
+</section>
 
-<style>
-details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:12px 0;font-size:18px;font-weight:500;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-[open] summary::after{transform:rotate(225deg)}details p{padding:0 40px 24px 0;color:var(--dim);max-width:66ch}
-.dl .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}.dl p{margin-top:12px;color:var(--dim)}
-footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--dim);font-size:15px}
-footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px}footer .logo{color:var(--ink)}footer p{max-width:58ch}
-</style>
-<section><div class="w two">
-  <h2>Questions</h2>
-  <div>
-    <details open><summary>Does it work in multiplayer battles?</summary><p>Yes. WT Assist is external and read-only: it reads the game from outside, with no injection, hooks or writes. No tool can promise zero ban risk, so treat it as low risk rather than none.</p></details>
-    <details><summary>Do I need to be online?</summary><p>Only for the licence check when the launcher starts and to download the current build. After that the overlay runs locally.</p></details>
-    <details><summary>Will it slow the game down?</summary><p>The overlay runs in its own window at 37–40 Hz, about 10 ms of work per frame, and reads the game from outside.</p></details>
-    <details><summary>What happens when War Thunder updates?</summary><p>The status line above and the <a href="status.html">status page</a> show the tested game build. When an update needs a new overlay build it is posted under Release in the forum and delivered by the launcher.</p></details>
-    <details><summary>Can I move it to another Mac?</summary><p>One key binds to one Mac. A free device reset is available in <a href="forum.html?c=support">Support &amp; Bug Reports</a> on the forum.</p></details>
-    <details><summary>Is there a free trial?</summary><p>Yes. A 24-hour trial key is free: ask once a month in <a href="forum.html?c=support">Support &amp; Bug Reports</a> on the forum — a free forum account is all it takes. It runs the full overlay, so you can test it in your own battles before buying.</p></details>
+<section id="faq">
+  <div class="faq">
+    <h2>Before you load</h2>
+    <div>
+      <details open><summary>Is it allowed? What about ban risk?</summary><p>WT Assist runs in its own click-through window over the game: no injection, no kernel extension, nothing written to the game files. That keeps it external and read-only. No cheat can promise zero ban risk, and anyone who does is selling you comfort.</p></details>
+      <details><summary>Which Mac do I need?</summary><p>Any Apple Silicon Mac, M1 to M4, on macOS 14 or later, with War Thunder through Steam or standalone. The one-time install needs Python 3.10 or newer.</p></details>
+      <details><summary>Is there a free trial?</summary><p>Yes. A 24-hour trial key is free: ask once a month in <a href="forum.html?c=support">Support &amp; Bug Reports</a> on the forum — a free forum account is all it takes. It runs the full overlay in your own battles.</p></details>
+      <details><summary>How do I pay?</summary><p>Pick a plan above. Checkout opens right here on the page through Gumroad — card, PayPal, Apple Pay or Google Pay. One key covers one Mac, and a free device reset is there if you change computers.</p></details>
+      <details><summary>What happens when War Thunder updates?</summary><p>The <a href="status.html">status page</a> names the game version the current overlay supports — 1.0.12 covers 2.53.0.47. When a patch breaks it, the launcher updates the overlay. No reinstall, no new key.</p></details>
+      <details><summary>Can I change parts of the HUD?</summary><p>Yes. Every field has its own switch: in the <a href="config.html">Overlay Builder</a> before you launch, or in the INSERT menu in-game. F8 toggles the ESP, and you hold R for RAGE.</p></details>
+    </div>
   </div>
-</div></section>
-
-<style>
-.hate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
-.hate blockquote{margin:0;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--line);border-radius:4px;background:var(--up)}
-.hate q{font-size:19px;line-height:1.35;font-weight:500;color:var(--ink);quotes:"\201C" "\201D"}
-.hate .who{font-size:14px;color:var(--dim)}
-.hate .re{font-size:16px;color:var(--ink);border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
-.hate .re b{color:var(--ember);font-weight:600}
-@media(max-width:860px){.hate{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="hate"><div class="w">
-  <h2>What the haters say</h2>
-  <p class="dim" style="margin-top:14px;max-width:64ch">Every cheat gets the same three comments. These are real ones from our launch thread on r/macgaming — answered, not deleted. We don't mind. We're here for the kill feed and the money.</p>
-  <div class="hate">
-    <blockquote><q>This is why anti cheat games are not supported on macOS.</q><span class="who">r/macgaming, under a cheat for a game that has run on macOS for years</span><p class="re"><b>Our reply:</b> War Thunder has had a native Mac build for years and BattlEye on Mac since 2024. The overlay is 441 KB in its own window. Somehow the platform survived.</p></blockquote>
-    <blockquote><q>Gonna ask claude to remake this so I dont have to pay for it.</q><span class="who">r/macgaming, on $19.99</span><p class="re"><b>Our reply:</b> Do it. The overlay window is a weekend. Reading the unit list and camera matrices from outside, without injecting, is the other two months. Post the repo when it runs.</p></blockquote>
-    <blockquote><q>Cheating in online games is pathetic.</q><span class="who">r/macgaming, 14% upvoted</span><p class="re"><b>Our reply:</b> Correct. That is also why it sells — see you in Ground Realistic.</p></blockquote>
-  </div>
-  <p class="dim" style="margin-top:22px">Got a better one? <a href="forum.html" style="color:var(--ember)">Post it on the forum</a> — the best ones get quoted here, with your name on them.</p>
-</div></section>
-
-<section class="dl" id="download"><div class="w">
-  <div><h2>Download 1.0.12</h2><p>macOS 14+ on Apple Silicon (M1–M4), War Thunder via Steam or standalone, Python 3.10+ for the one-time setup. Five minutes from zip to first battle.</p></div>
-  <a class="btn go" href="download.html">Get the launcher</a>
-</div></section>
+</section>
 </main>
 
-<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — the external cheat overlay for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, aimbot fire control. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="config.html">Config</a> · <a href="shells.html">Shells</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
+<footer>
+  <div class="foot">
+    <p>An external, read-only ESP and aimbot cheat for War Thunder ground battles on macOS.</p>
+    <nav aria-label="Footer">
+      <a href="forum.html">Forum</a><a href="guide.html">Guide</a><a href="holdover.html">Holdover</a><a href="shells.html">Shells</a><a href="config.html">Config</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="#pricing">Pricing</a><a href="wt-assist-review.html">Review</a>
+    </nav>
+    <span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.<small>Overlay 1.0.12 · War Thunder 2.53.0.47 · macOS 14+ on Apple Silicon</small></span>
+  </div>
+  <div class="word" aria-hidden="true">WT ASSIST</div>
+</footer>
 
 <script>
-{
-const T=[["Release","Overlay builder and the Mac check are live","wtassist",1,"just now",61],["Release","WT Assist 1.0.12: faster lobbies, cleaner labels","wtassist",2,"2h ago",1],["Release","Free tools: shells reference + status page","wtassist",2,"5h ago",44],["Release","Build 1.0.12 verified on War Thunder 2.53.0.47","wtassist",1,"6h ago",48],["Guide","Reading the LOCK label: range, flight time, drop, lead","ren",2,"3h ago",45],["Guide","Install in 60 seconds","wtassist",1,"8h ago",51],["Guide","What SHOT CLEAR and SHOT BLOCKED mean","wtassist",1,"9h ago",50],["Help","Does RAGE work in Arcade battles?","brick",2,"4h ago",46],["Guide","Air targets with the Osa: let the missile steer","wtassist",1,"Yesterday",5]];
-const $=i=>document.getElementById(i);
-const draw=f=>$('rows').innerHTML=T.filter(r=>f==='All'||r[0]===f).map(r=>`<tr><td class="t"><span class="${r[0]}">[${r[0]}]</span><a href="forum.html?t=${r[5]}" style="color:inherit;text-decoration:none">${r[1]}</a></td><td class="a">${r[2]}</td><td class="n">${r[3]}</td><td class="n l">${r[4]}</td></tr>`).join('');
-draw('All');
-const pick=n=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.textContent===n);draw(n)};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.textContent)});
-const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
-$('menu').addEventListener('click',()=>menu(!$('nav').classList.contains('open')));
-$('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;menu(false);if(a.hash==='#guides')pick('Guide');if(a.hash==='#forum')pick('All')});
-addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+(() => {
+const $ = id => document.getElementById(id);
+const K = .00015, G = 9.81, V0 = 800, CAM = 9, BIG = 1.35;
+
+/* Flight time with exponential velocity loss, then gravity drop */
+const solve = (d, v0 = V0) => {
+  const t = (Math.exp(K * d) - 1) / (K * v0);
+  return { t, drop: G * t * t / 2 };
+};
+
+const DAY = { sky:['#eaf4ee','#bfdacf'], hills:['#9dbfb2','#7ba395','#5b8778'], ground:['#4f7d6d','#1f4238'], tank:'#0e231e', wheel:'#36584d', tree:'#3f6a5b', ret:'#0e1f1c', halo:'#ffffffb0', line:'#ffffff40' };
+const THERMAL = { sky:['#121414','#262a2a'], hills:['#303535','#3b4141','#474e4d'], ground:['#565d5c','#1d2020'], tank:'#fbfbf4', wheel:'#a9aca8', tree:'#2f3534', ret:'#ffffff', halo:'#00000090', line:'#ffffff2e' };
+
+class Scene {
+  constructor(cv, pal, tanks, lock = 0) {
+    this.cv = cv; this.c = cv.getContext('2d'); this.p = pal; this.lock = lock;
+    this.tanks = tanks.map(t => ({ dead:0, hold:2, flash:0, ...t }));
+    this.shots = []; this.fx = []; this.cool = 0; this.aim = null;
+    this.demo = { i:lock, s:0, fired:false, from:null };
+    this.size();
+  }
+  size() {
+    const w = this.cv.clientWidth, h = this.cv.clientHeight;
+    if (!w || !h) return;
+    const r = Math.min(devicePixelRatio || 1, 2);
+    this.cv.width = w * r; this.cv.height = h * r;
+    this.c.setTransform(r, 0, 0, r, 0, 0);
+    this.W = w; this.H = h; this.hz = h * .39;
+    this.f = Math.min(11000, Math.max(4200, w * 6.5));
+    for (const t of this.tanks) {
+      const lim = .4 * w * t.d / this.f;
+      if (t.x === undefined) t.x = t.u * w * t.d / this.f;
+      t.x = Math.max(-lim, Math.min(lim, t.x));
+    }
+    if (!this.aim) { const s = this.sol(this.tanks[this.lock]); this.aim = { x:s.x, y:s.y }; }
+    this.aim.x = Math.min(w, this.aim.x); this.aim.y = Math.min(h, this.aim.y);
+    if (!this.demo.from) this.demo.from = { ...this.aim };
+  }
+  pos(t) { const s = this.f / t.d; return { x:this.W / 2 + t.x * s, y:this.hz + CAM * s, s:s * BIG }; }
+  sol(t) {
+    const p = this.pos(t), b = solve(t.d), k = this.f / t.d;
+    return { x:p.x + t.v * b.t * k, y:p.y - 1.3 * p.s - b.drop * k, t:b.t, drop:b.drop, lead:Math.abs(t.v * b.t) };
+  }
+  fire() {
+    if (this.cool > 0) return;
+    this.cool = .7;
+    this.shots.push({ x:this.aim.x, my:this.aim.y, y:this.aim.y, t:0, r:1 });
+  }
+  pickLock() {
+    let best = Infinity;
+    this.tanks.forEach((t, i) => {
+      if (t.dead > 0) return;
+      const s = this.sol(t), p = this.pos(t);
+      const q = Math.min(Math.hypot(s.x - this.aim.x, s.y - this.aim.y), Math.hypot(p.x - this.aim.x, p.y - this.aim.y));
+      if (q < best) { best = q; this.lock = i; }
+    });
+  }
+  restartDemo() { this.demo.s = 0; this.demo.fired = false; this.demo.from = { ...this.aim }; }
+  runDemo(dt) {
+    const d = this.demo, next = () => { d.i = (d.i + 1) % this.tanks.length; this.restartDemo(); };
+    if (!d.fired && this.tanks[d.i].dead > 0) return next();
+    d.s += dt / 1.4; this.lock = d.i;
+    if (!d.fired) {
+      const s = this.sol(this.tanks[d.i]), q = Math.min(1, d.s), e = q * q * (3 - 2 * q);
+      this.aim.x = d.from.x + (s.x - d.from.x) * e;
+      this.aim.y = d.from.y + (s.y - d.from.y) * e;
+      if (d.s > 1.25) { this.fire(); d.fired = true; }
+    } else if (d.s > 3) next();
+  }
+  step(dt) {
+    this.cool -= dt;
+    for (const t of this.tanks) {
+      if (t.dead > 0) { t.dead -= dt; if (t.dead <= 0) t.rem = t.rl; continue; }
+      t.x += t.v * dt;
+      const lim = .4 * this.W * t.d / this.f;
+      if (t.x > lim) t.v = -Math.abs(t.v);
+      if (t.x < -lim) t.v = Math.abs(t.v);
+      t.flash -= dt;
+      if (t.rem > 0) { t.rem -= dt; if (t.rem <= 0) { t.rem = 0; t.hold = 1.5 + Math.random() * 2.5; } }
+      else if ((t.hold -= dt) <= 0) { t.rem = t.rl; t.flash = .13; }
+    }
+    for (const s of this.shots) {
+      const pr = s.r;
+      s.t += dt; s.r = Math.log(1 + K * V0 * s.t) / K;
+      s.y = s.my + G * s.t * s.t / 2 * this.f / s.r;
+      for (const t of this.tanks) {
+        if (t.dead > 0 || !(pr < t.d && s.r >= t.d)) continue;
+        const p = this.pos(t), y = s.my + solve(t.d).drop * this.f / t.d;
+        if (Math.abs(s.x - p.x) < 3.6 * p.s && y < p.y && y > p.y - 2.8 * p.s) {
+          t.dead = 4.5; s.done = true;
+          this.fx.push({ x:s.x, y, t:0, size:p.s * 2.6, hit:true });
+        }
+      }
+      if (!s.done && s.y >= this.hz + CAM * this.f / s.r) {
+        s.done = true; this.fx.push({ x:s.x, y:s.y, t:0, size:this.f / s.r * 2.2 });
+      }
+      if (s.r > 3200) s.done = true;
+    }
+    this.shots = this.shots.filter(s => !s.done);
+    this.fx.forEach(e => e.t += dt);
+    this.fx = this.fx.filter(e => e.t < .7);
+  }
+  tank(t) {
+    const c = this.c, P = this.p, p = this.pos(t), dir = t.v < 0 ? -1 : 1;
+    c.save(); c.translate(p.x, p.y); c.scale(p.s * dir, p.s);
+    c.fillStyle = P.tank; if (t.dead > 0) c.globalAlpha = .55;
+    c.beginPath(); c.roundRect(-3.4, -1, 6.8, 1, .45); c.fill();
+    c.beginPath(); c.moveTo(-3.5, -1); c.lineTo(-3.2, -1.6); c.lineTo(2.4, -1.65); c.lineTo(3.6, -1.05); c.fill();
+    c.beginPath(); c.moveTo(-1.6, -1.6); c.lineTo(-1.4, -2.4); c.lineTo(.9, -2.45); c.lineTo(1.7, -1.95); c.lineTo(1.6, -1.6); c.fill();
+    c.fillRect(1.4, -2.25, 3.6, .17); c.fillRect(-.9, -2.7, .8, .35);
+    c.fillStyle = P.wheel;
+    for (let i = -2.6; i < 2.7; i += 1.04) { c.beginPath(); c.arc(i, -.48, .33, 0, 7); c.fill(); }
+    if (t.flash > 0) { c.fillStyle = '#ffd9a0'; c.beginPath(); c.arc(5.4, -2.17, .7, 0, 7); c.fill(); }
+    c.restore();
+    if (t.dead > 0) {
+      c.fillStyle = '#0e1f1c';
+      for (let i = 0; i < 6; i++) {
+        const a = ((4.5 - t.dead) * .45 + i / 6) % 1;
+        c.globalAlpha = .4 * (1 - a) * Math.min(1, t.dead);
+        c.beginPath(); c.arc(p.x + a * 1.6 * p.s, p.y - (2 + a * 7) * p.s, (.6 + a * 1.5) * p.s, 0, 7); c.fill();
+      }
+      c.globalAlpha = 1;
+    }
+  }
+  labels() {
+    const c = this.c, used = [], h = 27;
+    c.textBaseline = 'middle';
+    for (const t of [...this.tanks].sort((a, b) => a.d - b.d)) {
+      const p = this.pos(t), dead = t.dead > 0, loaded = !dead && t.rem <= 0;
+      const a = dead ? 'Hit' : loaded ? 'Loaded' : t.rem.toFixed(1), m = t.d + ' m';
+      c.font = '700 19px "Saira Extra Condensed","Arial Narrow",sans-serif';
+      const wa = dead || loaded ? c.measureText(a).width + 16 : 54, wn = c.measureText(t.n).width, wm = c.measureText(m).width;
+      const w = wa + wn + wm + 28;
+      let x = Math.max(6, Math.min(this.W - w - 6, p.x - w / 2)), y = p.y - 3.4 * p.s - h - 9;
+      for (let k = 0; k < 6; k++) {
+        const o = used.find(o => x < o.x + o.w + 5 && x + w + 5 > o.x && y < o.y + h + 5 && y + h + 5 > o.y);
+        if (!o) break; y = o.y - h - 6;
+      }
+      y = Math.max(6, y); used.push({ x, y, w });
+      c.strokeStyle = this.p.ret; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(p.x, y + h); c.lineTo(p.x, p.y - 2.9 * p.s); c.stroke();
+      c.fillStyle = '#f1f6f0'; c.beginPath(); c.roundRect(x, y, w, h, 4); c.fill();
+      c.fillStyle = loaded ? '#d62b0a' : '#0e1f1c'; c.beginPath(); c.roundRect(x, y, wa, h, [4, 0, 0, 4]); c.fill();
+      c.fillStyle = '#fff';
+      if (dead || loaded) c.fillText(a, x + 8, y + h / 2 + 1);
+      else {
+        c.lineWidth = 3; c.strokeStyle = '#ffffff3d';
+        c.beginPath(); c.arc(x + 14, y + h / 2, 6, 0, 7); c.stroke();
+        c.strokeStyle = '#fff'; c.beginPath();
+        c.arc(x + 14, y + h / 2, 6, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - t.rem / t.rl)); c.stroke();
+        c.fillText(a, x + 26, y + h / 2 + 1);
+      }
+      c.fillStyle = '#0e1f1c'; c.fillText(t.n, x + wa + 9, y + h / 2 + 1);
+      c.font = '500 19px "Saira Extra Condensed","Arial Narrow",sans-serif';
+      c.fillText(m, x + wa + wn + 19, y + h / 2 + 1);
+    }
+  }
+  reticle() {
+    const c = this.c, { x, y } = this.aim, marks = [400, 800, 1200, 1600];
+    const path = () => {
+      c.beginPath();
+      c.moveTo(x - 11, y + 13); c.lineTo(x, y); c.lineTo(x + 11, y + 13);
+      for (const s of [-1, 1]) {
+        c.moveTo(x + s * 26, y); c.lineTo(x + s * 120, y);
+        for (let i = 1; i < 4; i++) { c.moveTo(x + s * (26 + i * 30), y - 5); c.lineTo(x + s * (26 + i * 30), y + 5); }
+      }
+      marks.forEach((d, i) => { const q = y + solve(d).drop * this.f / d; if (i) { c.moveTo(x - 15 + i * 2, q); c.lineTo(x + 15 - i * 2, q); } });
+    };
+    c.lineCap = 'round';
+    c.strokeStyle = this.p.halo; c.lineWidth = 5; path(); c.stroke();
+    c.strokeStyle = this.p.ret; c.lineWidth = 2; path(); c.stroke();
+    c.font = '600 15px "Saira Extra Condensed","Arial Narrow",sans-serif'; c.fillStyle = this.p.ret;
+    marks.forEach((d, i) => { if (i) c.fillText(d / 100, x + 20, y + solve(d).drop * this.f / d + 1); });
+  }
+  draw() {
+    const c = this.c, P = this.p, { W, H, hz, f } = this;
+    if (!W) return;
+    let g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, P.sky[0]); g.addColorStop(1, P.sky[1]);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    P.hills.forEach((col, i) => {
+      c.fillStyle = col; c.beginPath(); c.moveTo(0, hz + 2);
+      const amp = H * (.13 - i * .036);
+      for (let x = 0; x <= W + 8; x += 8) c.lineTo(x, hz - amp * (1 + .5 * Math.sin(x * .0042 + i * 2.1) + .3 * Math.sin(x * .011 + i * 4) + .07 * Math.sin(x * .05 + i)));
+      c.lineTo(W + 8, hz + 2); c.fill();
+    });
+    g = c.createLinearGradient(0, hz, 0, H); g.addColorStop(0, P.ground[0]); g.addColorStop(1, P.ground[1]);
+    c.fillStyle = g; c.fillRect(0, hz, W, H - hz);
+    c.fillStyle = P.tree;
+    for (let i = 0; i < 46; i++) {
+      const x = (Math.sin(i * 91.7) * .5 + .5) * W, d = 1650 + (i * 137) % 900, s = f / d, y = hz + CAM * s, h = (5 + i % 4) * s;
+      c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + h * .24, y); c.lineTo(x - h * .24, y); c.fill();
+    }
+    c.font = '500 15px "Saira Extra Condensed","Arial Narrow",sans-serif'; c.textBaseline = 'alphabetic';
+    for (const d of [500, 1000, 1500]) {
+      const y = hz + CAM * f / d;
+      c.strokeStyle = P.line; c.lineWidth = 1; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+      c.fillStyle = '#ffffffc8'; c.fillText(d + ' m', 12, y - 4);
+    }
+    [...this.tanks].sort((a, b) => b.d - a.d).forEach(t => this.tank(t));
+    for (const s of this.shots) {
+      const r = Math.max(2, Math.min(9, 1500 / (s.r + 90)));
+      c.fillStyle = '#ff4a1c55'; c.beginPath(); c.arc(s.x, s.y, r * 2.4, 0, 7); c.fill();
+      c.fillStyle = '#fff1d6'; c.beginPath(); c.arc(s.x, s.y, r, 0, 7); c.fill();
+    }
+    for (const e of this.fx) {
+      const q = e.t / .7;
+      c.globalAlpha = 1 - q; c.fillStyle = e.hit ? '#ff5a24' : '#d9d2bd';
+      c.beginPath(); c.arc(e.x, e.y, e.size * (.4 + q), 0, 7); c.fill();
+      if (e.hit) { c.fillStyle = '#fff3d8'; c.beginPath(); c.arc(e.x, e.y, e.size * .5 * (1 - q), 0, 7); c.fill(); }
+      c.globalAlpha = 1;
+    }
+    const t = this.tanks[this.lock];
+    if (t.dead <= 0) {
+      const s = this.sol(t), p = this.pos(t);
+      c.strokeStyle = P.ret; c.lineWidth = 1.5; c.setLineDash([4, 5]);
+      c.beginPath(); c.moveTo(p.x, p.y - 1.3 * p.s); c.lineTo(s.x, s.y); c.stroke(); c.setLineDash([]);
+    }
+    this.labels();
+    if (t.dead <= 0) {
+      const s = this.sol(t);
+      c.beginPath(); c.moveTo(s.x, s.y - 10); c.lineTo(s.x + 10, s.y); c.lineTo(s.x, s.y + 10); c.lineTo(s.x - 10, s.y); c.closePath();
+      c.strokeStyle = '#fff'; c.lineWidth = 6; c.stroke(); c.strokeStyle = '#d62b0a'; c.lineWidth = 3; c.stroke();
+    }
+    this.reticle();
+  }
 }
-</script>
-<script>
-(() => { const vids = document.querySelectorAll('#screens video'); vids.forEach(v => {
-  const go = () => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
-  go();
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) go(); }), { threshold: 0.25 }).observe(v);
-  v.addEventListener('click', () => { if (v.paused) go(); else v.pause(); });
-}); })();
+
+/* Hero demo */
+const cv = $('sight');
+const hero = new Scene(cv, DAY, [
+  { n:'PUMA',                  d:460,  v:6,    rl:7.2, rem:3.4, u:-.22 },
+  { n:'CRV Block 2',           d:780,  v:-5,   rl:9.5, rem:0,   u:.27 },
+  { n:'Leopard 2 (PzBtl 123)', d:1080, v:4,    rl:12,  rem:8.1, u:-.02 },
+  { n:'T-80U',                 d:1380, v:-3.5, rl:6,   rem:1.7, u:-.33 }
+]);
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let visible = true, lastInput = -1e9, wasUser = false, last = 0, tick = 0;
+
+const readout = () => {
+  const t = hero.tanks[hero.lock], s = hero.sol(t);
+  $('rN').textContent = t.n; $('rD').textContent = t.d + ' m';
+  $('rT').textContent = s.t.toFixed(2) + ' s'; $('rP').textContent = s.drop.toFixed(1) + ' m'; $('rL').textContent = s.lead.toFixed(1) + ' m';
+};
+const setPaused = v => { paused = v; $('pause').textContent = v ? 'Play' : 'Pause'; };
+const touched = () => { lastInput = performance.now(); wasUser = true; };
+const aimAt = e => { const r = cv.getBoundingClientRect(); hero.aim.x = e.clientX - r.left; hero.aim.y = e.clientY - r.top; };
+setPaused(paused);
+$('pause').addEventListener('click', () => setPaused(!paused));
+cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !paused) { aimAt(e); touched(); } });
+cv.addEventListener('click', e => { setPaused(false); aimAt(e); touched(); hero.fire(); });
+cv.addEventListener('keydown', e => {
+  const m = { ArrowLeft:[-8,0], ArrowRight:[8,0], ArrowUp:[0,-8], ArrowDown:[0,8] }[e.key];
+  if (!m && e.key !== ' ') return;
+  e.preventDefault(); setPaused(false); touched();
+  if (m) {
+    hero.aim.x = Math.max(0, Math.min(hero.W, hero.aim.x + m[0]));
+    hero.aim.y = Math.max(0, Math.min(hero.H, hero.aim.y + m[1]));
+  } else hero.fire();
+});
+new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
+
+/* Enlarged reload label */
+let big = 6.4, bigHold = 0;
+const bigStep = dt => {
+  if (big > 0) { big -= dt; if (big <= 0) { big = 0; bigHold = 2; } }
+  else if ((bigHold -= dt) <= 0) big = 12;
+  $('bigCell').classList.toggle('loaded', big <= 0);
+  $('bigR').style.setProperty('--p', 100 * (1 - big / 12));
+  $('bigT').textContent = big > 0 ? big.toFixed(1) : '0.0';
+};
+
+const frame = now => {
+  const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+  if (!paused) {
+    bigStep(dt);
+    if (visible) {
+      if (now - lastInput > 4000) {
+        if (wasUser) { wasUser = false; hero.restartDemo(); }
+        hero.runDemo(dt);
+      } else hero.pickLock();
+      hero.step(dt); hero.draw();
+      if (tick++ % 8 === 0) readout();
+    }
+  }
+  requestAnimationFrame(frame);
+};
+
+const redraw = () => { hero.size(); hero.draw(); };
+redraw(); readout();
+addEventListener('resize', redraw);
+if (document.fonts) Promise.all(['500', '600', '700'].map(w => document.fonts.load(w + ' 19px "Saira Extra Condensed"'))).then(redraw).catch(() => {});
+requestAnimationFrame(frame);
+
+/* Calculator: 9 px per milliradian, target centre at (130, 540) */
+let lines = '';
+for (let i = 0; i <= 5; i++) lines += `<path d="M${130 + i * 90 - 90} 0V600"/>`;
+for (let i = 0; i <= 6; i++) lines += `<path d="M0 ${540 - i * 90}H560"/>`;
+$('grid').innerHTML = lines;
+const calc = () => {
+  const d = +$('iD').value, kmh = +$('iS').value, v0 = +$('iV').value;
+  const b = solve(d, v0), lead = kmh / 3.6 * b.t, up = b.drop / d * 1000, ahead = lead / d * 1000;
+  const x = 130 + ahead * 9, y = 540 - up * 9, s = 9000 / d;
+  $('oD').textContent = d + ' m'; $('oS').textContent = kmh + ' km/h'; $('oV').textContent = v0 + ' m/s';
+  $('gT').setAttribute('transform', `translate(130 ${540 + 1.3 * s}) scale(${s})`);
+  $('gA').setAttribute('transform', `translate(${x} ${y})`);
+  $('gL').setAttribute('d', `M130 540V${y}H${x}`);
+  $('ans').textContent = `Aim ${up.toFixed(1)} mil up` + (kmh ? ` and ${ahead.toFixed(1)} mil ahead.` : '. No lead needed.');
+  $('cT').textContent = b.t.toFixed(2) + ' s'; $('cP').textContent = b.drop.toFixed(1) + ' m'; $('cL').textContent = lead.toFixed(1) + ' m';
+};
+['iD', 'iS', 'iV'].forEach(i => $(i).addEventListener('input', calc));
+calc();
+})();
 </script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
 <script src="support.js"></script>
