@@ -6,7 +6,7 @@
 <title>WT Assist Guide — ESP, aimbot and fire control for War Thunder on macOS</title>
 <meta name="description" content="The WT Assist cheat guide for War Thunder on Apple Silicon: every HUD and ESP field explained, step-by-step install, controls, aim points, RAGE aimbot tuning and Mac fixes.">
 <link rel="canonical" href="https://wtassist.net/guide.html">
-<meta name="theme-color" content="#151514">
+<meta name="theme-color" content="#a9cbbf">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wtassist.net/guide.html">
 <meta property="og:title" content="WT Assist Guide — ESP, aimbot and fire control for War Thunder on macOS">
@@ -21,201 +21,359 @@
 <meta name="twitter:image" content="https://wtassist.net/assets/og.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="support.css">
 <link rel="stylesheet" href="support_rs.css">
-<link rel="stylesheet" href="ravensight.css">
 <style>
-/* WT Assist guide — RAVENSIGHT */
+:root{
+  --enamel:#a9cbbf;--enamel-deep:#86b0a2;--ink:#0e1f1c;--ink-2:#1b3630;--bone:#f1f6f0;--tracer:#d62b0a;--hot:#ff7a5c;
+  --mist:#c4d8d0;--dim:#37544c;--tracer-ink:#a81f05;--line:#0e1f1c3d;--line-d:#35564d;
+  --display:"Anybody",Impact,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--data:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --pad:clamp(18px,3.4vw,56px);--gap:clamp(72px,8.5vw,140px);--bar:64px;--out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 24px);-webkit-text-size-adjust:100%}
+body{background:var(--enamel);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
 main:focus{outline:none}
-.phead .lede{max-width:64ch}
-.gmeta{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px;font-size:14px;color:var(--dim)}
-.gmeta b{font-weight:500;color:var(--ink)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+ul,ol{list-style:none;padding:0}
+h1,h2,h3{font-family:var(--display);font-stretch:130%;font-weight:800;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--tracer);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--enamel)}
+.red :focus-visible{outline-color:#fff}
+::selection{background:var(--tracer);color:#fff}
+.dark{background:var(--ink);color:var(--bone)}
+.red{background:var(--tracer);color:#fff}
+.bone{background:var(--bone)}
+.lede{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:46ch;text-wrap:pretty}
+.skip{position:fixed;left:12px;top:-90px;z-index:90;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:600}
+.skip:focus{top:12px}
+.prose kbd,.data-table kbd{font:700 18px/1.25 var(--data);display:inline-block;background:var(--ink);color:var(--bone);border-radius:4px;padding:0 8px 1px;white-space:nowrap;vertical-align:.04em}
 
-/* two-column layout: sticky TOC + article */
-.layout{display:grid;grid-template-columns:236px minmax(0,720px);gap:clamp(36px,6vw,84px);justify-content:center;align-items:start;padding-block:clamp(36px,5vw,60px) clamp(56px,7vw,96px)}
-.toc{position:sticky;top:92px;font-size:14px}
-.toc nav{display:block;position:static;inset:auto;padding:0;border:0;background:none}
-.toc-title{margin-bottom:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600}
-.toc ol{list-style:none;display:grid}
-.toc ol a{display:flex;gap:10px;align-items:baseline;padding:8px 0 8px 11px;border-left:2px solid var(--line);color:var(--dim);font-size:14.5px;line-height:1.3;text-decoration:none;transition:color .15s,border-color .15s}
-.toc ol a span{min-width:18px;font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--dim);font-variant-numeric:tabular-nums}
-.toc ol a:hover{color:var(--ink)}
-.toc ol a[aria-current="true"]{color:var(--ink);border-left-color:var(--ember)}
-.toc ol a[aria-current="true"] span{color:var(--ember)}
-.toc-cta{margin-top:22px;padding:14px 16px 16px;border:1px solid var(--line);border-radius:4px;background:var(--up)}
-.toc-cta-tag{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ember);font-weight:600}
-.toc-cta p{margin:6px 0 8px;color:var(--dim);font-size:14px;line-height:1.45}
-.toc-cta a{display:inline;padding:0;border:0;color:var(--ember);font-size:14px;text-decoration:underline;text-decoration-color:rgba(224,113,63,.45);text-underline-offset:3px}
-.toc-cta a:hover{color:#ee8352;text-decoration-color:#ee8352}
+/* buttons + copy */
+.btn{--bg:var(--tracer);--fill:var(--ink);display:inline-block;background:linear-gradient(var(--fill),var(--fill)) 0 0/0 100% no-repeat var(--bg);color:#fff;font:600 17px/1 var(--body);text-decoration:none;text-align:center;padding:18px 26px;border:0;border-radius:4px;white-space:nowrap;transition:background-size .45s var(--out),transform .35s var(--out),color .2s}
+.btn:hover{background-size:100% 100%}
+.btn:active{transform:translateX(-7px);transition-duration:.45s,.04s,.2s}
+.btn.alt{--bg:var(--ink);--fill:var(--tracer)}
+.dark .btn:not(.alt){--fill:var(--bone)}
+.copy-btn{background:none;border:2px solid var(--enamel-deep);border-radius:4px;color:var(--bone);font:600 16px/1 var(--body);padding:12px 18px;min-width:96px;min-height:44px;transition:background .2s,color .2s,border-color .2s}
+.copy-btn:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.copy-btn.done{background:var(--enamel);border-color:var(--enamel);color:var(--ink)}
 
-/* article */
-.prose{min-width:0;max-width:72ch}
-.prose a:not(.btn){color:var(--ember);text-decoration:underline;text-decoration-color:rgba(224,113,63,.45);text-underline-offset:3px}
-.prose a:not(.btn):hover{color:#ee8352;text-decoration-color:#ee8352}
-.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-bottom:4px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--line)}
-.glance div{background:var(--up);padding:12px 14px 13px}
-.glance dt{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500}
-.glance dd{margin-top:4px;font-size:15px;font-weight:600;line-height:1.25;color:var(--ink);overflow-wrap:anywhere}
-.glance dd em{display:block;margin-top:2px;font-style:normal;font-weight:400;font-size:12.5px;color:var(--dim);line-height:1.35}
+/* sticky header */
+.nav{position:sticky;top:0;z-index:50;min-height:var(--bar);display:flex;align-items:center;gap:28px;padding:9px var(--pad);background:var(--enamel)}
+.nav::after{content:"";position:absolute;left:0;top:0;height:5px;width:100%;background:var(--tracer);transform:scaleX(var(--sp,0));transform-origin:0 0;pointer-events:none}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font:800 19px/1 var(--display);font-stretch:130%;letter-spacing:-.01em}
+.brand svg{width:34px;height:26px}
+.brand circle{transition:r .2s}
+.brand:hover circle{r:3.4px}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-weight:500;padding:8px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--out)}
+.links a:hover,.links a[aria-current]{background-size:100% 2px}
+.nav .btn{padding:14px 18px;font-size:16px}
+.menu{display:none;flex:none;background:none;border:0;width:44px;height:44px;padding:0;position:relative}
+.menu i{position:absolute;left:10px;right:10px;height:3px;background:var(--ink);transition:transform .3s var(--out),top .3s var(--out)}
+.menu i:first-child{top:16px}.menu i:last-child{top:25px}
+.menu[aria-expanded=true] i{top:20px;transform:rotate(45deg)}
+.menu[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
 
-.guide-section{margin-top:clamp(30px,4vw,44px);padding-top:clamp(28px,3.8vw,42px);border-top:1px solid var(--line)}
-.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600}
-.eyebrow .idx{color:var(--ember);font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em}
-.prose h2{font-size:clamp(26px,2.9vw,34px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
-.prose h3{margin:28px 0 8px;font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
-.prose p{font-size:17px;line-height:1.65;margin-bottom:14px;color:var(--ink);max-width:72ch}
-.prose .lead-p{font-size:19px;line-height:1.55;margin-bottom:18px}
+/* footer */
+footer{padding:clamp(64px,8vw,128px) var(--pad) 0;overflow:hidden}
+.last{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:36px}
+.last h2{max-width:12ch;font-size:clamp(35px,6.1vw,104px);line-height:.92;font-weight:900}
+.last .btn{--bg:var(--ink);--fill:var(--bone);font-size:20px;padding:25px 36px}
+.last .btn:hover{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:20px 44px;justify-content:space-between;margin-top:clamp(56px,7vw,110px);padding-top:22px;border-top:2px solid #ffffff66}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+.foot nav a{font-weight:600;text-underline-offset:4px;padding:6px 0;text-decoration-thickness:2px}
+.foot nav a[aria-current]{text-decoration-thickness:3px}
+.foot>span{font-size:15px;line-height:1.5;max-width:64ch}
+.word{display:flex;justify-content:center;font:900 14.7vw/.74 var(--display);font-stretch:100%;letter-spacing:-.03em;color:var(--ink);margin:clamp(44px,6vw,90px) calc(var(--pad)*-1) -.04em;white-space:nowrap}
+
+/* guide hero */
+.g-hero{background:linear-gradient(#a9cbbf,#d9ebe2 70%);padding-top:clamp(28px,4vw,60px);position:relative;overflow:hidden}
+.g-hero>:not(canvas){position:relative;margin-inline:var(--pad)}
+.kick{font-weight:600;font-size:18px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:13px;height:13px;background:var(--tracer);transform:rotate(45deg)}
+.g-hero h1{font-size:clamp(54px,10.1vw,178px);font-stretch:104%;line-height:.9;margin-block:clamp(14px,1.8vw,28px) clamp(24px,3vw,46px);white-space:nowrap}
+.g-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(32px,6vw,110px);align-items:end}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.acts .btn{padding:16px 22px;font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:flex-end}
+.meta div{display:flex;flex-direction:column-reverse}
+.meta dt{font-size:15px;color:var(--ink-2)}
+.meta dd{margin:0;font:700 27px/1.1 var(--data);letter-spacing:.01em}
+#gScene{display:block;width:100%;height:clamp(250px,28vw,440px);margin-top:clamp(4px,1vw,16px)}
+
+/* article + sticky rail */
+.art{display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 clamp(36px,5.5vw,100px);padding:clamp(56px,6vw,100px) var(--pad) clamp(56px,6vw,100px)}
+.toc-in{position:sticky;top:calc(var(--bar) + 32px)}
+.art .toc h2{font:700 18px/1.3 var(--body);letter-spacing:0;margin-bottom:12px}
+.toc nav a{display:flex;align-items:baseline;gap:8px;text-decoration:none;padding:9px 0 9px 16px;border-left:2px solid var(--line);line-height:1.3;font-size:16px;transition:border-color .2s,padding .3s var(--out)}
+.toc nav a span{font:700 15px/1 var(--data);letter-spacing:.05em;color:var(--tracer-ink)}
+.toc nav a:hover{border-color:var(--ink)}
+.toc nav a.on{border-left:6px solid var(--tracer);font-weight:700;padding-left:18px}
+.toc-cta{margin-top:26px;padding:18px 18px 20px;border-radius:12px;background:var(--ink);color:var(--bone)}
+.toc-cta-tag{display:block;font:700 19px/1.1 var(--data);letter-spacing:.06em;text-transform:uppercase;color:var(--hot)}
+.toc-cta p{margin:8px 0 12px;color:var(--mist);font-size:15px;line-height:1.45}
+.toc-cta a{display:inline;font-size:15px;font-weight:600;color:var(--bone);text-decoration:underline;text-decoration-color:var(--tracer);text-decoration-thickness:2px;text-underline-offset:3px}
+.toc-cta a:hover{color:#fff;text-decoration-color:var(--hot)}
+
+/* at-a-glance stat band */
+.prose{min-width:0}
+.prose a:not(.btn){color:var(--ink);text-decoration:underline;text-decoration-color:var(--tracer);text-decoration-thickness:2px;text-underline-offset:3px}
+.prose a:not(.btn):hover{color:var(--tracer-ink)}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-bottom:clamp(44px,5vw,76px);background:var(--enamel-deep);border-radius:16px;overflow:hidden}
+.glance>div{background:var(--bone);padding:18px clamp(16px,2vw,28px) 20px}
+.glance>div:last-child{background:var(--tracer);color:#fff}
+.glance dt{font:700 16px/1.2 var(--data);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.glance>div:last-child dt{color:#fff}
+.glance dd{margin-top:4px;font:700 clamp(34px,3.8vw,58px)/.95 var(--data);color:var(--ink);overflow-wrap:anywhere}
+.glance>div:last-child dd{color:#fff}
+.glance dd em{display:block;margin-top:7px;font:400 15px/1.35 var(--body);font-style:normal;color:var(--ink-2)}
+.glance>div:last-child dd em{color:#fff}
+
+/* sections */
+.art article>section+section{margin-top:clamp(64px,7vw,112px)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:600;font-size:17px}
+.eyebrow .idx{font:700 21px/1 var(--data);letter-spacing:.05em;color:var(--tracer-ink)}
+.prose h2{font-size:clamp(32px,4.2vw,64px);line-height:.95;font-weight:900;margin-bottom:22px;max-width:18ch}
+.prose h3{margin:34px 0 12px;font-size:clamp(21px,2vw,29px);font-weight:800;line-height:1.05;color:var(--ink)}
+.prose p{font-size:17px;line-height:1.6;margin-bottom:16px;color:var(--ink);max-width:66ch}
+.prose .lead-p{font-size:clamp(19px,1.5vw,22px);line-height:1.5;margin-bottom:24px;max-width:56ch}
 .prose strong,.prose b{color:var(--ink);font-weight:600}
-.prose code{font:0.86em/1.4 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink);background:var(--up);border:1px solid var(--line);border-radius:3px;padding:1px 5px;overflow-wrap:anywhere}
-.prose kbd{display:inline-block;padding:1px 6px;border:1px solid #4c4a44;border-bottom-width:2px;border-radius:3px;background:var(--up);color:var(--ink);font:600 .82em/1.45 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.02em;white-space:nowrap}
+.prose code{font:500 .86em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:#0e1f1c14;border:1px solid #0e1f1c26;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+
+/* text + side note rows */
+.row{display:grid;grid-template-columns:minmax(0,60ch) minmax(240px,1fr);gap:24px clamp(28px,4vw,64px);align-items:start}
+.row>div>p:last-child,.row>div>ul:last-child{margin-bottom:0}
+.note{border-radius:14px;padding:24px 26px 26px;background:var(--bone)}
+.prose .note h3{font-size:clamp(20px,1.7vw,24px);line-height:1.08;margin:0 0 10px;color:inherit}
+.prose .note p{font-size:16px;line-height:1.5;margin:0 0 8px;color:var(--ink-2);max-width:60ch}
+.prose .note p:last-child{margin-bottom:0}
+.note.dark{background:var(--ink);color:var(--bone)}
+.prose .note.dark p{color:var(--mist)}
+.note.line{border:2px solid var(--ink)}
+.note.red{background:var(--tracer);color:#fff}
+.prose .note.red p{color:#fff}
+.note strong{color:inherit}
+.prose .note a,.toc-cta a{text-decoration-thickness:2px}
+.prose .note.dark a{color:var(--bone);text-decoration-color:var(--hot)}
+.prose .note.dark a:hover{color:var(--hot)}
+.prose .note.red a{color:#fff;text-decoration-color:#fff}
+.prose .note.red a:hover{color:#fff}
 
 /* data flow */
-.flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 20px}
-.flow li{padding:13px 14px 14px;border:1px solid var(--line);border-radius:4px;background:var(--up);font-size:13.5px;line-height:1.45;color:var(--dim)}
-.flow li b{display:block;margin-bottom:5px;font-weight:600;font-size:15px;line-height:1.2;color:var(--ink)}
-.flow li i{display:block;margin-bottom:6px;font-style:normal;font:500 11.5px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;color:var(--ember)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 26px}
+.flow li{background:var(--bone);border-radius:12px;padding:16px 16px 18px;border-top:6px solid var(--ink);font-size:14.5px;line-height:1.42;color:var(--ink-2)}
+.flow li:last-child{border-top-color:var(--tracer)}
+.flow li b{display:block;margin-bottom:4px;font:800 19px/1.1 var(--display);font-stretch:120%;letter-spacing:-.01em;color:var(--ink)}
+.flow li i{display:block;margin-bottom:8px;font:700 22px/1 var(--data);font-style:normal;letter-spacing:.03em;color:var(--tracer-ink)}
 
 /* bullet lists */
-.bullets{list-style:none;display:grid;gap:9px;margin:12px 0 18px}
-.bullets li{position:relative;padding-left:20px;font-size:16.5px;line-height:1.6;color:var(--ink);max-width:72ch}
-.bullets li::before{content:"";position:absolute;left:2px;top:.64em;width:6px;height:6px;border-radius:1px;background:var(--ember)}
+.bullets{display:grid;gap:10px;margin:14px 0 20px}
+.bullets li{position:relative;padding-left:22px;font-size:17px;line-height:1.58;color:var(--ink);max-width:66ch}
+.bullets li::before{content:"";position:absolute;left:3px;top:.56em;width:8px;height:8px;background:var(--tracer);transform:rotate(45deg)}
 
-/* callouts */
-.callout{margin:20px 0;padding:14px 18px 16px;border:1px solid var(--line);border-left:2px solid var(--ember);border-radius:3px;background:var(--up)}
-.callout-tag{display:block;margin-bottom:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ember)}
-.prose .callout p{font-size:16px;line-height:1.6;color:var(--dim);margin:0}
-.prose .callout p+p{margin-top:8px}
-.callout strong{color:var(--ink)}
+/* HUD chips + field grid */
+.chip{display:inline-block;font:700 16px/1.25 var(--data);letter-spacing:.05em;padding:2px 8px 3px;border-radius:4px;white-space:nowrap;vertical-align:.04em;background:var(--enamel);color:var(--ink);border:1.5px solid var(--ink)}
+.chip.ok{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.chip.bad{background:var(--tracer);color:#fff;border-color:var(--tracer)}
+.chip.grey{background:transparent;border:1.5px dashed var(--ink-2);color:var(--ink-2)}
+.hud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin:20px 0 26px;background:var(--enamel-deep);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.hud-grid>div{background:var(--bone);padding:16px 20px 18px}
+.hud-grid dt{font:800 19px/1.15 var(--display);font-stretch:122%;letter-spacing:-.01em;color:var(--ink)}
+.hud-grid dt .chip{font-size:19px;padding:3px 10px 4px}
+.hud-grid dd{margin-top:5px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 
-/* HUD chips */
-.chip{display:inline-block;padding:2px 7px;border:1px solid var(--line);border-radius:2px;font:600 12px/1.35 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.05em;white-space:nowrap;color:var(--dim)}
-.chip.ok{color:var(--ok);border-color:#3c4a34}
-.chip.bad{color:var(--ember);border-color:#5a3a2a}
-.chip.grey{color:var(--dim);border-color:var(--line);border-style:dashed}
-
-/* HUD field grid */
-.hud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:14px 0 18px}
-.hud-grid div{padding:12px 0 13px;border-top:1px solid var(--line)}
-.hud-grid dt{font-size:15px;font-weight:600;line-height:1.3;color:var(--ink)}
-.hud-grid dd{margin-top:4px;font-size:14.5px;line-height:1.55;color:var(--dim)}
-
-/* install steps */
-.steps{list-style:none;margin:14px 0 18px;counter-reset:gstep}
-.steps>li{counter-increment:gstep;position:relative;padding:16px 0 18px 46px;border-top:1px solid var(--line)}
-.steps>li:last-child{border-bottom:1px solid var(--line)}
-.steps>li::before{content:"0" counter(gstep);position:absolute;left:0;top:17px;font:600 13px/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.04em;color:var(--ember)}
-.prose .steps h3{margin:0 0 6px;font-size:18px}
-.prose .steps p{font-size:15.5px;line-height:1.6;margin-bottom:8px}
+/* install steps + code panel */
+.steps{list-style:none;margin:24px 0 0;counter-reset:gstep;border-bottom:2px solid var(--ink)}
+.steps>li{counter-increment:gstep;display:grid;grid-template-columns:clamp(74px,8.5vw,128px) minmax(0,1fr);column-gap:clamp(14px,2.5vw,36px);align-items:start;padding:20px 0 22px;border-top:2px solid var(--ink)}
+.steps>li::before{content:"0" counter(gstep);grid-column:1;grid-row:1/span 20;font:900 clamp(46px,5.2vw,84px)/.82 var(--display);font-stretch:130%;letter-spacing:-.04em;color:var(--ink);transition:color .2s}
+.steps>li:hover::before{color:var(--tracer)}
+.steps>li>*{grid-column:2;min-width:0}
+.prose .steps h3{margin:0 0 8px;font-size:clamp(21px,2.1vw,30px)}
+.prose .steps p{font-size:16.5px;line-height:1.6;margin-bottom:10px;max-width:66ch}
 .steps>li>p:last-child{margin-bottom:0}
-
-/* terminal panel */
-.terminal{margin:10px 0 12px;border:1px solid var(--line);border-radius:4px;background:var(--up);overflow:hidden}
-.terminal-bar{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-.terminal-bar span:first-child{color:var(--ink)}
-.terminal-bar .dot{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--ok);vertical-align:.08em}
-.terminal-body{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:11px 12px 11px 14px}
-.terminal-body .cmd{margin:0;min-width:0;font:14px/1.5 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
-.terminal-body .prompt{margin-right:8px;color:var(--ember)}
-.prose .terminal-body code{background:none;border:0;border-radius:0;padding:0;color:var(--ink);font:inherit}
-.copy-btn{min-height:34px;padding:0 12px;border:1px solid #5b5850;border-radius:3px;background:none;color:var(--ink);font:500 13px/1 "Schibsted Grotesk",Arial,sans-serif;cursor:pointer;transition:border-color .15s,color .15s}
-.copy-btn:hover{border-color:var(--ink)}
-.copy-btn.done{border-color:#3c4a34;color:var(--ok)}
+.terminal{margin:14px 0 16px;border-radius:14px;background:var(--ink);color:var(--bone);overflow:hidden}
+.terminal-bar{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:13px 18px 12px 24px;border-bottom:2px solid var(--line-d);font:600 18px/1.2 var(--data);letter-spacing:.04em;color:var(--mist)}
+.terminal-bar span:first-child{color:var(--bone)}
+.terminal-bar .dot{display:inline-block;width:9px;height:9px;margin-right:9px;background:var(--enamel);transform:rotate(45deg)}
+.terminal-body{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:18px 18px 18px 24px}
+.terminal-body .cmd{display:flex;align-items:baseline;margin:0;min-width:0;font:500 16px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--bone);overflow-wrap:anywhere}
+.terminal-body .prompt{margin-right:10px;color:var(--hot);user-select:none}
+.prose .terminal-body code{background:none;border:0;border-radius:0;padding:0;color:var(--bone);font:inherit}
 
 /* controls table */
-.table-scroll{margin:14px 0 20px;border:1px solid var(--line);border-radius:4px;background:var(--up);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.data-table{width:100%;min-width:620px;border-collapse:collapse;font-size:15px;line-height:1.5}
-.data-table caption{text-align:left;padding:12px 16px;color:var(--dim);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line)}
-.data-table th,.data-table td{padding:12px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
-.data-table thead th{border-top:0;padding-top:11px;padding-bottom:11px;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
-.data-table tbody th{width:21%;font-weight:600;color:var(--ink);white-space:nowrap}
-.data-table td:nth-child(2){width:25%}
-.data-table tbody th small{display:block;margin-top:3px;font-size:12.5px;font-weight:400;color:var(--dim)}
-.data-table td{color:var(--dim)}
+.table-scroll{margin:22px 0 26px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.data-table{width:100%;min-width:640px;border-collapse:collapse;line-height:1.4}
+.data-table caption{text-align:left;padding:0 0 12px;font:700 18px/1.2 var(--data);letter-spacing:.09em;text-transform:uppercase;color:var(--tracer-ink)}
+.data-table th,.data-table td{text-align:left;padding:16px 18px 16px 0;border-top:1px solid var(--line);vertical-align:top}
+.data-table thead th{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding-top:14px;padding-bottom:14px;font:800 17px/1.1 var(--display);font-stretch:118%;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.data-table tbody th{width:20%;font-weight:600;color:var(--ink);white-space:nowrap}
+.data-table tbody th small{display:block;margin-top:6px;font:600 16px/1 var(--data);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.data-table td{color:var(--ink-2);font-size:16px}
+.data-table td:nth-child(2){width:24%}
 .data-table td strong{color:var(--ink);font-weight:600}
+.data-table tbody tr:last-child th,.data-table tbody tr:last-child td{border-bottom:2px solid var(--ink)}
 
 /* aim-point cards */
-.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:16px 0 20px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--line)}
-.mode-card{background:var(--up);padding:15px 18px 16px}
-.mode-card.is-default{box-shadow:inset 0 2px 0 var(--ember)}
-.mode-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
-.prose .mode-head h3{margin:0;font-size:18px}
-.mode-tag{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:500;white-space:nowrap}
-.mode-card.is-default .mode-tag{color:var(--ember)}
-.prose .mode-card p{font-size:15px;line-height:1.55;color:var(--dim);margin-bottom:8px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin:24px 0 28px;background:var(--ink);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.mode-card{background:var(--bone);padding:20px 24px 22px}
+.mode-card.is-default{background:var(--ink);color:var(--bone)}
+.mode-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.prose .mode-head h3{margin:0;font-size:clamp(24px,2.2vw,30px);color:inherit}
+.mode-tag{font:700 17px/1.1 var(--data);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.mode-card.is-default .mode-tag{color:var(--enamel)}
+.prose .mode-card p{font-size:16px;line-height:1.5;color:var(--ink-2);margin-bottom:10px;max-width:52ch}
+.prose .mode-card.is-default p{color:var(--mist)}
 .prose .mode-card p:last-child{margin-bottom:0}
-.prose .mode-use b{color:var(--ember);font-weight:600}
+.prose .mode-use b{color:var(--tracer);font-weight:700}
+.prose .mode-card.is-default .mode-use b{color:var(--hot)}
 
 /* requirements */
-.req-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:16px 0 20px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--line)}
-.req{background:var(--up);padding:14px 18px 16px}
-.req span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500}
-.req b{display:block;margin:5px 0 3px;font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
-.prose .req p{font-size:14px;line-height:1.5;color:var(--dim);margin:0}
+.req-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:24px 0 26px;background:var(--ink);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.req{background:var(--bone);padding:18px 18px 20px}
+.req span{display:block;font:700 16px/1.2 var(--data);letter-spacing:.09em;text-transform:uppercase;color:var(--tracer-ink)}
+.req b{display:block;margin:6px 0;font:700 clamp(28px,2.7vw,40px)/1 var(--data);color:var(--ink)}
+.prose .req p{font-size:14.5px;line-height:1.45;color:var(--ink-2);margin:0;max-width:30ch}
 
-/* troubleshooting */
-.trouble{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.trouble>div{padding:16px 18px 17px;border:1px solid var(--line);border-radius:4px;background:var(--up)}
-.prose .trouble h3{margin:0 0 7px;font-size:16px;line-height:1.35}
-.prose .trouble p{font-size:14.5px;line-height:1.6;color:var(--dim);margin:0}
+/* troubleshooting rows */
+.trouble{margin-top:24px;border-bottom:2px solid var(--ink)}
+.trouble>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px clamp(24px,3.4vw,56px);padding:22px 0 24px;border-top:2px solid var(--ink);align-items:baseline}
+.prose .trouble h3{margin:0;font-size:clamp(20px,1.9vw,27px);line-height:1.06;max-width:16ch}
+.prose .trouble p{font-size:16.5px;line-height:1.55;color:var(--ink-2);margin:0;max-width:62ch}
 
 /* FAQ */
-.guide-faq{margin-top:14px;border-bottom:1px solid var(--line)}
-.guide-faq details{border-top:1px solid var(--line)}
-.guide-faq summary{display:flex;align-items:baseline;gap:14px;position:relative;padding:15px 40px 15px 0;cursor:pointer;list-style:none;font-size:17px;font-weight:500;line-height:1.4;color:var(--ink)}
+.guide-faq{margin-top:22px}
+.guide-faq details{border-top:2px solid var(--ink);overflow:clip;overflow-clip-margin:8px}
+.guide-faq details:last-child{border-bottom:2px solid var(--ink)}
+.guide-faq summary{display:flex;align-items:baseline;gap:14px;padding:20px 0;font-weight:600;font-size:clamp(19px,1.5vw,22px);line-height:1.3;cursor:pointer;list-style:none;transition:padding .35s var(--out)}
+.guide-faq summary:hover{padding-left:12px}
 .guide-faq summary::-webkit-details-marker{display:none}
-.guide-faq summary:hover{color:var(--ember)}
-.guide-faq .q-num{flex:none;font:500 12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ember)}
-.guide-faq summary::after{content:"";position:absolute;right:8px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-.guide-faq details[open] summary::after{transform:rotate(225deg);margin-top:-2px;border-color:var(--ember)}
-.guide-faq .answer{padding:0 40px 20px 28px}
-.prose .guide-faq .answer p{font-size:15.5px;line-height:1.65;color:var(--dim);margin:0 0 8px}
+.guide-faq summary::after{content:"";flex:none;align-self:center;width:13px;height:13px;margin-left:auto;margin-right:8px;border:solid var(--tracer);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s var(--out)}
+.guide-faq details[open]:not(.closing) summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.guide-faq .q-num{flex:none;font:700 21px/1 var(--data);letter-spacing:.04em;color:var(--tracer-ink)}
+.guide-faq .answer{padding:0 48px 24px 40px;max-width:78ch}
+.prose .guide-faq .answer p{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 8px;max-width:none}
 .guide-faq .answer p:last-child{margin-bottom:0}
 
-/* end panel */
-.guide-end{padding-block:clamp(48px,7vw,88px) clamp(52px,7vw,92px);border-top:1px solid var(--line)}
-.cta-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px 48px;align-items:center;padding:clamp(24px,3.6vw,44px);border:1px solid var(--line);border-radius:4px;background:var(--up)}
-.cta-in h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin-bottom:12px}
-.cta-in p{font-size:16px;line-height:1.6;color:var(--dim);max-width:46ch}
-.end-actions{display:flex;flex-direction:column;gap:10px}
-.end-actions .btn.main{width:100%}
+/* next band */
+.next{display:grid;grid-template-columns:1.4fr 1fr}
+.next a{text-decoration:none;padding:clamp(34px,4.4vw,72px) var(--pad);display:flex;flex-direction:column;gap:14px;justify-content:space-between;min-height:clamp(210px,21vw,330px);transition:background .25s,color .25s}
+.next a span{font-size:17px}
+.next b{font:900 clamp(29px,4vw,62px)/.96 var(--display);font-stretch:125%;letter-spacing:-.03em}
+.next a.dark{background:var(--ink);color:var(--bone)}
+.next a.bone{background:var(--bone);color:var(--ink)}
+.next a:hover{background:var(--ink-2);color:var(--bone)}
+.next a:focus-visible{outline-offset:-10px;outline-width:4px}
+.next a.dark:focus-visible{outline-color:var(--enamel)}
+
+/* closing CTA */
+.guide-end{padding:clamp(56px,7vw,110px) var(--pad)}
+.cta-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px clamp(32px,5vw,80px);align-items:center;padding:clamp(26px,4vw,56px);border-radius:20px;background:var(--ink);color:var(--bone)}
+.cta-in h2{font-size:clamp(34px,4.6vw,72px);line-height:.94;font-weight:900;margin-bottom:16px;max-width:12ch}
+.cta-in p{font-size:17px;line-height:1.55;color:var(--mist);max-width:46ch}
+.end-actions{display:flex;flex-direction:column;gap:12px}
+.end-actions .btn.main{width:100%;font-size:clamp(19px,1.7vw,23px);padding:24px 28px}
 .end-row{display:flex;flex-wrap:wrap;gap:10px}
-.end-row .btn{flex:1 1 150px;min-height:44px;padding:0 14px;font-size:15px}
-.end-note{color:var(--dim);font-size:13.5px;line-height:1.3;text-align:center}
+.end-row .btn{flex:1 1 160px;min-height:50px;padding:0 14px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.end-note{color:var(--mist);font:600 18px/1.2 var(--data);letter-spacing:.04em;text-align:center}
+.cta-in .btn:not(.alt):not(.gumroad-button){--fill:var(--bone)}
+.cta-in .btn:not(.alt):not(.gumroad-button):hover{color:var(--ink)}
+.cta-in .btn.alt{--bg:transparent;--fill:var(--bone);color:var(--bone);box-shadow:inset 0 0 0 2px var(--enamel-deep)}
+.cta-in .btn.alt:hover{color:var(--ink)}
 
-/* release log strip above footer */
-.rel{background:var(--up);border-top:1px solid var(--line);padding-block:22px 24px;font-size:14px;line-height:1.75;color:var(--dim)}
-.rel-k{margin-right:8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);font-weight:600}
-.rel b{color:var(--ink);font-weight:600}
-
-@media(max-width:940px){
-  .layout{grid-template-columns:minmax(0,1fr);gap:28px}
-  .toc{position:static;padding:14px 16px 6px;border:1px solid var(--line);border-radius:4px;background:var(--up)}
-  .toc ol{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
-  .toc ol a{padding-top:9px;padding-bottom:9px}
-  .toc-cta{margin-top:14px}
-  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cta-in{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:680px){
-  .hud-grid,.trouble,.mode-grid,.req-grid{grid-template-columns:minmax(0,1fr)}
-  .steps>li{padding-left:36px}
-}
-@media(max-width:560px){
-  .toc ol{grid-template-columns:minmax(0,1fr)}
-  .flow{grid-template-columns:minmax(0,1fr)}
-  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .guide-faq .answer{padding-left:0;padding-right:8px}
-  .end-row{flex-direction:column}
-  .end-row .btn{flex:1 1 auto;width:100%}
-}
+/* release log + further reading */
+.rel{background:var(--bone);border-top:2px solid var(--ink);padding:20px var(--pad) 22px;font-size:15px;line-height:1.75;color:var(--ink-2)}
+.rel-k{margin-right:8px;font:700 18px/1 var(--data);letter-spacing:.09em;text-transform:uppercase;color:var(--tracer-ink)}
+.rel b{font:700 19px/1 var(--data);letter-spacing:.02em;color:var(--ink);margin-right:2px}
+.further{padding:22px var(--pad) 26px;font-size:16px;color:var(--ink-2)}
+.further a{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--tracer);text-decoration-thickness:2px;text-underline-offset:3px}
+.further a:hover{color:var(--tracer-ink)}
 
 /* Gumroad overlay buttons keep the site look */
-a.gumroad-button{display:inline-flex !important;align-items:center !important;justify-content:center !important;min-height:48px !important;padding:0 24px !important;border:1px solid #5b5850 !important;border-radius:3px !important;background:transparent !important;background-image:none !important;color:var(--ink) !important;font:600 16px/1 "Schibsted Grotesk",Arial,sans-serif !important;text-transform:none !important;letter-spacing:0 !important;text-shadow:none !important;box-shadow:none !important}
-a.gumroad-button:hover{border-color:var(--ink) !important}
-a.gumroad-button.go{background:var(--ember) !important;border-color:var(--ember) !important;color:#17120f !important}
-a.gumroad-button.go:hover{background:#ee8352 !important}
+a.gumroad-button{display:inline-flex !important;align-items:center !important;justify-content:center !important;min-height:50px !important;padding:0 22px !important;border:0 !important;border-radius:4px !important;background:var(--tracer) !important;background-image:none !important;color:#fff !important;font:600 16px/1 var(--body) !important;text-transform:none !important;letter-spacing:0 !important;text-shadow:none !important;box-shadow:none !important}
+a.gumroad-button:hover{background:var(--ink) !important;color:#fff !important}
+.cta-in a.gumroad-button:hover{background:var(--bone) !important;color:var(--ink) !important}
 a.gumroad-button .logo-full{display:none !important}
+
+@media(max-width:1180px){
+  .links{display:none;position:absolute;inset:100% 0 auto;background:var(--enamel);flex-direction:column;gap:0;padding:8px var(--pad) 28px;border-bottom:3px solid var(--ink)}
+  .links.open{display:flex}
+  .links a{font:800 29px/1 var(--display);font-stretch:125%;padding:15px 0;background-image:none}
+  .links a[aria-current]{color:#a81f05}
+  .menu{display:block;order:3;margin-left:-14px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row>.note{max-width:60ch}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .req-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trouble>div{grid-template-columns:minmax(0,1fr);gap:8px}
+  .prose .trouble h3{max-width:none}
+  .cta-in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:860px){
+  :root{--bar:62px}
+  .nav{gap:14px}
+  .nav .btn{padding:13px;font-size:15px}
+  .brand{font-size:17px;gap:8px}
+  .brand svg{width:28px}
+  .menu{margin:0 -10px 0 -8px}
+  .last .btn{width:100%}
+  .g-hero h1{font-size:19vw;font-stretch:94%;white-space:normal;line-height:.86}
+  .g-top{grid-template-columns:minmax(0,1fr)}
+  .meta{justify-content:space-between;gap:10px 20px;border-top:2px solid var(--ink);padding-top:14px}
+  .meta dd{font-size:23px}
+  .art{display:block;padding-top:0}
+  .toc{display:contents}
+  .toc-in{position:sticky;top:var(--bar);z-index:20;margin:0 calc(var(--pad)*-1) 24px;background:var(--bone);border-bottom:2px solid var(--ink)}
+  .art .toc h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .toc nav{display:flex;overflow-x:auto;padding:0 calc(var(--pad) - 12px);scrollbar-width:none}
+  .toc nav::-webkit-scrollbar{display:none}
+  .toc nav a,.toc nav a.on{flex:none;border:0;padding:14px 12px 11px;white-space:nowrap;border-bottom:4px solid transparent;font-size:16px}
+  .toc nav a:hover{border-color:transparent}
+  .toc nav a.on{border-color:var(--tracer)}
+  .toc nav a:focus-visible{outline-offset:-4px}
+  .toc-cta{margin:0 0 36px}
+  .art article>section{scroll-margin-top:56px}
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .glance>div{padding:15px 16px 17px}
+  .glance dd{font-size:clamp(30px,8vw,44px)}
+  .hud-grid,.mode-grid{grid-template-columns:minmax(0,1fr)}
+  .steps>li{grid-template-columns:58px minmax(0,1fr);column-gap:12px;padding:18px 0 20px}
+  .steps>li::before{font-size:44px;font-stretch:100%}
+  .terminal-bar{padding:12px 16px 11px 18px;font-size:16px}
+  .terminal-body{padding:15px 16px 16px 18px}
+  .terminal-body .cmd{font-size:14.5px}
+  .guide-faq .answer{padding:0 8px 22px 36px}
+  .next{grid-template-columns:minmax(0,1fr)}
+  .next a{min-height:190px}
+  .foot{gap:16px 24px}
+}
+@media(max-width:560px){
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guide-faq summary{font-size:18px;gap:10px}
+  .guide-faq .answer{padding:0 4px 20px 0}
+  .end-row{flex-direction:column}
+  .end-row .btn{flex:1 1 auto;width:100%}
+  .acts .btn{flex:1 1 auto}
+}
+@media(max-width:380px){
+  .nav{gap:10px}
+  .brand{font-size:15px}
+  .brand svg{width:24px}
+  .nav .btn{padding:12px 10px;font-size:14px}
+  .prose h2{font-size:26px}
+  .cta-in h2{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wtassist.net/guide.html#article","headline":"WT Assist Guide — ESP, aimbot and fire control for War Thunder on macOS","description":"Every HUD field explained, the install in six steps, controls, aim points, RAGE tuning, troubleshooting and an FAQ for Mac players.","image":"https://wtassist.net/assets/og.jpg","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"en","mainEntityOfPage":"https://wtassist.net/guide.html","author":{"@type":"Organization","name":"WT Assist","url":"https://wtassist.net/"},"publisher":{"@type":"Organization","name":"WT Assist","logo":{"@type":"ImageObject","url":"https://wtassist.net/assets/og.jpg"}},"about":{"@type":"SoftwareApplication","name":"WT Assist","applicationCategory":"GameApplication","operatingSystem":"macOS 14+ (Apple Silicon M1–M4)","softwareVersion":"1.0.12"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://wtassist.net/guide.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does WT Assist run on Intel Macs?","acceptedAnswer":{"@type":"Answer","text":"No. WT Assist needs macOS 14 or newer on Apple Silicon (M1–M4). There is no Intel, Windows or Linux build yet."}},{"@type":"Question","name":"Does it work with War Thunder from Steam?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use War Thunder through Steam or the standalone launcher, in Ground Battles — Realistic and Arcade are both supported. The overlay finds the game window in windowed and fullscreen modes."}},{"@type":"Question","name":"Is it a screen-capture aimbot?","acceptedAnswer":{"@type":"Answer","text":"No. Screen-capture cheats only see pixels that are already visible. WT Assist reads War Thunder's live unit objects, camera matrices and shell selector from outside the game, which is how it draws unspotted enemies in Realistic with exact 3D boxes, timers and terrain line of sight."}},{"@type":"Question","name":"Can I get banned?","acceptedAnswer":{"@type":"Answer","text":"Any third-party cheat carries some risk, and nobody can honestly promise otherwise. WT Assist keeps its footprint small: it reads memory from outside the game, writes nothing, injects nothing, hooks nothing and moves the mouse with ordinary macOS events. Use it at your own risk."}},{"@type":"Question","name":"Can I use one license on two Macs?","acceptedAnswer":{"@type":"Answer","text":"One purchase is one key, bound to one Mac the first time you register in the launcher. Reinstalling on the same Mac is fine. When you move to a new Mac, support handles a free device reset and you log in again."}},{"@type":"Question","name":"Do I aim and click myself?","acceptedAnswer":{"@type":"Answer","text":"No. Hold the aim key: RAGE locks the closest enemy in your FOV circle, leads and compensates drop for your loaded shell, waits for the turret to align and reads SHOT CLEAR, then fires through normal macOS mouse events. Release the key to take over at any moment."}},{"@type":"Question","name":"Is there a free trial?","acceptedAnswer":{"@type":"Answer","text":"There is no free tier, but 24-hour trial keys are available on request in the forum's Support & Bug Reports board. Every paid plan — $19.99 Monthly, $89.99 Yearly, $179.99 Lifetime — includes every feature."}},{"@type":"Question","name":"Where is the changelog?","acceptedAnswer":{"@type":"Answer","text":"The release log on the overview page lists every public build; v1.0.12 (29 Dec 2026) is the current version."}}]}]}
@@ -223,52 +381,56 @@ a.gumroad-button .logo-full{display:none !important}
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="raven" viewBox="0 0 64 64">
-    <path fill="currentColor" d="M3 33 13 13 30 7 44 16 62 30 41 30 32 37 37 53 25 44 21 60 11 45Z"/>
-    <path fill="currentColor" d="M42 33.5H56L37 40 35.5 38Z"/>
-    <path fill="#151514" d="M29 19 40 22.5 31.5 25.5Z"/>
-    <path fill="none" stroke="#151514" stroke-width="1.6" d="M13 13 20 31 11 45M20 31 25 44M20 31 32 37"/>
-  </symbol>
-</svg>
 
-<header class="bar"><div class="w">
-  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a>
-  <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="forum.html">Forum</a><a href="guide.html" aria-current="page">Guides</a><a href="holdover.html">Calculators</a><a href="config.html">Config</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="index.html#pricing">Pricing</a></nav>
-</div></header>
-<div class="stat"><div class="w"><span><a href="status.html"><b>Overlay 1.0.12</b></a> supports War Thunder 2.53.0.47</span><span>Last checked 30 December 2026</span><span>macOS 14+ Apple Silicon, external read-only</span></div></div>
+<header class="nav" id="nav">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 34 26" aria-hidden="true"><path fill="currentColor" d="M0 26 9 6C12 1 20-1 25 4l9 8-13 2-7 12z"/><circle cx="19" cy="7.6" r="2.3" fill="#d62b0a"/></svg>
+    WT Assist
+  </a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="index.html#hud">HUD</a><a href="guide.html" aria-current="page">Guide</a><a href="holdover.html">Tools</a><a href="status.html">Status</a><a href="forum.html">Forum</a><a href="index.html#pricing">Pricing</a>
+  </nav>
+  <a class="btn alt" href="index.html#pricing">Get the app</a>
+  <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</header>
 
 <main id="main" tabindex="-1">
-<section class="phead">
-  <div class="w">
-    <p class="kick">Guide</p>
-    <h1>WT Assist Guide</h1>
-    <p class="lede">ESP, aimbot and fire control for War Thunder on macOS. Everything the cheat draws, how to install it cleanly, and how to tune RAGE on Apple Silicon — written for Mac players, not changelogs.</p>
-    <div class="acts">
-      <a class="btn go" href="index.html#pricing">Get a key</a>
-      <a class="btn" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher</a>
+<div class="g-hero">
+  <p class="kick">Guide</p>
+  <h1>WT Assist Guide</h1>
+  <div class="g-top">
+    <div>
+      <p class="lede">ESP, aimbot and fire control for War Thunder on macOS. Everything the cheat draws, how to install it cleanly, and how to tune RAGE on Apple Silicon — written for Mac players, not changelogs.</p>
+      <div class="acts">
+        <a class="btn" href="index.html#pricing">Get a key</a>
+        <a class="btn alt" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher</a>
+      </div>
     </div>
-    <p class="gmeta"><span>Updated <b>29 Dec 2026</b></span><span>Applies to <b>v1.0.12</b></span><span>About <b>16 min</b> read</span></p>
+    <dl class="meta">
+      <div><dt>Updated</dt><dd>29 Dec 2026</dd></div>
+      <div><dt>Applies to</dt><dd>v1.0.12</dd></div>
+      <div><dt>Read time</dt><dd>About 16 min</dd></div>
+    </dl>
   </div>
-</section>
+  <canvas id="gScene" role="img" aria-label="Side view: a tank fires on a distant enemy. The shell climbs along an arc above the straight line and lands on the LOCK DROP / LEAD marker while the HUD reads SHOT CLEAR."></canvas>
+</div>
 
-<div class="w layout">
+<div class="art">
   <aside class="toc">
-    <nav aria-label="On this page">
-      <p class="toc-title">On this page</p>
-      <ol>
-        <li><a href="#overview"><span>01</span>What WT Assist is</a></li>
-        <li><a href="#hud"><span>02</span>Reading the overlay</a></li>
-        <li><a href="#install"><span>03</span>Install step by step</a></li>
-        <li><a href="#controls"><span>04</span>Controls</a></li>
-        <li><a href="#aim-points"><span>05</span>Aim points</a></li>
-        <li><a href="#tuning"><span>06</span>Tuning RAGE &amp; views</a></li>
-        <li><a href="#requirements"><span>07</span>System requirements</a></li>
-        <li><a href="#troubleshooting"><span>08</span>Troubleshooting</a></li>
-        <li><a href="#faq"><span>09</span>FAQ for Mac players</a></li>
-      </ol>
-    </nav>
+    <div class="toc-in">
+      <h2>On this page</h2>
+      <nav aria-label="On this page">
+        <a href="#overview"><span>01</span>What WT Assist is</a>
+        <a href="#hud"><span>02</span>Reading the overlay</a>
+        <a href="#install"><span>03</span>Install step by step</a>
+        <a href="#controls"><span>04</span>Controls</a>
+        <a href="#aim-points"><span>05</span>Aim points</a>
+        <a href="#tuning"><span>06</span>Tuning RAGE &amp; views</a>
+        <a href="#requirements"><span>07</span>System requirements</a>
+        <a href="#troubleshooting"><span>08</span>Troubleshooting</a>
+        <a href="#faq"><span>09</span>FAQ for Mac players</a>
+      </nav>
+    </div>
     <div class="toc-cta">
       <span class="toc-cta-tag">24-hour trial key</span>
       <p>Test the full cheat in live matches before you buy.</p>
@@ -316,12 +478,15 @@ a.gumroad-button .logo-full{display:none !important}
         <li>No per-view calibration, and nothing to click inside the overlay during a battle.</li>
       </ul>
 
-      <div class="callout">
-        <span class="callout-tag">External, not invisible</span>
-        <p>Keeping the footprint small lowers the risk; it does not make it zero. Any third-party cheat carries some risk, and nobody can honestly promise otherwise. <strong>Use it at your own risk</strong> — the full answer is in the <a href="index.html#faq">FAQ</a>.</p>
+      <div class="row">
+        <div>
+          <p>Every plan includes the same system: ESP for all contacts, RAGE fire control, shell-aware ballistics, 164-map terrain line of sight, the tactical overlay and the live <kbd>INSERT</kbd> menu. There are no feature tiers — pick 30 days, 365 days or lifetime on the <a href="index.html#pricing">pricing page</a>.</p>
+        </div>
+        <aside class="note dark">
+          <h3>External, not invisible</h3>
+          <p>Keeping the footprint small lowers the risk; it does not make it zero. Any third-party cheat carries some risk, and nobody can honestly promise otherwise. <strong>Use it at your own risk</strong> — the full answer is in the <a href="index.html#faq">FAQ</a>.</p>
+        </aside>
       </div>
-
-      <p>Every plan includes the same system: ESP for all contacts, RAGE fire control, shell-aware ballistics, 164-map terrain line of sight, the tactical overlay and the live <kbd>INSERT</kbd> menu. There are no feature tiers — pick 30 days, 365 days or lifetime on the <a href="index.html#pricing">pricing page</a>.</p>
     </section>
     <section class="guide-section" id="hud">
       <p class="eyebrow"><span class="idx">02</span> Reading the overlay</p>
@@ -355,25 +520,31 @@ a.gumroad-button .logo-full{display:none !important}
       </ul>
 
       <h3>SHOT CLEAR vs SHOT BLOCKED</h3>
-      <p>Before RAGE releases a shot, the line of fire is checked against the terrain heightfields of 164 maps and against every vehicle on the field, including allies. The HUD gives you the verdict before you fire:</p>
-      <ul class="bullets">
-        <li><span class="chip ok">SHOT CLEAR</span> — nothing blocks the line. RAGE may release the shot once the turret is inside the fire gate.</li>
-        <li><span class="chip bad">SHOT BLOCKED</span> — something is in the way. The tag names the blocker: terrain, or a vehicle such as <code>BLOCKED (ally: 2S25M)</code>. RAGE holds fire until the line is clear again.</li>
-        <li><span class="chip grey">NO-LOS</span> — the target itself is hidden from your position. Move up or shift sideways until the contact is drawn as a clear target again.</li>
-      </ul>
-
-      <div class="callout">
-        <span class="callout-tag">Why the call can change with your view</span>
-        <p>A low crest that blocks the shot from third person may clear when you rise into the scope, and the opposite happens when you settle back down. The check uses your live camera position, so believe the call from the view you are about to shoot in — and remember that an ally crossing the line is enough to hold fire.</p>
+      <div class="row">
+        <div>
+          <p>Before RAGE releases a shot, the line of fire is checked against the terrain heightfields of 164 maps and against every vehicle on the field, including allies. The HUD gives you the verdict before you fire:</p>
+          <ul class="bullets">
+            <li><span class="chip ok">SHOT CLEAR</span> — nothing blocks the line. RAGE may release the shot once the turret is inside the fire gate.</li>
+            <li><span class="chip bad">SHOT BLOCKED</span> — something is in the way. The tag names the blocker: terrain, or a vehicle such as <code>BLOCKED (ally: 2S25M)</code>. RAGE holds fire until the line is clear again.</li>
+            <li><span class="chip grey">NO-LOS</span> — the target itself is hidden from your position. Move up or shift sideways until the contact is drawn as a clear target again.</li>
+          </ul>
+        </div>
+        <aside class="note line">
+          <h3>Why the call can change with your view</h3>
+          <p>A low crest that blocks the shot from third person may clear when you rise into the scope, and the opposite happens when you settle back down. The check uses your live camera position, so believe the call from the view you are about to shoot in — and remember that an ally crossing the line is enough to hold fire.</p>
+        </aside>
       </div>
 
       <h3>The LOCK DROP / LEAD marker</h3>
-      <p>A lock marker is not simply parked on the target. It is placed where the gun actually has to point: above a distant target by the shell drop, and ahead of a moving one by the lead, both in metres. The overlay moves the marker to that solved point and labels the lock with the drop and lead it is compensating for.</p>
-      <p>A marker floating above a tank at long range is not an error — it is the arc your shell will fly. Watch what happens when you hold the aim key: RAGE slews the turret toward the marker and only fires when the turret has caught up inside the 0.55 m fire gate and the shot line reads SHOT CLEAR. If the marker sits high while the turret is still moving, the shot has not been released yet.</p>
-
-      <div class="callout">
-        <span class="callout-tag">Drop and lead follow the loaded shell</span>
-        <p>Muzzle velocity follows your live shell selector rather than a fixed estimate, and quadratic drag is integrated for the time of flight. Switch from a fast sabot to a slower high-explosive round and the trajectory preview, the marker and the fire solution move with it.</p>
+      <div class="row">
+        <div>
+          <p>A lock marker is not simply parked on the target. It is placed where the gun actually has to point: above a distant target by the shell drop, and ahead of a moving one by the lead, both in metres. The overlay moves the marker to that solved point and labels the lock with the drop and lead it is compensating for.</p>
+          <p>A marker floating above a tank at long range is not an error — it is the arc your shell will fly. Watch what happens when you hold the aim key: RAGE slews the turret toward the marker and only fires when the turret has caught up inside the 0.55 m fire gate and the shot line reads SHOT CLEAR. If the marker sits high while the turret is still moving, the shot has not been released yet.</p>
+        </div>
+        <aside class="note red">
+          <h3>Drop and lead follow the loaded shell</h3>
+          <p>Muzzle velocity follows your live shell selector rather than a fixed estimate, and quadratic drag is integrated for the time of flight. Switch from a fast sabot to a slower high-explosive round and the trajectory preview, the marker and the fire solution move with it.</p>
+        </aside>
       </div>
     </section>
 
@@ -421,20 +592,23 @@ a.gumroad-button .logo-full{display:none !important}
         </li>
       </ol>
 
-      <div class="callout">
-        <span class="callout-tag">What the installer changes</span>
-        <p>Only three places on your Mac: the private Python environment in <code>~/.wtassist/venv</code>, the launcher in <code>~/Library/Application Support/WTAssist</code>, and the shortcuts on your Desktop. Nothing inside War Thunder is modified, and no driver or kernel extension is installed.</p>
-        <p>The launcher is a direct download from wtassist.net rather than the App Store. If macOS warns about an app from the internet the first time, right-click (Control-click) <strong>WT Assist.app</strong> and choose <strong>Open</strong>.</p>
+      <div class="row" style="margin-top:34px">
+        <div>
+          <h3 style="margin-top:0">First-launch checklist</h3>
+          <ul class="bullets">
+            <li><strong>Launcher finished</strong> — WT Assist.app opens, accepts your login and starts the helper and overlay without an error.</li>
+            <li><strong>Overlay on</strong> — boxes and labels appear over the battle; <kbd>F8</kbd> toggles them without stopping the overlay.</li>
+            <li><strong>Live data</strong> — distances and timers change as vehicles move and reload.</li>
+            <li><strong>Fire control</strong> — holding the aim key slews toward the LOCK marker and fires only on SHOT CLEAR.</li>
+            <li><strong>Live menu</strong> — <kbd>INSERT</kbd> opens and closes the panel, and changes apply immediately.</li>
+          </ul>
+        </div>
+        <aside class="note line">
+          <h3>What the installer changes</h3>
+          <p>Only three places on your Mac: the private Python environment in <code>~/.wtassist/venv</code>, the launcher in <code>~/Library/Application Support/WTAssist</code>, and the shortcuts on your Desktop. Nothing inside War Thunder is modified, and no driver or kernel extension is installed.</p>
+          <p>The launcher is a direct download from wtassist.net rather than the App Store. If macOS warns about an app from the internet the first time, right-click (Control-click) <strong>WT Assist.app</strong> and choose <strong>Open</strong>.</p>
+        </aside>
       </div>
-
-      <h3>First-launch checklist</h3>
-      <ul class="bullets">
-        <li><strong>Launcher finished</strong> — WT Assist.app opens, accepts your login and starts the helper and overlay without an error.</li>
-        <li><strong>Overlay on</strong> — boxes and labels appear over the battle; <kbd>F8</kbd> toggles them without stopping the overlay.</li>
-        <li><strong>Live data</strong> — distances and timers change as vehicles move and reload.</li>
-        <li><strong>Fire control</strong> — holding the aim key slews toward the LOCK marker and fires only on SHOT CLEAR.</li>
-        <li><strong>Live menu</strong> — <kbd>INSERT</kbd> opens and closes the panel, and changes apply immediately.</li>
-      </ul>
     </section>
     <section class="guide-section" id="controls">
       <p class="eyebrow"><span class="idx">04</span> Controls</p>
@@ -513,12 +687,15 @@ a.gumroad-button .logo-full{display:none !important}
         </article>
       </div>
 
-      <div class="callout">
-        <span class="callout-tag">Pick the point, then let the gate do its job</span>
-        <p>RAGE does not spray at a target while the turret is still slewing. It holds fire until the aim is inside the fire gate (0.55 m by default), the line reads SHOT CLEAR and the solver has accounted for drop and lead. When a tank is hull-down, Turret puts the round where the visible armour is; against a side-on tank, Auto goes for the hull side instead of the suspension.</p>
+      <div class="row">
+        <div>
+          <p>All four modes live under <strong>Aim Point (tank)</strong> in the <kbd>INSERT</kbd> menu and can be switched between spawns or mid-battle.</p>
+        </div>
+        <aside class="note dark">
+          <h3>Pick the point, then let the gate do its job</h3>
+          <p>RAGE does not spray at a target while the turret is still slewing. It holds fire until the aim is inside the fire gate (0.55 m by default), the line reads SHOT CLEAR and the solver has accounted for drop and lead. When a tank is hull-down, Turret puts the round where the visible armour is; against a side-on tank, Auto goes for the hull side instead of the suspension.</p>
+        </aside>
       </div>
-
-      <p>All four modes live under <strong>Aim Point (tank)</strong> in the <kbd>INSERT</kbd> menu and can be switched between spawns or mid-battle.</p>
     </section>
 
     <section class="guide-section" id="tuning">
@@ -554,6 +731,7 @@ a.gumroad-button .logo-full{display:none !important}
         <li><strong>Your mouse stays free</strong> — the overlay is click-through, so it never steals a click from the game.</li>
       </ul>
     </section>
+
     <section class="guide-section" id="requirements">
       <p class="eyebrow"><span class="idx">07</span> Requirements</p>
       <h2>System requirements for Mac players</h2>
@@ -574,7 +752,6 @@ a.gumroad-button .logo-full{display:none !important}
         <li><strong>Other platforms</strong> — there is no Windows, Linux or Intel build yet. One license covers one Mac.</li>
       </ul>
     </section>
-
     <section class="guide-section" id="troubleshooting">
       <p class="eyebrow"><span class="idx">08</span> Troubleshooting</p>
       <h2>Mac player problems, fixed.</h2>
@@ -667,104 +844,195 @@ a.gumroad-button .logo-full{display:none !important}
   </article>
 </div>
 
+<nav class="next" aria-label="Next">
+  <a class="dark" href="holdover.html"><span>Next, calculate a holdover for your own gun</span><b>Open the holdover calculator</b></a>
+  <a class="bone" href="download.html"><span>No app yet?</span><b>Download WT Assist</b></a>
+</nav>
+
 <section class="guide-end" aria-labelledby="end-title">
-  <div class="w">
-    <div class="cta-in">
-      <div>
-        <h2 id="end-title">Enough reading. Go spot something.</h2>
-        <p>Every plan includes the full cheat — ESP, RAGE fire control, ballistics, terrain LOS and the live menu. One key covers one Mac, and 24-hour trial keys are available on request.</p>
+  <div class="cta-in">
+    <div>
+      <h2 id="end-title">Enough reading. Go spot something.</h2>
+      <p>Every plan includes the full cheat — ESP, RAGE fire control, ballistics, terrain LOS and the live menu. One key covers one Mac, and 24-hour trial keys are available on request.</p>
+    </div>
+    <div class="end-actions">
+      <a class="btn go main" href="index.html#pricing">Get a key</a>
+      <div class="end-row">
+        <a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Buy yearly — $89.99</a>
+        <a class="btn alt" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher</a>
       </div>
-      <div class="end-actions">
-        <a class="btn go main" href="index.html#pricing">Get a key</a>
-        <div class="end-row">
-          <a class="btn gumroad-button" href="https://simcolabs.gumroad.com/l/wt-assist-yearly" target="_blank" rel="noopener">Buy yearly — $89.99</a>
-          <a class="btn" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download launcher</a>
-        </div>
-        <span class="end-note">v1.0.12 · Apple Silicon · 24-hour trial keys on request</span>
-      </div>
+      <span class="end-note">v1.0.12 · Apple Silicon · 24-hour trial keys on request</span>
     </div>
   </div>
 </section>
 </main>
 
-<section class="rel" id="changelog" aria-label="Release history"><div class="w"><p><span class="rel-k">Releases</span> <b>v1.0.12</b> latest: faster LOS at 300+ units, missile fire cadence, exact trigger-frame tolerance · <b>v1.0.11</b> projection audit, retina/window-capture safe, tiny far boxes · <b>v1.0.10</b> smoothed lead velocity, richer telemetry, wreck fix · <b>v1.0.9</b> spawn-protection RAGE, SAM aiming, terminal skin · <b>v1.0.7</b> reload-aware RAGE, LOCK label, 3D air lead · <b>v1.0.6</b> far labels · <b>v1.0.5</b> loop guard</p></div></section>
+<section class="rel" id="changelog" aria-label="Release history"><p><span class="rel-k">Releases</span> <b>v1.0.12</b> latest: faster LOS at 300+ units, missile fire cadence, exact trigger-frame tolerance · <b>v1.0.11</b> projection audit, retina/window-capture safe, tiny far boxes · <b>v1.0.10</b> smoothed lead velocity, richer telemetry, wreck fix · <b>v1.0.9</b> spawn-protection RAGE, SAM aiming, terminal skin · <b>v1.0.7</b> reload-aware RAGE, LOCK label, 3D air lead · <b>v1.0.6</b> far labels · <b>v1.0.5</b> loop guard</p></section>
+<section class="further" aria-label="Further reading"><p>Further reading: <a href="war-thunder-cheat-mac.html">War Thunder cheats on Mac — what actually works</a> · <a href="config.html">Overlay builder</a> · <a href="wt-assist-review.html">WT Assist review</a></p></section>
 
-<section class="w" style="border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:15px"><p>Further reading: <a href="war-thunder-cheat-mac.html" style="color:var(--ember)">War Thunder cheats on Mac — what actually works</a> · <a href="config.html" style="color:var(--ember)">Overlay builder</a> · <a href="wt-assist-review.html" style="color:var(--ember)">WT Assist review</a></p></section>
-
-<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — the external cheat overlay for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, aimbot fire control. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="config.html">Config</a> · <a href="shells.html">Shells</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
-
+<footer class="red">
+  <div class="last">
+    <h2>Now try it on a bot.</h2>
+    <a class="btn" href="index.html#pricing">Get WT Assist</a>
+  </div>
+  <div class="foot">
+    <nav aria-label="Footer">
+      <a href="guide.html" aria-current="page">Guide</a><a href="holdover.html">Holdover</a><a href="shells.html">Shells</a><a href="config.html">Config</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="wt-assist-review.html">Review</a><a href="forum.html">Forum</a><a href="index.html#pricing">Pricing</a>
+    </nav>
+    <span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.<br>Overlay 1.0.12 · War Thunder 2.53.0.47 · macOS 14+ on Apple silicon</span>
+  </div>
+  <div class="word" aria-hidden="true">WT ASSIST</div>
+</footer>
 <script>
 (() => {
-  const m = document.getElementById('menu'), n = document.getElementById('nav');
-  const set = o => { n.classList.toggle('open', o); m.setAttribute('aria-expanded', String(o)); };
-  m.addEventListener('click', () => set(!n.classList.contains('open')));
-  n.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
-})();
+  const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* copy the install command */
-document.querySelectorAll("[data-copy]").forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    var el = document.getElementById(btn.getAttribute("data-copy"));
-    if (!el) return;
-    var text = el.textContent.trim();
-    var done = function (ok) {
-      btn.textContent = ok ? "Copied" : "Select + copy";
-      btn.classList.toggle("done", !!ok);
-      window.setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1800);
-    };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
-    } else { fallback(); }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "-100px";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-      document.body.removeChild(ta);
-      done(ok);
-    }
-  });
-});
+  /* mobile menu */
+  const nav = $('nav'), links = $('links'), menuBtn = $('menu');
+  const setMenu = o => { links.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', String(o)); };
+  menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener('click', e => { if (links.classList.contains('open') && !nav.contains(e.target)) setMenu(false); });
 
-/* table of contents scroll-spy */
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
-  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
-  if (!secs.length) return;
-  var current = null;
-  function setCurrent(id) {
-    if (id === current) return;
-    current = id;
-    links.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
+  /* copy the install command */
+  $$('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = $(btn.getAttribute('data-copy'));
+      if (!el) return;
+      const text = el.textContent.trim();
+      const done = ok => {
+        btn.textContent = ok ? 'Copied' : 'Select + copy';
+        btn.classList.toggle('done', !!ok);
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+      };
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove(); done(ok);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => done(true), fallback);
+      } else fallback();
     });
-  }
-  function update() {
-    var y = window.scrollY + 120;
-    var id = secs[0].id;
-    for (var i = 0; i < secs.length; i++) {
-      var top = secs[i].getBoundingClientRect().top + window.scrollY;
-      if (top <= y) id = secs[i].id;
+  });
+
+  /* FAQ: animate open and close, a second click reverses it */
+  $$('.guide-faq details').forEach(d => {
+    const sum = d.querySelector('summary'); let an;
+    sum.addEventListener('click', e => {
+      if (RM) return;
+      e.preventDefault();
+      const open = !d.open || d.classList.contains('closing'), from = d.offsetHeight;
+      an && an.cancel(); d.classList.toggle('closing', !open); d.open = true;
+      const edge = d.offsetHeight - d.clientHeight, to = open ? d.offsetHeight : sum.offsetHeight + edge;
+      an = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' });
+      an.onfinish = () => { d.open = open; d.classList.remove('closing'); };
+    });
+  });
+
+  /* scroll: header progress line + contents highlight */
+  const tocNav = document.querySelector('.toc nav');
+  const tocA = $$('.toc nav a');
+  const secs = tocA.map(a => $(a.getAttribute('href').slice(1)));
+  const article = document.querySelector('.art article');
+  let tocI = -1, tick = 0;
+  const onScroll = () => {
+    tick = 0;
+    const r = article.getBoundingClientRect();
+    const span = Math.max(1, r.height - innerHeight);
+    nav.style.setProperty('--sp', clamp(-r.top / span, 0, 1));
+    let i = 0;
+    secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) i = k; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secs.length - 1;
+    if (i !== tocI) {
+      tocI = i;
+      tocA.forEach((a, k) => { a.classList.toggle('on', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      const cur = tocA[i], wrap = cur.parentNode;
+      if (wrap.scrollWidth > wrap.clientWidth + 1) {
+        const left = cur.offsetLeft - (wrap.clientWidth - cur.offsetWidth) / 2;
+        wrap.scrollTo({ left: Math.max(0, left), behavior: RM ? 'auto' : 'smooth' });
+      }
     }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = secs[secs.length - 1].id;
-    setCurrent(id);
-  }
-  var ticking = false;
-  window.addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { ticking = false; update(); });
-  }, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  };
+  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(onScroll); }, { passive: true });
+  addEventListener('resize', onScroll);
+
+  /* hero illustration: shell arc, ESP box and lock marker from the guide */
+  const cv = $('gScene');
+  const drawScene = () => {
+    if (!cv) return;
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2), c = cv.getContext('2d');
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const TAU = Math.PI * 2, RED = '#d62b0a', INK = '#0e1f1c', BONE = '#f1f6f0', DATA = '"Saira Extra Condensed","Arial Narrow",sans-serif';
+    const small = w < 700, s = small ? Math.min(w / 52, 8.4) : clamp(w / 96, 8.5, 15);
+    const gy = h * (small ? 0.8 : 0.82);
+    /* hills */
+    ['#a5c6b9', '#7fa798', '#5b8778'].forEach((col, k) => {
+      c.fillStyle = col; c.beginPath(); const y = h * 0.74; c.moveTo(0, y + 2);
+      for (let x = 0; x <= w + 8; x += 8) { const u = x / Math.max(w, 700); c.lineTo(x, y - h * 0.38 * (0.95 - k * 0.3) * (0.62 + 0.24 * Math.sin(u * 7.3 + k * 2.1) + 0.14 * Math.sin(u * 17 + k * 4))); }
+      c.lineTo(w + 8, y + 2); c.closePath(); c.fill();
+    });
+    /* ground */
+    const g = c.createLinearGradient(0, h * 0.72, 0, h); g.addColorStop(0, '#4f7d6d'); g.addColorStop(1, INK);
+    c.fillStyle = g; c.fillRect(0, h * 0.735, w, h);
+    /* tank */
+    const poly = p => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.fill(); };
+    const tank = (x, y, sc, dir) => {
+      c.save(); c.translate(x, y); c.scale(sc * dir, sc); c.fillStyle = '#0c1f1a';
+      poly([[-3.1, 0], [2.7, 0], [3.65, -.62], [3.5, -1.05], [2.5, -1.6], [-3.2, -1.62], [-3.7, -1.2], [-3.6, -.5]]);
+      poly([[-1.9, -1.55], [-1.75, -2.15], [-1.2, -2.5], [.7, -2.5], [1.5, -2.25], [1.75, -1.55]]);
+      c.fillRect(-.9, -2.82, .8, .4); c.fillRect(1.4, -2.13, 3.6, .18); c.fillRect(4.75, -2.21, .45, .34); c.fillRect(-1.62, -4.1, .05, 1.9);
+      c.fillStyle = '#3d6456'; c.fillRect(-3.3, -1.12, 6.7, .1); c.fillRect(-1.2, -2.5, 1.9, .1);
+      c.fillStyle = '#36584d'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(-2.7 + i * 1.06, i % 5 ? -.44 : -.54, .33, 0, TAU); c.fill(); }
+      c.restore();
+    };
+    const x0 = small ? 42 : w * 0.1, x1 = small ? w - 60 : w * 0.86;
+    tank(x0, gy, s, 1); tank(x1, gy, s, -1);
+    /* geometry: muzzle, lock marker, arc */
+    const a = x0 + s * 5.2, yy = gy - s * 2.04, bx = x1 - s * 0.3, by = gy - 4.6 * s - h * 0.3;
+    const cx = (a + bx) / 2, cy = Math.min(yy, by) - h * 0.16;
+    const at = t => { const u = 1 - t; return [u * u * a + 2 * u * t * cx + t * t * bx, u * u * yy + 2 * u * t * cy + t * t * by]; };
+    /* straight line to the target */
+    c.strokeStyle = BONE; c.lineWidth = 2; c.setLineDash([3, 7]); c.beginPath(); c.moveTo(a, yy); c.lineTo(x1, gy - s * 2.2); c.stroke(); c.setLineDash([]);
+    /* ESP box around the target */
+    const bw = 8.6 * s, bh = 4.7 * s, bxp = x1 - 4.85 * s, byp = gy - 4.55 * s, tick = 10;
+    c.strokeStyle = BONE; c.lineWidth = 1.5; c.strokeRect(bxp, byp, bw, bh);
+    c.strokeStyle = RED; c.lineWidth = 3.5; c.lineCap = 'square';
+    [[0, 0, 1, 1], [1, 0, -1, 1], [0, 1, 1, -1], [1, 1, -1, -1]].forEach(([ux, uy, dx, dy]) => {
+      const px = bxp + ux * bw, py = byp + uy * bh; c.beginPath(); c.moveTo(px + dx * tick, py); c.lineTo(px, py); c.lineTo(px, py + dy * tick); c.stroke();
+    });
+    c.lineCap = 'butt';
+    /* shell arc + timed dots */
+    c.strokeStyle = RED; c.lineWidth = small ? 3 : 4; c.lineJoin = 'round'; c.beginPath();
+    for (let i = 0; i <= 48; i++) c.lineTo(...at(i / 48)); c.stroke();
+    c.fillStyle = INK; for (let i = 1; i < 13; i++) { c.beginPath(); c.arc(...at(i / 13), small ? 2.6 : 4, 0, TAU); c.fill(); }
+    /* lock marker */
+    const m = small ? 7 : 10; c.save(); c.translate(bx, by); c.rotate(Math.PI / 4);
+    c.strokeStyle = '#fff'; c.lineWidth = 7; c.strokeRect(-m, -m, m * 2, m * 2); c.strokeStyle = RED; c.lineWidth = 3.5; c.strokeRect(-m, -m, m * 2, m * 2); c.restore();
+    /* HUD labels */
+    const label = (x, y, parts, fs) => {
+      c.font = `700 ${fs}px ${DATA}`; c.textBaseline = 'middle'; c.textAlign = 'left';
+      const p = fs * 0.42, lh = fs * 1.42, ws = parts.map(q => c.measureText(q[0]).width + p * 2), W = ws.reduce((sum, n) => sum + n, 0);
+      let q = clamp(x - W / 2, 6, w - W - 6); c.save(); c.beginPath(); c.roundRect(q, y, W, lh, 4); c.clip();
+      parts.forEach((r, i) => { c.fillStyle = r[1]; c.fillRect(q, y, ws[i] + 1, lh); c.fillStyle = r[2]; c.fillText(r[0], q + p, y + lh / 2 + 1); q += ws[i]; });
+      c.restore();
+    };
+    const fs = small ? 15 : 22;
+    label(bx, by - fs * 2.1, [['SHOT CLEAR', RED, '#fff'], ['LOCK DROP / LEAD', BONE, INK]], fs);
+    if (!small) { const q = at(0.3); label(q[0], q[1] - fs * 2.0, [['TRAJECTORY PREVIEW', BONE, INK]], fs * 0.86); }
+  };
+  drawScene();
+  if (window.ResizeObserver && cv) new ResizeObserver(drawScene).observe(cv);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawScene);
+  onScroll();
 })();
 </script>
 <script src="https://gumroad.com/js/gumroad.js"></script>

@@ -2,51 +2,154 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forum — WT Assist</title>
 <meta name="description" id="desc" content="WT Assist community forum: release notes, support and bug reports, guides and tips, general talk, and the private Insider Lounge for licence holders.">
 <link rel="canonical" id="canon" href="https://wtassist.net/forum.html">
-<meta property="og:title" content="WT Assist — Forum">
-<meta property="og:description" content="Release notes, help and range practice for WT Assist, the external cheat for War Thunder ground battles on macOS.">
+<meta property="og:title" id="ogtitle" content="WT Assist — Forum">
+<meta property="og:description" id="ogdesc" content="Compare notes on WT Assist, the external cheat for War Thunder ground battles on macOS: releases, setup help, guides and the Insider Lounge.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://wtassist.net/forum.html">
+<meta property="og:url" id="ogurl" content="https://wtassist.net/forum.html">
 <meta property="og:image" content="https://wtassist.net/assets/og_forum.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#151514">
+<meta name="theme-color" content="#a9cbbf">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="support.css">
 <link rel="stylesheet" href="support_rs.css">
 <link rel="stylesheet" href="forum.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DiscussionForumPosting","name":"WT Assist Forum","url":"https://wtassist.net/forum.html","description":"WT Assist community forum: release notes, support, guides and the private Insider Lounge for licence holders."}</script>
 </head>
-<body id="top">
-<a class="skip" href="#app">Skip to content</a>
+<body>
+<a class="skip" href="#view" data-act="skip">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="raven" viewBox="0 0 64 64">
-    <path fill="currentColor" d="M3 33 13 13 30 7 44 16 62 30 41 30 32 37 37 53 25 44 21 60 11 45Z"/>
-    <path fill="currentColor" d="M42 33.5H56L37 40 35.5 38Z"/>
-    <path fill="#151514" d="M29 19 40 22.5 31.5 25.5Z"/>
-    <path fill="none" stroke="#151514" stroke-width="1.6" d="M13 13 20 31 11 45M20 31 25 44M20 31 32 37"/>
-  </symbol>
-  <symbol id="lock" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4.8 7V4.9a3.2 3.2 0 0 1 6.4 0V7"/><path fill="currentColor" d="M2.6 7h10.8v7.4H2.6Z"/></symbol>
-</svg>
+<header class="nav" id="nav">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 34 26" aria-hidden="true"><path fill="currentColor" d="M0 26 9 6C12 1 20-1 25 4l9 8-13 2-7 12z"/><circle cx="19" cy="7.6" r="2.3" fill="#d62b0a"/></svg>
+    WT Assist
+  </a>
+  <a class="link" href="index.html#hud">HUD</a>
+  <a class="link" href="index.html#calculator">Calculator</a>
+  <a class="link" href="index.html#pricing">Pricing</a>
+  <a class="link" href="forum.html" aria-current="page">Forum</a>
+  <div class="acct" data-slot="account"></div>
+  <a class="btn" href="index.html#pricing">Get the app</a>
+  <button class="icon" id="menuBtn" type="button" data-act="menu" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu"><svg width="24" height="18" viewBox="0 0 24 18" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M0 2h24M0 9h24M0 16h24"/></svg></button>
+</header>
 
-<header class="bar"><div class="w">
-  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a>
-  <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="forum.html" aria-current="page">Forum</a><a href="guide.html">Guides</a><a href="holdover.html">Calculators</a><a href="config.html">Config</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="index.html#pricing">Pricing</a></nav>
-</div></header>
-<div class="stat"><div class="w"><span><a href="status.html"><b>Overlay 1.0.12</b></a> supports War Thunder 2.53.0.47</span><span>Last checked 30 December 2026</span><span>macOS 14+ Apple Silicon, external read-only</span></div></div>
+<main id="view" tabindex="-1" data-view="" data-state="loading">
+<noscript>
+  <div class="wrap">
+    <div class="wrap-head"><h1>WT Assist Forum</h1></div>
+    <p style="margin-bottom:24px">Compare notes on WT Assist: releases, setup help, guides and the Insider Lounge. Enable JavaScript to sign in, post and reply.</p>
+    <h2 style="margin-bottom:12px">Boards</h2>
+    <ul>
+      <li><a href="forum.html?c=announcements">Announcements</a> — Releases, updates and status notes.</li>
+      <li><a href="forum.html?c=support">Support &amp; Bug Reports</a> — Something broken? Post your Mac, macOS version, build and what happened.</li>
+      <li><a href="forum.html?c=guides">Guides &amp; Tips</a> — Setups, aim points, shell choices and map tricks.</li>
+      <li><a href="forum.html?c=general">General</a> — Anything War Thunder, tanks and gunnery.</li>
+      <li><a href="forum.html?c=insiders">The Insider Lounge</a> — Customers only. Unlocks with your licence key.</li>
+    </ul>
+    <h2 style="margin:24px 0 12px">Latest threads</h2>
+    <ul>
+      <li><a href="forum.html?t=65">Website feedback: what should change on wtassist.net?</a> — wtassist</li>
+      <li><a href="forum.html?t=64">What do you want in the next overlay build?</a> — brick</li>
+      <li><a href="forum.html?t=63">2S38: 3UBM22 or 3UO8 loaded?</a> — kestrel</li>
+      <li><a href="forum.html?t=62">[Guide] Three builder configs: brawler, sniper, SPAA</a> — ren</li>
+      <li><a href="forum.html?t=61">[Release] Overlay builder and the Mac check are live</a> — wtassist</li>
+      <li><a href="forum.html?t=51">[Guide] Install in 60 seconds</a> — wtassist</li>
+      <li><a href="forum.html?t=48">[Status] Build 1.0.12 verified on War Thunder 2.53.0.47</a> — wtassist</li>
+      <li><a href="forum.html?t=47">What are you grinding this week?</a> — kestrel</li>
+      <li><a href="forum.html?t=46">[Help] Does RAGE work in Arcade battles?</a> — brick</li>
+      <li><a href="forum.html?t=1">[Release] WT Assist 1.0.12</a> — wtassist</li>
+    </ul>
+  </div>
+</noscript>
+</main>
 
-<main id="app" tabindex="-1"><div class="w intro"><h1>Forum</h1><p>Loading threads…</p></div><noscript><div class="w intro"><h1>Forum</h1><p>Release notes, help and range practice — from the people who use WT Assist. Enable JavaScript to sign in, post and reply.</p></div><div class="w"><h2>Boards</h2><ul><li><a href="forum.html?c=announcements">Announcements</a> — Releases, updates and status notes.</li><li><a href="forum.html?c=support">Support &amp; Bug Reports</a> — Something broken? Post your Mac, macOS version, build and what happened.</li><li><a href="forum.html?c=guides">Guides &amp; Tips</a> — Setups, aim points, shell choices and map tricks.</li><li><a href="forum.html?c=general">General</a> — Anything War Thunder, tanks and gunnery.</li></ul><h2>Latest threads</h2><ul><li><a href="forum.html?t=64">What do you want in the next overlay build?</a> — brick</li><li><a href="forum.html?t=63">2S38: 3UBM22 or 3UO8 loaded?</a> — kestrel</li><li><a href="forum.html?t=62">Three builder configs: brawler, sniper, SPAA</a> — ren</li><li><a href="forum.html?t=61">Overlay builder and the Mac check are live</a> — wtassist</li><li><a href="forum.html?t=51">Install in 60 seconds</a> — wtassist</li><li><a href="forum.html?t=1">WT Assist 1.0.12</a> — wtassist</li><li><a href="forum.html?t=47">What are you grinding this week?</a> — kestrel</li><li><a href="forum.html?t=46">Does RAGE work in Arcade battles?</a> — brick</li><li><a href="forum.html?t=48">Build 1.0.12 verified on War Thunder 2.53.0.47</a> — wtassist</li><li><a href="forum.html?t=45">Reading the LOCK label: range, flight time, drop, lead</a> — ren</li></ul></div></noscript></main>
+<footer>
+  <div class="foot">
+    <p>WT Assist is the external, read-only overlay for War Thunder ground battles on macOS. Compare notes, ask for help and share your setup.</p>
+    <nav aria-label="Footer">
+      <a href="forum.html">Forum</a><a href="guide.html">Guide</a><a href="holdover.html">Holdover</a><a href="shells.html">Shells</a><a href="config.html">Config</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="wt-assist-review.html">Review</a><a href="index.html#pricing">Pricing</a>
+    </nav>
+    <span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</span>
+  </div>
+</footer>
 
-<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — the external cheat overlay for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, aimbot fire control. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="config.html">Config</a> · <a href="shells.html">Shells</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
+<dialog class="menu dark" id="menu" aria-label="Menu">
+  <button class="icon" type="button" data-act="close" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16"/></svg></button>
+  <nav aria-label="Menu">
+    <a href="forum.html" aria-current="page">Forum</a>
+    <a href="forum.html?boards=1">Categories</a>
+    <a href="forum.html?new=1">Start a thread</a>
+    <a href="guide.html">Guide</a>
+    <a href="index.html#hud">HUD</a>
+    <a href="index.html#calculator">Calculator</a>
+    <a href="index.html#pricing">Pricing</a>
+    <a href="status.html">Status</a>
+    <a href="download.html">Download</a>
+  </nav>
+  <div class="acct" data-slot="account"></div>
+  <a class="btn" href="index.html#pricing">Get the app</a>
+</dialog>
 
-<div class="ov" id="ov" hidden><div class="win" role="dialog" aria-modal="true" aria-labelledby="mt" id="win"></div></div>
-<div class="toast" id="toast" role="status" hidden></div>
+<dialog class="dlg" id="auth" aria-labelledby="authTitle">
+  <div class="dlg-in">
+    <div class="dlg-top">
+      <h2 id="authTitle">Log in</h2>
+      <button class="icon" type="button" data-act="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16"/></svg></button>
+    </div>
+    <div class="seg" role="group" aria-label="Log in or register">
+      <button type="button" data-mode="login" aria-pressed="true">Log in</button>
+      <button type="button" data-mode="register" aria-pressed="false">Register</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div class="field">
+        <label for="f-username">Username</label>
+        <input id="f-username" name="username" autocomplete="username" maxlength="20" autocapitalize="off" spellcheck="false" aria-describedby="h-username">
+        <small id="h-username"></small>
+      </div>
+      <div class="field">
+        <label for="f-password">Password</label>
+        <div class="pw"><input id="f-password" name="password" type="password" autocomplete="current-password" aria-describedby="h-password meterText"><button class="plain" type="button" data-act="peek" aria-pressed="false" aria-label="Show password">Show</button></div>
+        <div class="meter" id="meter" data-only="register" data-score="0" hidden><i></i><i></i><i></i><i></i><span id="meterText" role="status"></span></div>
+        <small id="h-password"></small>
+      </div>
+      <div class="field" data-only="register" hidden>
+        <label for="f-confirm">Confirm password</label>
+        <input id="f-confirm" name="confirm" type="password" autocomplete="new-password" aria-describedby="h-confirm">
+        <small id="h-confirm"></small>
+      </div>
+      <p class="err" id="authErr" role="alert" hidden></p>
+      <button class="btn" id="authGo" type="submit">Log in</button>
+      <p data-only="register" hidden>An account is free. A licence key unlocks the Insider Lounge.</p>
+    </form>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="vip" aria-labelledby="vipTitle">
+  <div class="dlg-in">
+    <div class="dlg-top">
+      <h2 id="vipTitle">Unlock the Insider Lounge</h2>
+      <button class="icon" type="button" data-act="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16"/></svg></button>
+    </div>
+    <p id="vipIntro" style="margin-bottom:18px;color:var(--soft)">Enter the licence key from your Gumroad receipt. It stays linked to your forum account.</p>
+    <form id="vipForm" novalidate>
+      <div class="field">
+        <label for="f-key">Licence key</label>
+        <input id="f-key" name="key" type="text" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" aria-describedby="vipErr">
+      </div>
+      <p class="err" id="vipErr" role="alert" hidden></p>
+      <button class="btn" id="vipGo" type="submit">Unlock</button>
+    </form>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script src="forum.js"></script>
 <script src="support.js"></script>

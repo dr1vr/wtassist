@@ -18,239 +18,381 @@
 <meta name="twitter:title" content="WT Assist — Holdover: know the drop before you fire">
 <meta name="twitter:description" content="Shell drop, flight time and lead and a map study view — the gunnery maths behind the WT Assist cheat for War Thunder ground battles on macOS.">
 <meta name="twitter:image" content="https://wtassist.net/assets/og_holdover.jpg">
-<meta name="theme-color" content="#151514">
+<meta name="theme-color" content="#a9cbbf">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="support.css">
 <link rel="stylesheet" href="support_rs.css">
-<link rel="stylesheet" href="ravensight.css">
 <style>
-/* Holdover — RAVENSIGHT page styles (tokens, bar, status strip, footer come from ravensight.css) */
-html{scroll-padding-top:96px}
-.sec{padding-block:clamp(48px,6.5vw,88px);border-top:1px solid var(--line)}
-#calc{border-top:0;padding-top:clamp(32px,4.5vw,56px)}
-.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(22px,3vw,34px)}
-.intro p{color:var(--dim);max-width:62ch}
-.sec p a,.method a,.faq a,.links a{color:var(--ink)}
-.warn,.tally,.hint{text-wrap:pretty}
-
-/* figure plate */
-.panel.calc{overflow:hidden}
-.cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim);line-height:1.4}
-.cap span:first-child{color:var(--ink);font-weight:500}
-.cap span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
-svg,canvas{display:block;width:100%}
-svg text{font-family:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;font-size:13px;fill:var(--dim)}
-#plot,#aplot{background:var(--bg)}
-#plot text,#aplot text,#pf text{font-variant-numeric:tabular-nums}
-.tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
-.tabs button{min-height:48px;padding:0 20px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--dim);font:500 15px/1 "Schibsted Grotesk",Arial,sans-serif;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ember)}
-.tabs button:focus-visible{outline:2px solid var(--ember);outline-offset:-3px}
-.tabs .tag{margin-left:auto;align-self:center;margin-right:20px}
-
-/* results */
-.out{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
-.out>div{background:var(--up);padding:18px 20px}
-.out b{display:block;font-size:clamp(26px,2.9vw,38px);font-weight:600;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
-.out .hot b{color:var(--ember)}
-.out span{display:block;margin-top:8px;font-size:13px;line-height:1.3;color:var(--dim)}
-.out.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-
-/* controls */
-.ctl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 18px;padding:18px 20px 22px;border-top:1px solid var(--line)}
-.ctl.air{grid-template-columns:repeat(6,minmax(0,1fr))}
-label{display:block;font-size:13px;line-height:1.4;color:var(--dim)}
-label output{float:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-input[type=number],select,textarea{width:100%;margin-top:7px;background:var(--bg);border:1px solid var(--line);border-radius:3px;color:var(--ink);font:500 15px/1.2 "Schibsted Grotesk",Arial,sans-serif;height:42px;padding:0 10px;color-scheme:dark;font-variant-numeric:tabular-nums}
-input[type=number]:focus,select:focus,textarea:focus{outline:0;border-color:var(--ember);box-shadow:0 0 0 1px var(--ember)}
-select{padding-right:6px;cursor:pointer}
-textarea{height:96px;padding:9px 10px;resize:vertical;line-height:1.45;font-weight:400}
-input[type=range]{display:block;width:100%;height:30px;margin:2px 0 0;accent-color:var(--ember);cursor:pointer;background:transparent}
-input[type=file]{display:block;width:100%;margin-top:7px;color:var(--dim);font:400 13px/1.3 "Schibsted Grotesk",Arial,sans-serif}
-input[type=file]::file-selector-button{font:500 13px/1 "Schibsted Grotesk",Arial,sans-serif;background:transparent;color:var(--ink);border:1px solid #5b5850;border-radius:3px;padding:8px 12px;margin-right:10px;cursor:pointer}
-input[type=file]::file-selector-button:hover{border-color:var(--ink)}
-.warn{font-size:14px;line-height:1.5;color:var(--ember);padding:0 20px}
-.warn:not(:empty){padding-top:2px;padding-bottom:18px}
-.hint{padding:14px 20px;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--dim)}
-.hint b{color:var(--ink);font-weight:600}
-.airnote{padding:14px 20px 16px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--dim)}
-.airnote b{color:var(--ink);font-weight:600}
-.airnote sup{font-size:10px;line-height:0}
+:root{
+  --enamel:#a9cbbf;--enamel-deep:#86b0a2;--ink:#0e1f1c;--ink-2:#1b3630;--bone:#f1f6f0;--tracer:#d62b0a;--hot:#ff7a5c;
+  --mist:#c4d8d0;--line:#0e1f1c3d;--line-d:#35564d;
+  --display:"Anybody",Impact,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--data:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --pad:clamp(18px,3.4vw,56px);--gap:clamp(64px,7.5vw,120px);--bar:64px;--out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 24px);-webkit-text-size-adjust:100%}
+body{background:var(--enamel);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none;padding:0}
+h1,h2,h3{font-family:var(--display);font-stretch:130%;font-weight:800;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.035em}
+h2{font-size:clamp(33px,5vw,84px);line-height:.95;font-weight:900}
+h3{font-size:24px}
+:focus-visible{outline:3px solid var(--tracer);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--enamel)}
+.red :focus-visible{outline-color:#fff}
+::selection{background:var(--tracer);color:#fff}
+.dark{background:var(--ink);color:var(--bone)}
+.bone{background:var(--bone)}
+.lede{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:66ch;text-wrap:pretty}
+.skip{position:fixed;left:12px;top:-90px;z-index:90;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:600}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}
 
-/* range card */
-#rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:24px clamp(28px,5vw,64px);align-items:start;margin-top:clamp(28px,4vw,44px)}
-#rc h3{font-size:20px;letter-spacing:-.015em}
-#rc p{margin:10px 0 18px;color:var(--dim);font-size:15px;max-width:42ch}
-.scroll{border:1px solid var(--line);border-radius:4px;background:var(--up);overflow-x:auto;overscroll-behavior-x:contain}
-table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-th{font-weight:500;font-size:13px;color:var(--dim);text-align:right;padding:11px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{text-align:right;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--dim);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-tbody tr:last-child td{border-bottom:0}
-td:first-child,td:nth-child(2){color:var(--ink)}
-td:nth-child(2){font-weight:600}
+.btn{--bg:var(--tracer);--fill:var(--ink);display:inline-block;background:linear-gradient(var(--fill),var(--fill)) 0 0/0 100% no-repeat var(--bg);color:#fff;font:600 17px/1 var(--body);text-decoration:none;text-align:center;padding:18px 26px;border:0;border-radius:4px;white-space:nowrap;transition:background-size .45s var(--out),transform .35s var(--out),color .2s}
+.btn:hover{background-size:100% 100%}
+.btn:active{transform:translateX(-7px);transition-duration:.45s,.04s,.2s}
+.btn.alt{--bg:var(--ink);--fill:var(--tracer)}
+.dark .btn:not(.alt),.red .btn{--fill:var(--bone)}
+.dark .btn:not(.alt):hover,.red .btn:hover{color:var(--ink)}
+.btn.sm{padding:14px 20px;font-size:15px}
 
-/* map split plates */
-.split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);overflow:hidden}
-.split>.vizcol{min-width:0}
-.split>.side{border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px}
-.side .say{min-height:88px;font-size:15px;line-height:1.55;color:var(--dim)}
-.side .say b{display:block;margin-bottom:4px;font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
-.side .say b.miss{color:var(--ember)}
-.side .tally{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--dim)}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;min-height:var(--bar);display:flex;align-items:center;gap:28px;padding:9px var(--pad);background:var(--enamel)}
+.nav::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:100%;background:var(--tracer);transform:scaleX(var(--sp,0));transform-origin:0 0}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font:800 19px/1 var(--display);font-stretch:130%;letter-spacing:-.01em}
+.brand svg{width:34px;height:26px}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-weight:500;padding:8px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--out)}
+.links a:hover,.links a[aria-current]{background-size:100% 2px}
+.nav .btn{padding:14px 18px;font-size:16px}
+.menu{display:none;flex:none;background:none;border:0;width:44px;height:44px;padding:0;position:relative}
+.menu i{position:absolute;left:10px;right:10px;height:3px;background:var(--ink);transition:transform .3s var(--out),top .3s var(--out)}
+.menu i:first-child{top:16px}.menu i:last-child{top:25px}
+.menu[aria-expanded=true] i{top:20px;transform:rotate(45deg)}
+.menu[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
+
+/* footer */
+footer{padding:clamp(64px,8vw,128px) var(--pad) 0;overflow:hidden;background:var(--tracer);color:#fff}
+footer .btn{--bg:var(--ink);--fill:var(--bone)}
+footer .btn:hover{background:var(--bone);color:var(--ink)}
+.last{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:36px}
+.last h2{max-width:13ch;font-size:clamp(35px,6vw,100px)}
+.last .btn{font-size:20px;padding:25px 36px}
+.foot{display:flex;flex-wrap:wrap;gap:20px 44px;justify-content:space-between;margin-top:clamp(56px,7vw,110px);padding-top:22px;border-top:2px solid #ffffff66}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+.foot nav a{font-weight:600;text-underline-offset:4px;padding:6px 0}
+.foot nav a[aria-current]{text-decoration-thickness:2px}
+.foot span{line-height:1.5}
+.word{display:flex;justify-content:center;font:900 14.7vw/.74 var(--display);font-stretch:100%;letter-spacing:-.03em;color:var(--ink);margin:clamp(44px,6vw,90px) calc(var(--pad)*-1) -.04em;white-space:nowrap;user-select:none}
+
+/* hero */
+.t-hero{padding:clamp(28px,3.4vw,52px) var(--pad) clamp(26px,2.8vw,44px);display:grid;gap:18px}
+.kick{font-weight:600;font-size:18px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:13px;height:13px;background:var(--tracer);transform:rotate(45deg)}
+.t-hero h1{font-size:clamp(42px,7.4vw,112px);line-height:.92;max-width:15ch;margin-left:-.03em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+
+/* tool */
+.tool{padding:0 0 0 var(--pad);display:grid;grid-template-columns:minmax(290px,390px) minmax(0,1fr);gap:0 clamp(26px,3vw,52px)}
+.ctl{padding-bottom:36px;min-width:0}
+.tabs{display:flex;align-items:stretch;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.tabs button{min-height:52px;padding:0 16px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;font:700 24px/1 var(--data);letter-spacing:.01em;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.tabs button:hover{color:var(--tracer)}
+.tabs button[aria-selected=true]{border-bottom-color:var(--tracer);color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--tracer);outline-offset:-4px}
+.tabs .tag{margin-left:auto;align-self:center;font:600 18px/1.15 var(--data);color:var(--ink-2);text-align:right;padding-left:8px}
+.grp{border:0;border-top:2px solid var(--ink);padding:18px 0 22px;min-width:0}
+.grp:first-of-type{border-top:0}
+.grp legend{float:left;width:100%;font:800 22px/1.1 var(--display);font-stretch:125%;letter-spacing:-.02em;margin-bottom:14px;padding:0}
+.grp legend+*{clear:both}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.full{grid-column:1/-1}
+.ctl label,.side label{display:block;font-size:15px;font-weight:600;line-height:1.35}
+.ctl label>span.lb{display:block;margin-bottom:6px}
+.ctl input[type=number],.ctl select,.side input[type=number],.side textarea{width:100%;margin-top:6px;background:var(--bone);border:2px solid var(--ink);border-radius:4px;color:var(--ink);font:700 24px/1 var(--data);height:50px;padding:0 12px;font-variant-numeric:tabular-nums}
+.ctl select{font-family:var(--data);font-size:23px;padding-right:6px;cursor:pointer}
+.ctl input[type=number]:focus-visible,.ctl select:focus-visible,.side input:focus-visible,.side textarea:focus-visible{outline:3px solid var(--tracer);outline-offset:2px}
+.ctl input[type=number]::-webkit-inner-spin-button{opacity:.6}
+.ctl .sl{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin-top:14px}
+.ctl .sl output{font:700 31px/1 var(--data);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}
+.ctl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tracer) var(--f,50%),#0e1f1c3d 0)}
+.ctl input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--tracer) var(--f,50%),#0e1f1c3d 0)}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;background:var(--ink);border:0;border-radius:3px;transform:rotate(45deg);transition:background .2s,transform .3s var(--out)}
+.ctl input[type=range]::-moz-range-thumb{width:24px;height:24px;background:var(--ink);border:0;border-radius:3px;transform:rotate(45deg)}
+.ctl input[type=range]:hover::-webkit-slider-thumb{background:var(--tracer);transform:rotate(45deg) scale(1.15)}
+.ctl input[type=range]:focus-visible{outline:3px solid var(--tracer);outline-offset:2px}
+.warn{font-size:15px;line-height:1.5;color:#8f1f06;font-weight:600;margin-top:10px}
+.warn:empty{display:none}
+.hint,.airnote{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--ink-2)}
+.hint b,.airnote b{color:var(--ink);font-weight:600}
+.airnote{padding-top:16px}
+.airnote sup{font-size:10px;line-height:0}
+
+/* dark live preview */
+.pre{position:sticky;top:var(--bar);align-self:start;display:flex;flex-direction:column;height:calc(100svh - var(--bar));min-height:520px;max-height:820px;border-radius:24px 0 0 0;overflow:hidden}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px clamp(16px,2vw,28px);border-bottom:2px solid var(--line-d);font:600 19px/1.2 var(--data);color:var(--mist)}
+.cap span:first-child{color:var(--bone);font-weight:700;font-size:23px}
+.cap span:last-child{white-space:nowrap;text-align:right}
+.viz{flex:1;min-height:0;display:flex;align-items:center;padding:8px clamp(12px,1.6vw,22px);overflow:hidden}
+#plot,#aplot{width:100%;display:block}
+svg text{font-family:var(--data);font-size:19px;fill:var(--mist);font-variant-numeric:tabular-nums}
+.pre,.map,.prof,.cap{user-select:none;-webkit-user-select:none}
+
+/* result cards */
+.res{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0}
+.res div{padding:24px clamp(14px,1.9vw,30px) 28px;border-left:2px solid var(--enamel-deep);background:var(--bone);min-width:0}
+.res div:first-child{padding-left:var(--pad);border-left:0}
+.res .up{background:var(--ink);color:var(--bone)}
+.res .ah{background:var(--tracer);color:#fff}
+.res dt{font-weight:600;font-size:16px;line-height:1.3}
+.res dd{margin:0;font:700 clamp(46px,5.6vw,96px)/.95 var(--data);font-variant-numeric:tabular-nums;white-space:nowrap}
+.res.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.res.three dd{font-size:clamp(52px,7vw,120px)}
+
+/* sections */
+.sec{padding:var(--gap) var(--pad)}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,44px)}
+.head2 h2{max-width:16ch}
+.head2 p{margin-top:16px;max-width:56ch}
+
+/* range card table */
+.scroll{overflow-x:auto;overscroll-behavior-x:contain;border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;line-height:1.35}
+th,td{text-align:left;padding:16px 20px;border-top:1px solid #0e1f1c4d;vertical-align:middle}
+thead th:first-child,.fig tbody th:first-child{padding-left:0}
+thead th{border:0;font:800 clamp(15px,1.25vw,19px)/1.1 var(--display);font-stretch:118%;vertical-align:bottom;white-space:nowrap}
+.fig td,.fig tbody th{font:600 25px/1 var(--data);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig tbody th{font-weight:700}
+.fig .k{background:var(--ink);color:var(--bone);padding-left:22px;padding-right:20px;border-color:var(--line-d)}
+.fig thead .k{border-radius:12px 12px 0 0;padding-top:20px}
+.fig tbody tr:last-child .k{border-radius:0 0 12px 12px}
+.card tbody tr{cursor:pointer;transition:background .15s}
+.card tbody tr:hover td,.card tbody tr:hover th{background:#0e1f1c14}
+.card tbody tr:hover .k{background:var(--ink-2)}
+.card tr.on th,.card tr.on td{background:var(--tracer)!important;color:#fff;border-color:var(--tracer)}
+.card tr.on th{border-radius:6px 0 0 6px}
+.card tbody button:focus-visible{outline:3px solid var(--tracer);outline-offset:2px}
+.card th button{background:none;border:0;padding:10px 8px;margin:-10px 0;font:inherit;text-align:left;width:100%;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--line)}
+.card tbody{position:relative}
+
+/* map study */
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.intro p{max-width:62ch}
+.split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);overflow:hidden;border:2px solid var(--ink);border-radius:18px;background:var(--bone)}
+.split>.vizcol{min-width:0;background:var(--ink);color:var(--bone);display:flex;flex-direction:column}
+.split>.side{border-left:2px solid var(--ink);padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.side .say{min-height:88px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.side .say b{display:block;margin-bottom:4px;font:900 30px/1.05 var(--display);font-stretch:120%;letter-spacing:-.02em;color:var(--ink)}
+.side .say b.miss{color:var(--tracer)}
+.side .say b.hit{color:var(--ink)}
 .side .row{display:flex;flex-wrap:wrap;gap:10px}
-.side .row .btn{flex:1 1 auto;padding:0 14px}
-.map{position:relative;touch-action:none;background:var(--bg)}
-.map canvas{aspect-ratio:16/11}
+.side .row .btn{flex:1 1 auto;padding:15px 14px;font-size:15px}
+.side textarea{height:104px;padding:10px 12px;resize:vertical;font:400 15px/1.45 var(--body);background:var(--bone)}
+.side input[type=file]{display:block;width:100%;margin-top:8px;color:var(--ink-2);font:400 14px/1.3 var(--body)}
+.side input[type=file]::file-selector-button{font:600 14px/1 var(--body);background:var(--ink);color:var(--bone);border:0;border-radius:4px;padding:10px 14px;margin-right:10px;cursor:pointer}
+.map{position:relative;touch-action:none;background:var(--ink);margin:0 clamp(12px,1.6vw,22px)}
+.map canvas{display:block;width:100%;aspect-ratio:16/11}
 .h{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:0;background:none;padding:0;cursor:grab;touch-action:none}
 .h:active{cursor:grabbing}
-.h i{display:grid;place-items:center;width:28px;height:28px;margin:8px;border-radius:50%;background:var(--ember);color:#17120f;font:700 14px/1 "Schibsted Grotesk",Arial,sans-serif;font-style:normal;box-shadow:0 0 0 2px var(--bg)}
-#hb i{background:var(--ink)}
+.h i{display:grid;place-items:center;width:30px;height:30px;margin:7px;border-radius:50%;background:var(--bone);color:var(--ink);font:700 20px/1 var(--data);font-style:normal;box-shadow:0 0 0 3px var(--ink)}
+#ha i{background:var(--tracer);color:#fff}
 .h:focus-visible{outline:0}
-.h:focus-visible i{outline:2px solid var(--ink);outline-offset:2px}
-.map,.prof,.cap{user-select:none;-webkit-user-select:none}
-.prof{border-top:1px solid var(--line);background:var(--bg)}
+.h:focus-visible i{outline:3px solid var(--bone);outline-offset:2px}
+.prof{display:block;width:100%;border-top:2px solid var(--line-d);background:var(--ink);margin-top:auto}
 
-/* method, questions, cross-links */
+/* method, faq, more */
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,5vw,72px);align-items:start}
-.method p{color:var(--dim)}
-.method p+p{margin-top:12px}
-.method .eq{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;line-height:1.9;color:var(--ink);border-left:2px solid var(--ember);padding:2px 0 2px 16px;margin-top:22px;width:max-content;max-width:100%}
-.faq-lead{margin-top:16px;color:var(--dim);max-width:34ch}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:60px;padding:12px 0;font-size:17px;font-weight:500;cursor:pointer;list-style:none}
-summary:hover{color:var(--ember)}
+.method .eq{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:16px;line-height:1.9;color:var(--ink);background:var(--bone);border-left:6px solid var(--tracer);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:22px;width:max-content;max-width:100%}
+.method p+p{margin-top:14px}
+.method a{font-weight:600;text-underline-offset:3px}
+details{border-top:2px solid var(--ink);overflow:clip;overflow-clip-margin:8px}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-weight:600;font-size:clamp(18px,1.4vw,21px);line-height:1.3;cursor:pointer;list-style:none;transition:padding .35s var(--out)}
+summary:hover{padding-left:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-[open] summary::after{transform:rotate(225deg)}
-details p{padding:0 40px 22px 0;color:var(--dim);font-size:15px;max-width:66ch}
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.links a{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;text-decoration:none;transition:border-color .15s}
-.links a:hover{border-color:#5b5850}
-.links .tag{align-self:flex-start;margin-bottom:4px}
-.links h3{font-size:18px}
-.links p{color:var(--dim);font-size:15px;flex:1}
-.links .go{font-size:14px;font-weight:600;color:var(--ember)}
+summary::after{content:"";flex:none;width:13px;height:13px;margin-right:6px;border:solid var(--tracer);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s var(--out)}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding:0 48px 24px 0;max-width:66ch;font-size:16px}
+.faq-lead{margin-top:16px;max-width:36ch}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.more a{display:flex;flex-direction:column;gap:8px;padding:26px 26px 24px;text-decoration:none;background:var(--bone);border:2px solid var(--ink);border-radius:14px;transition:background .25s,color .25s}
+.more a:hover{background:var(--ink);color:var(--bone)}
+.more .tag{align-self:flex-start;font:700 20px/1 var(--data);padding:7px 10px 8px;border-radius:4px;background:var(--tracer);color:#fff}
+.more h3{font-size:clamp(23px,2.2vw,32px);margin-top:4px}
+.more p{font-size:16px;line-height:1.45;flex:1;color:var(--ink-2)}
+.more a:hover p{color:var(--mist)}
+.more .go{font-weight:600;font-size:16px;color:var(--tracer)}
+.more a:hover .go{color:var(--hot)}
 
+@media(max-width:1180px){
+  .links{display:none;position:absolute;inset:100% 0 auto;background:var(--enamel);flex-direction:column;gap:0;padding:8px var(--pad) 28px;border-bottom:3px solid var(--ink);z-index:60}
+  .links.open{display:flex}
+  .links a{font:800 29px/1 var(--display);font-stretch:125%;padding:15px 0;background-image:none}
+  .links a[aria-current]{color:#a81f05}
+  .menu{display:block;order:3;margin-left:-14px}
+  .intro,.two{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:1000px){
-  .intro,.two,#rc,.split{grid-template-columns:minmax(0,1fr)}
-  .split>.side{border-left:0;border-top:1px solid var(--line)}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .split>.side{border-left:0;border-top:2px solid var(--ink)}
 }
-@media(max-width:900px){
-  .links{grid-template-columns:minmax(0,1fr)}
-  .ctl,.ctl.air{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .out{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .out>div:last-child:nth-child(odd){grid-column:1/-1}
-  .out.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){
+  :root{--bar:62px}
+  .nav{gap:14px}.nav .btn{padding:14px 13px;font-size:15px}.brand{font-size:17px;gap:8px}.brand svg{width:28px}.menu{margin:0 -10px 0 -8px}
+  .tool{display:flex;flex-direction:column;padding:0 0 0 0}
+  .pre{order:-1;top:var(--bar);z-index:10;width:100%;height:auto;min-height:0;max-height:none;border-radius:0}
+  .viz{flex:none;min-height:0}
+  .ctl{padding:22px var(--pad) 32px}
+  .grp:first-of-type{border-top:0}
+  .res{grid-template-columns:1fr 1fr}
+  .res div,.res div:first-child{padding:18px 18px 22px;border-left:0;border-top:2px solid var(--enamel-deep)}
+  .res div:nth-child(-n+2){border-top:0}
+  .res div:nth-child(even){border-left:2px solid var(--enamel-deep)}
+  .res>div:last-child:nth-child(odd){grid-column:1/-1;border-left:0}
+  .scroll table{min-width:640px}
+  .res.three{grid-template-columns:1fr 1fr}
+  .res.three div:nth-child(3){grid-column:1/-1;border-left:0;border-top:2px solid var(--enamel-deep)}
+  .res dd{font-size:19vw}
+  .res.three dd{font-size:22vw}
+  .last .btn{width:100%}
+  .more{grid-template-columns:minmax(0,1fr)}
+  .fig th,.fig td{padding:13px 12px}
+  .fig td,.fig tbody th{font-size:23px}
+  .fig thead th{font-size:14px;font-stretch:95%;letter-spacing:-.01em}
+  .fig .k{padding-left:12px}
+  .card th button{padding:10px 6px;margin:-10px 0}
+  .fig thead th:first-child,.fig tbody th:first-child{padding-left:0}
+  .t-hero h1{font-size:13vw}
+  .filters{flex-direction:column}
 }
-@media(max-width:700px){
+@media(max-width:560px){
   .tabs .tag{display:none}
-  .tabs button{flex:1 1 0;padding:0 10px}
-}
-@media(max-width:600px){
-  .ctl,.ctl.air{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 14px 18px}
-  .ctl label:first-child{grid-column:1/-1}
-  .out>div{padding:14px 14px 15px}
-  .out b{font-size:30px}
-  .out.three{grid-template-columns:minmax(0,1fr)}
-  .cap{padding:10px 14px}
-  .hint,.airnote,.warn{padding-left:14px;padding-right:14px}
-  .side{padding:16px}
+  .tabs button{flex:1 1 0;padding:0 8px}
+  .fields{grid-template-columns:1fr}
+  .side{padding:18px}
   .map canvas{aspect-ratio:4/3}
-  th,td{padding:9px 6px;font-size:13px}
-  th:first-child,td:first-child{padding-left:10px}
-  th:last-child,td:last-child{padding-right:10px}
-  details p{padding-right:0}
-  .method .eq{font-size:13px}
-  footer{padding-bottom:88px}
+  .intr{display:block}
+  .head2 .btn{width:100%}
+  details p{padding-right:12px}
+  .foot nav{gap:6px 18px}
+  .word{font-size:16.4vw}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 @media print{
   body{background:#fff;color:#000}
   body *{visibility:hidden}
   #rc,#rc *{visibility:visible;color:#000}
-  #rc{position:absolute;left:0;top:0;width:100%;display:block;border:0;margin:0}
+  #rc{position:absolute;left:0;top:0;width:100%;display:block;border:0;margin:0;padding:0}
   #rc .btn{display:none}
-  #rc .scroll{border:1px solid #999;background:#fff;overflow:visible}
-  th,td{border-color:#999}
+  #rc .scroll{overflow:visible;border:1px solid #999;background:#fff}
+  #rc th,#rc td{border-color:#999;background:#fff!important;color:#000!important}
 }
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="raven" viewBox="0 0 64 64">
-    <path fill="currentColor" d="M3 33 13 13 30 7 44 16 62 30 41 30 32 37 37 53 25 44 21 60 11 45Z"/>
-    <path fill="currentColor" d="M42 33.5H56L37 40 35.5 38Z"/>
-    <path fill="#151514" d="M29 19 40 22.5 31.5 25.5Z"/>
-    <path fill="none" stroke="#151514" stroke-width="1.6" d="M13 13 20 31 11 45M20 31 25 44M20 31 32 37"/>
-  </symbol>
-</svg>
-
-<header class="bar"><div class="w">
-  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a>
-  <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="forum.html">Forum</a><a href="guide.html">Guides</a><a href="holdover.html" aria-current="page">Calculators</a><a href="config.html">Config</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="index.html#pricing">Pricing</a></nav>
-</div></header>
-<div class="stat"><div class="w"><span><a href="status.html"><b>Overlay 1.0.12</b></a> supports War Thunder 2.53.0.47</span><span>Last checked 30 December 2026</span><span>macOS 14+ Apple Silicon, external read-only</span></div></div>
+<header class="nav">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 34 26" aria-hidden="true"><path fill="currentColor" d="M0 26 9 6C12 1 20-1 25 4l9 8-13 2-7 12z"/><circle cx="19" cy="7.6" r="2.3" fill="#d62b0a"/></svg>
+    WT Assist
+  </a>
+  <nav class="links" id="nav" aria-label="Main">
+    <a href="index.html#hud">HUD</a><a href="guide.html">Guide</a><a href="holdover.html" aria-current="page">Tools</a><a href="status.html">Status</a><a href="forum.html">Forum</a><a href="index.html#pricing">Pricing</a>
+  </nav>
+  <a class="btn alt" href="index.html#pricing">Get the app</a>
+  <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
 
 <main id="main" tabindex="-1">
-
-<section class="phead"><div class="w">
+<div class="t-hero">
   <p class="kick">Calculator</p>
   <h1>Know the drop before you fire.</h1>
   <p class="lede">A gunnery bench for tank crews: work out holdover, flight time and lead, train your eye on a mil scale, and study sight lines before the match. It runs in your browser and never touches the game. The same shell-drop and lead maths sits behind the WT Assist cheat overlay and its RAGE fire control.</p>
-  <div class="acts"><a class="btn go" href="#calc">Open the calculator</a><a class="btn" href="#map">Map study</a></div>
-</div></section>
+  <div class="acts"><a class="btn" href="#calc">Open the calculator</a><a class="btn alt" href="#map">Map study</a></div>
+</div>
 
-<section id="calc" class="sec"><div class="w">
-  <div class="panel calc">
-    <div class="cap"><span id="ex">Fig. 1: Shell path</span><span id="ex2"></span></div>
-    <div class="tabs" role="tablist" aria-label="Target type"><button type="button" role="tab" id="tab-tank" aria-selected="true" aria-controls="pane-tank" tabindex="0">Tank</button><button type="button" role="tab" id="tab-air" aria-selected="false" aria-controls="pane-air" tabindex="-1">Air target</button><span class="tag">Tank shell or aircraft and helicopter</span></div>
-    <div id="pane-tank" role="tabpanel" aria-labelledby="tab-tank">
-      <svg id="plot" role="img" aria-label="Shell path from gun to target"></svg>
-      <div class="out" aria-live="off"><div class="hot"><b id="oe"></b><span>Hold over, mils</span></div><div><b id="od"></b><span>Drop, m</span></div><div><b id="ot"></b><span>Flight, s</span></div><div><b id="ol"></b><span>Lead, m</span></div><div><b id="ov"></b><span>Impact, m/s</span></div></div>
-      <div class="ctl">
-        <label>Shell type<select id="sh"><option value="900,790">AP, full calibre</option><option value="1600,1530">APFSDS dart</option><option value="1100,860">HEAT-FS</option><option value="700,590">High explosive</option><option value="">Own values</option></select></label>
-        <label>Muzzle speed, m/s<input type="number" id="v0" min="150" max="2000" value="900"></label>
-        <label>Speed at 1,000 m<input type="number" id="v1" min="100" max="2000" value="790"></label>
-        <label>Range <output id="ro" for="r"></output><input type="range" id="r" min="100" max="3000" step="25" value="1500"></label>
-        <label>Crossing at <output id="so" for="s"></output><input type="range" id="s" min="0" max="70" value="30"></label>
+<section id="calc" aria-label="Holdover calculator">
+  <div class="tool">
+    <form class="ctl" onsubmit="return false" aria-label="Calculator controls">
+      <div class="tabs" role="tablist" aria-label="Target type"><button type="button" role="tab" id="tab-tank" aria-selected="true" aria-controls="pane-tank" tabindex="0">Tank</button><button type="button" role="tab" id="tab-air" aria-selected="false" aria-controls="pane-air" tabindex="-1">Air target</button><span class="tag">Tank shell or aircraft and helicopter</span></div>
+      <div class="tabform" id="tankform">
+        <fieldset class="grp"><legend>Shell type</legend>
+          <div class="fields"><label class="full"><span class="lb">Shell type</span><select id="sh"><option value="900,790">AP, full calibre</option><option value="1600,1530">APFSDS dart</option><option value="1100,860">HEAT-FS</option><option value="700,590">High explosive</option><option value="">Own values</option></select></label></div>
+        </fieldset>
+        <fieldset class="grp"><legend>Shell speed</legend>
+          <div class="fields">
+            <label><span class="lb">Muzzle speed, m/s</span><input type="number" id="v0" min="150" max="2000" value="900"></label>
+            <label><span class="lb">Speed at 1,000 m</span><input type="number" id="v1" min="100" max="2000" value="790"></label>
+          </div>
+        </fieldset>
+        <fieldset class="grp"><legend>Target</legend>
+          <div class="sl"><label for="r">Range</label><output id="ro" for="r"></output><input type="range" id="r" min="100" max="3000" step="25" value="1500"></div>
+          <div class="sl"><label for="s">Crossing at</label><output id="so" for="s"></output><input type="range" id="s" min="0" max="70" value="30"></div>
+          <div class="warn" id="w" role="status"></div>
+        </fieldset>
       </div>
-      <div class="warn" id="w" role="status"></div>
-    </div>
-    <div id="pane-air" role="tabpanel" aria-labelledby="tab-air" hidden>
-      <svg id="aplot" role="img" aria-label="Top-down view of a target flying past your line of fire, with the lead point marked"></svg>
-      <div class="hint" id="ah" role="status"></div>
-      <div class="out three" aria-live="off"><div class="hot"><b id="atime">—</b><span>Flight time, s</span></div><div><b id="alead">—</b><span>Lead, m</span></div><div><b id="aang">—</b><span>Lead angle, °</span></div></div>
-      <div class="ctl air">
-        <label>Round preset<select id="ash"><option value="900,850">30mm, 900 m/s</option><option value="1030,930">20mm, 1,030 m/s</option><option value="880,800">.50 cal, 880 m/s</option><option value="">Own values</option></select></label>
-        <label>Muzzle speed, m/s<input type="number" id="av0" min="150" max="2000" value="900" inputmode="numeric"></label>
-        <label>Speed at 1,000 m<input type="number" id="av1" min="100" max="2000" value="850" inputmode="numeric"></label>
-        <label>Target distance, m<input type="number" id="aR" min="1" max="10000" value="500" inputmode="numeric"></label>
-        <label>Target speed, km/h<input type="number" id="as" min="0" max="3000" value="720" inputmode="numeric"></label>
-        <label>Aspect angle, °<input type="number" id="aa" min="0" max="180" value="90" inputmode="numeric"></label>
+      <div class="tabform" id="airform" hidden>
+        <fieldset class="grp"><legend>Round preset</legend>
+          <div class="fields"><label class="full"><span class="lb">Round preset</span><select id="ash"><option value="900,850">30mm, 900 m/s</option><option value="1030,930">20mm, 1,030 m/s</option><option value="880,800">.50 cal, 880 m/s</option><option value="">Own values</option></select></label></div>
+        </fieldset>
+        <fieldset class="grp"><legend>Round speed</legend>
+          <div class="fields">
+            <label><span class="lb">Muzzle speed, m/s</span><input type="number" id="av0" min="150" max="2000" value="900" inputmode="numeric"></label>
+            <label><span class="lb">Speed at 1,000 m</span><input type="number" id="av1" min="100" max="2000" value="850" inputmode="numeric"></label>
+          </div>
+        </fieldset>
+        <fieldset class="grp"><legend>Target</legend>
+          <div class="fields">
+            <label><span class="lb">Target distance, m</span><input type="number" id="aR" min="1" max="10000" value="500" inputmode="numeric"></label>
+            <label><span class="lb">Target speed, km/h</span><input type="number" id="as" min="0" max="3000" value="720" inputmode="numeric"></label>
+            <label><span class="lb">Aspect angle, °</span><input type="number" id="aa" min="0" max="180" value="90" inputmode="numeric"></label>
+          </div>
+        </fieldset>
+        <div class="airnote"><b>Aspect angle:</b> 0° = flying straight at you (head-on), 90° = crossing, 180° = flying away (tail-chase). <b>Model:</b> flat fire, v(x) = v₀·e<sup>−kx</sup>, k = ln(v₀ / v₁₀₀₀) / 1000; flight time t = (e<sup>kR</sup> − 1) / (k·v₀); lead = v·t·sin(θ); lead angle = atan(lead / R). Gravity drop and wind are ignored, and the diagram is schematic.</div>
+        <div class="warn" id="aw" role="status"></div>
       </div>
-      <div class="airnote"><b>Aspect angle:</b> 0° = flying straight at you (head-on), 90° = crossing, 180° = flying away (tail-chase). <b>Model:</b> flat fire, v(x) = v₀·e<sup>−kx</sup>, k = ln(v₀ / v₁₀₀₀) / 1000; flight time t = (e<sup>kR</sup> − 1) / (k·v₀); lead = v·t·sin(θ); lead angle = atan(lead / R). Gravity drop and wind are ignored, and the diagram is schematic.</div>
-      <div class="warn" id="aw" role="status"></div>
+    </form>
+    <div class="pre dark">
+      <div class="cap"><span id="ex">Fig. 1: Shell path</span><span id="ex2"></span></div>
+      <div class="viz">
+        <div id="pane-tank" role="tabpanel" aria-labelledby="tab-tank" style="width:100%"><svg id="plot" role="img" aria-label="Shell path from gun to target"></svg></div>
+        <div id="pane-air" role="tabpanel" aria-labelledby="tab-air" hidden style="width:100%"><svg id="aplot" role="img" aria-label="Top-down view of a target flying past your line of fire, with the lead point marked"></svg></div>
+      </div>
     </div>
   </div>
-
-  <div class="card" id="rc">
-    <div><h3>Range card</h3><p>The same shell at every distance. Print it and keep it beside the keyboard. Lead assumes the target is crossing at the speed set in the Tank tab.</p><button class="btn sm" onclick="print()">Print the card</button></div>
-    <div class="scroll"><table><thead><tr><th>Range</th><th>Hold, mils</th><th>Drop</th><th>Flight</th><th>Lead</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div id="res-tank">
+    <dl class="res" aria-live="off"><div class="ah"><dt>Hold over, mils</dt><dd id="oe"></dd></div><div><dt>Drop, m</dt><dd id="od"></dd></div><div><dt>Flight, s</dt><dd id="ot"></dd></div><div><dt>Lead, m</dt><dd id="ol"></dd></div><div class="up"><dt>Impact, m/s</dt><dd id="ov"></dd></div></dl>
   </div>
-</div></section>
+  <div id="res-air" hidden>
+    <div class="hint" id="ah" role="status"></div>
+    <dl class="res three" aria-live="off"><div class="ah"><dt>Flight time, s</dt><dd id="atime">—</dd></div><div><dt>Lead, m</dt><dd id="alead">—</dd></div><div class="up"><dt>Lead angle, °</dt><dd id="aang">—</dd></div></dl>
+  </div>
+</section>
 
-<section id="map" class="sec"><div class="w">
-  <div class="intro"><h2>Find the line before the match.</h2><p>Drag A and B across the ground. The section below shows what stands between them, and whether the shell from Fig. 1 would clear it. You can also load a map picture of your own to measure it.</p></div>
-  <div class="panel split">
+<section id="rc" class="sec" aria-labelledby="h-rc">
+  <div class="head2">
+    <div><h2 id="h-rc">Range card</h2><p>The same shell at every distance. Print it and keep it beside the keyboard. Lead assumes the target is crossing at the speed set in the Tank tab.</p></div>
+    <button class="btn" type="button" onclick="print()">Print the card</button>
+  </div>
+  <div class="scroll"><table class="fig card"><thead><tr><th scope="col">Range</th><th scope="col" class="k">Hold, mils</th><th scope="col">Drop</th><th scope="col">Flight</th><th scope="col">Lead</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section id="map" class="sec" aria-labelledby="h-map">
+  <div class="intro"><h2 id="h-map">Find the line before the match.</h2><p class="lede">Drag A and B across the ground. The section below shows what stands between them, and whether the shell from Fig. 1 would clear it. You can also load a map picture of your own to measure it.</p></div>
+  <div class="split">
     <div class="vizcol">
       <div class="cap"><span id="mc"></span><span id="md"></span></div>
       <div class="map" id="mp"><canvas id="cv" role="img" aria-label="Ground seen from above, with points A and B joined by a line"></canvas><button class="h" id="ha" aria-label="Point A, gun. Move with arrow keys"><i>A</i></button><button class="h" id="hb" aria-label="Point B, target. Move with arrow keys"><i>B</i></button></div>
@@ -258,45 +400,55 @@ details p{padding:0 40px 22px 0;color:var(--dim);font-size:15px;max-width:66ch}
     </div>
     <div class="side">
       <div class="say" id="ms" role="status"></div>
-      <div class="row"><button class="btn go" id="use">Use this range</button><button class="btn" id="ng">New ground</button></div>
+      <div class="row"><button class="btn" id="use" type="button">Use this range</button><button class="btn alt" id="ng" type="button">New ground</button></div>
       <label>Load your own map picture<input type="file" id="fl" accept="image/*"></label>
       <label id="wl" hidden>Real width of the picture, m<input type="number" id="mw" value="2000" min="100" max="20000"></label>
       <label>Notes, kept in this browser<textarea id="nt" placeholder="Hull-down spots, long lanes, places to avoid"></textarea></label>
     </div>
   </div>
-</div></section>
+</section>
 
-<section id="method" class="sec"><div class="w two method">
-  <div><h2>How the numbers are made.</h2><div class="eq">v(x) = v₀ · e<sup>−kx</sup><br>k = ln(v₀ / v₁₀₀₀) / 1000</div></div>
-  <div>
-    <p>Holdover takes two speeds, at the muzzle and at 1,000 m, and works out how quickly air slows the shell. It then steps the shell along its path every hundredth of a second, with gravity pulling at 9.81 m/s².</p>
-    <p>The gun and sight are treated as one point, and there is no wind. The shell types are rounded example values, so enter your own shell's figures for a closer answer. One mil here is one metre at 1,000 m.</p>
-    <p>The WT Assist cheat runs the same kind of model live for the shell in your breech: the LOCK label shows drop, flight time and lead, and RAGE fire control holds the gun until the shot falls inside its gate. This page is the arithmetic on its own, with no game attached.</p>
+<section id="method" class="sec" aria-labelledby="h-method">
+  <div class="two method">
+    <div><h2 id="h-method">How the numbers are made.</h2><div class="eq">v(x) = v₀ · e<sup>−kx</sup><br>k = ln(v₀ / v₁₀₀₀) / 1000</div></div>
+    <div>
+      <p>Holdover takes two speeds, at the muzzle and at 1,000 m, and works out how quickly air slows the shell. It then steps the shell along its path every hundredth of a second, with gravity pulling at 9.81 m/s².</p>
+      <p>The gun and sight are treated as one point, and there is no wind. The shell types are rounded example values, so enter your own shell's figures for a closer answer. One mil here is one metre at 1,000 m.</p>
+      <p>The WT Assist cheat runs the same kind of model live for the shell in your breech: the LOCK label shows drop, flight time and lead, and RAGE fire control holds the gun until the shot falls inside its gate. This page is the arithmetic on its own, with no game attached.</p>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="faq" class="sec"><div class="w two">
-  <div><h2>Straight answers.</h2><p class="faq-lead">What this calculator is, what it is not, and where your data stays.</p></div>
-  <div class="faq">
-    <details open><summary>Does it connect to a game?</summary><p>No. It is a web page. It does not read a game's memory, files or screen, and it draws nothing over one. The WT Assist overlay is the separate cheat that does that; this calculator only takes the numbers you type in.</p></details>
-    <details><summary>Will the drop match my game exactly?</summary><p>Expect it to be close, not exact. War Thunder and the model here use different drag curves. Check one shot in a test drive and adjust the 1,000 m speed until the drop agrees.</p></details>
-    <details><summary>Are the maps from a real game?</summary><p>No. The practice ground is generated. A picture you load can be measured, but a flat picture carries no heights, so the section view is switched off for it.</p></details>
-    <details><summary>Where does my map picture go?</summary><p>Nowhere. It opens inside your browser and is gone when you close the page. Only your notes are kept, on this device.</p></details>
-    <details><summary>Does it work offline?</summary><p>The calculator is plain JavaScript with no server calls, so it keeps working without a connection once the page has loaded. The chat button and the visit counter need the network.</p></details>
+<section id="faq" class="sec" aria-labelledby="h-faq">
+  <div class="two">
+    <div><h2 id="h-faq">Straight answers.</h2><p class="faq-lead">What this calculator is, what it is not, and where your data stays.</p></div>
+    <div class="faq">
+      <details open><summary>Does it connect to a game?</summary><p>No. It is a web page. It does not read a game's memory, files or screen, and it draws nothing over one. The WT Assist overlay is the separate cheat that does that; this calculator only takes the numbers you type in.</p></details>
+      <details><summary>Will the drop match my game exactly?</summary><p>Expect it to be close, not exact. War Thunder and the model here use different drag curves. Check one shot in a test drive and adjust the 1,000 m speed until the drop agrees.</p></details>
+      <details><summary>Are the maps from a real game?</summary><p>No. The practice ground is generated. A picture you load can be measured, but a flat picture carries no heights, so the section view is switched off for it.</p></details>
+      <details><summary>Where does my map picture go?</summary><p>Nowhere. It opens inside your browser and is gone when you close the page. Only your notes are kept, on this device.</p></details>
+      <details><summary>Does it work offline?</summary><p>The calculator is plain JavaScript with no server calls, so it keeps working without a connection once the page has loaded. The chat button and the visit counter need the network.</p></details>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="more" class="sec"><div class="w">
-  <div class="intro"><h2>More from WT Assist.</h2><p>Reference tables and the guide to the cheat overlay, for when the calculation is done and the match is about to start.</p></div>
-  <div class="links">
-    <a class="panel" href="shells.html"><span class="tag">Reference</span><h3>Shell ballistics table</h3><p>Drop, flight time and lead for common War Thunder rounds side by side, so you can compare APFSDS, HEAT-FS and HE before you load.</p><span class="go">Open shells →</span></a>
-    <a class="panel" href="guide.html"><span class="tag">Guide</span><h3>WT Assist field guide</h3><p>How the cheat overlay works: ESP boxes, reload timers, shell drop and lead, line of sight and RAGE fire control.</p><span class="go">Open guide →</span></a>
+<section id="more" class="sec" aria-labelledby="h-more">
+  <div class="intro"><h2 id="h-more">More from WT Assist.</h2><p class="lede">Reference tables and the guide to the cheat overlay, for when the calculation is done and the match is about to start.</p></div>
+  <div class="more">
+    <a href="shells.html"><span class="tag">Reference</span><h3>Shell ballistics table</h3><p>Drop, flight time and lead for common War Thunder rounds side by side, so you can compare APFSDS, HEAT-FS and HE before you load.</p><span class="go">Open shells →</span></a>
+    <a href="guide.html"><span class="tag">Guide</span><h3>WT Assist field guide</h3><p>How the cheat overlay works: ESP boxes, reload timers, shell drop and lead, line of sight and RAGE fire control.</p><span class="go">Open guide →</span></a>
   </div>
-</div></section>
-
+</section>
 </main>
 
-<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — the external cheat overlay for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, aimbot fire control. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="config.html">Config</a> · <a href="shells.html">Shells</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
+<footer class="red">
+  <div class="last"><h2>Know the drop before you fire.</h2><a class="btn" href="index.html#pricing">Get WT Assist</a></div>
+  <div class="foot">
+    <nav aria-label="Footer"><a href="guide.html">Guide</a><a href="holdover.html" aria-current="page">Holdover</a><a href="shells.html">Shells</a><a href="config.html">Config</a><a href="status.html">Status</a><a href="download.html">Download</a><a href="wt-assist-review.html">Review</a><a href="forum.html">Forum</a><a href="index.html#pricing">Pricing</a></nav>
+    <span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.<br>Overlay 1.0.12 · War Thunder 2.53.0.47 · macOS 14+ on Apple silicon</span>
+  </div>
+  <div class="word" aria-hidden="true">WT ASSIST</div>
+</footer>
 
 <script>
 const $=i=>document.getElementById(i),G=9.81,f=(n,d=1)=>n.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -304,33 +456,34 @@ let S={v0:900,k:.00013};
 function fly(a,R,path){let x=0,y=0,t=0,vx=S.v0*Math.cos(a),vy=S.v0*Math.sin(a),d=.01;while(x<R&&t<40){const v=Math.hypot(vx,vy),mx=vx-S.k*v*vx*d/2,my=vy-(G+S.k*v*vy)*d/2,m=Math.hypot(mx,my),nx=x+mx*d,ny=y+my*d;vx-=S.k*m*mx*d;vy-=(G+S.k*m*my)*d;if(nx>=R){const q=(R-x)/(nx-x);y+=(ny-y)*q;t+=d*q;x=R;path&&path.push([x,y]);return{y,t,v:Math.hypot(vx,vy)}}x=nx;y=ny;t+=d;path&&path.push([x,y])}return{y:-1e9,t,v:0}}
 function solve(R,h=0){let lo=-.4,hi=.6;if(fly(hi,R).y<h)return null;for(let i=0;i<32;i++){const m=(lo+hi)/2;fly(m,R).y<h?lo=m:hi=m}const o=fly(hi,R);return{...o,a:hi,mil:Math.tan(hi)*1000,drop:Math.tan(hi)*R-h}}
 const el=(s,x,y,t,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${c&&`style="fill:${c}"`}>${t}</text>`;
-function calc(){const v0=+$('v0').value,v1=+$('v1').value,R=+$('r').value,sp=+$('s').value/3.6;$('ro').textContent=f(R,0)+' m';$('so').textContent=$('s').value+' km/h';
+function calc(){const v0=+$('v0').value,v1=+$('v1').value,R=+$('r').value,sp=+$('s').value/3.6;['r','s'].forEach(id=>{const e=$(id);e.style.setProperty('--f',(e.value-e.min)/(e.max-e.min)*100+'%')});$('ro').textContent=f(R,0)+' m';$('so').textContent=$('s').value+' km/h';
 if(!(v0>=150&&v0<=2000&&v1>=100&&v1<=v0)){$('w').textContent='Enter a muzzle speed of 150 to 2,000 m/s, and a 1,000 m speed between 100 and the muzzle speed.';return}
 S={v0,k:Math.log(v0/v1)/1000};const o=solve(R);if(!o){$('w').textContent='This shell cannot reach that range.';return}$('w').textContent='';
 $('oe').textContent=f(o.mil);$('od').textContent=f(o.drop);$('ot').textContent=f(o.t,2);$('ol').textContent=f(o.t*sp);$('ov').textContent=f(o.v,0);
-$('tb').innerHTML=[250,500,750,1000,1250,1500,1750,2000,2500,3000].map(r=>{const q=solve(r);return `<tr><td>${f(r,0)} m</td>`+(q?`<td>${f(q.mil)}</td><td>${f(q.drop)} m</td><td>${f(q.t,2)} s</td><td>${f(q.t*sp)} m</td>`:'<td colspan="4">Out of reach</td>')+'</tr>'}).join('');
+$('tb').innerHTML=[250,500,750,1000,1250,1500,1750,2000,2500,3000].map(r=>{const q=solve(r),on=r===R;return `<tr data-r="${r}"${on?' class="on"':''}><th scope="row"><button type="button"${on?' aria-current="true"':''}>${f(r,0)} m</button></th>`+(q?`<td class="k">${f(q.mil)}</td><td>${f(q.drop)} m</td><td>${f(q.t,2)} s</td><td>${f(q.t*sp)} m</td>`:'<td class="k">—</td><td colspan="3">Out of reach</td>')+'</tr>'}).join('');
 const W=$('plot').clientWidth,sm=W<600,H=sm?300:Math.min(430,W*.32),L=sm?16:40,X=W-(sm?66:150),B=H-46,T=sm?34:40,p=[];fly(o.a,R,p);const ys=(B-T)/o.drop,x=v=>L+v/R*(X-L),y=v=>B-v*ys;
-if(!airMode)$('ex2').textContent='Height × '+f(ys/((X-L)/R),0);const st=R>1500?500:R>500?250:100;let g='';for(let i=0;i<=R;i+=st){if(sm&&R/st>4&&i/st%2)continue;g+=`<path d="M${x(i)} ${T-14}V${B}" stroke="#34332f"/>`+(x(i)<X-34||i==R?el('',x(i),B+24,f(i,0),i?'middle':'start'):'')}
+if(!airMode)$('ex2').textContent='Height × '+f(ys/((X-L)/R),0);const st=R>1500?500:R>500?250:100;let g='';for(let i=0;i<=R;i+=st){if(sm&&R/st>4&&i/st%2)continue;g+=`<path d="M${x(i)} ${T-14}V${B}" stroke="#35564d"/>`+(x(i)<X-34||i==R?el('',x(i),B+24,f(i,0),i?'middle':'start'):'')}
 const e=p.map(q=>x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join('L'),top=p.reduce((a,b)=>b[1]>a[1]?b:a);
 $('plot').setAttribute('viewBox',`0 0 ${W} ${H}`);$('plot').style.height=H+'px';
-$('plot').innerHTML=g+`<path d="M${L} ${B}L${e}Z" fill="#e0713f" opacity=".08"/><path d="M0 ${B}H${W}" stroke="#a8a397"/><path d="M${L} ${B}L${X} ${T}" stroke="#a8a397" stroke-dasharray="6 6"/><path d="M${L} ${B}L${e}" fill="none" stroke="#e0713f" stroke-width="3"/><path d="M${X} ${T}V${B}M${X-6} ${T}h12M${X-6} ${B}h12" stroke="#e9e4d8"/><circle cx="${X}" cy="${B}" r="5" fill="#e0713f"/><circle cx="${L}" cy="${B}" r="4" fill="#e9e4d8"/>`+el('',X-12,T-16,'Where the barrel points','end')+(sm?el('',X+7,(T+B)/2,f(o.drop)+' m','start','#e9e4d8'):el('',X+14,(T+B)/2,f(o.drop)+' m drop','start','#e9e4d8'))+(sm?'':el('',x(top[0]),y(top[1])+26,'Peak '+f(top[1])+' m','middle','#e0713f'));ground()}
+$('plot').innerHTML=g+`<path d="M${L} ${B}L${e}Z" fill="#d62b0a" opacity=".16"/><path d="M0 ${B}H${W}" stroke="#86b0a2"/><path d="M${L} ${B}L${X} ${T}" stroke="#86b0a2" stroke-dasharray="6 6"/><path d="M${L} ${B}L${e}" fill="none" stroke="#ff7a5c" stroke-width="3"/><path d="M${X} ${T}V${B}M${X-6} ${T}h12M${X-6} ${B}h12" stroke="#f1f6f0"/><circle cx="${X}" cy="${B}" r="5" fill="#ff7a5c"/><circle cx="${L}" cy="${B}" r="4" fill="#f1f6f0"/>`+el('',X-12,T-16,'Where the barrel points','end')+(sm?el('',X+7,(T+B)/2,f(o.drop)+' m','start','#f1f6f0'):el('',X+14,(T+B)/2,f(o.drop)+' m drop','start','#f1f6f0'))+(sm?'':el('',x(top[0]),y(top[1])+26,'Peak '+f(top[1])+' m','middle','#ff7a5c'));ground()}
 ['v0','v1','r','s'].forEach(i=>$(i).oninput=()=>{if(i[0]=='v')$('sh').value='';calc()});$('sh').onchange=()=>{const v=$('sh').value;if(v){[$('v0').value,$('v1').value]=v.split(',');calc()}};
+$('tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-r]');if(!tr)return;const rr=$('r');rr.value=Math.max(100,Math.min(3000,+tr.dataset.r));calc()});
 const fit=(c,h)=>{const w=c.clientWidth,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;const q=c.getContext('2d');q.setTransform(d,0,0,d,0,0);return[q,w,h]};
 let hills,img=null,A=[.17,.7],Bp=[.8,.3],WM=2000,base;
 function terrain(){for(let i=0;i<400;i++){roll();const z=t=>ht(A[0]+(Bp[0]-A[0])*t,A[1]+(Bp[1]-A[1])*t),a=z(0)+2.2,b=z(1)+1.3;let k=0;for(let t=.01;t<1&&!k;t+=.01)if(z(t)>a+(b-a)*t)k=t;if(k>.3&&k<.7)break}}
 function roll(){hills=Array.from({length:13},()=>[Math.random(),Math.random(),.07+Math.random()*.15,Math.random()*62-14])}
 const ht=(u,v)=>{let z=30+8*Math.sin(u*5+1)*Math.cos(v*4);for(const[a,b,s,h]of hills)z+=h*Math.exp(-((u-a)**2+((v-b)*.75)**2)/(2*s*s));return z};
-function drawMap(){const c=$('cv'),[q,w,h]=fit(c,c.clientHeight);if(img){q.fillStyle='#151514';q.fillRect(0,0,w,h);const s=Math.min(w/img.width,h/img.height);base={w:img.width*s,h:img.height*s};base.x=(w-base.w)/2;base.y=(h-base.h)/2;q.drawImage(img,base.x,base.y,base.w,base.h)}else{base={x:0,y:0,w,h};q.fillStyle='#151514';q.fillRect(0,0,w,h);const n=5,X=Math.ceil(w/n),Y=Math.ceil(h/n),z=[];for(let j=0;j<=Y;j++)for(let i=0;i<=X;i++)z.push(ht(i*n/w,j*n/h));
-for(let j=0;j<Y;j++)for(let i=0;i<X;i++){const v=z[j*(X+1)+i],sh=(z[j*(X+1)+i+1]-v)+(z[(j+1)*(X+1)+i]-v),k=Math.max(0,Math.min(1,v/110));q.fillStyle=`rgb(${28+k*30+sh*2},${27+k*28+sh*2},${24+k*24+sh*2})`;q.fillRect(i*n,j*n,n+.5,n+.5)}
-for(let l=-20;l<180;l+=5){q.beginPath();q.strokeStyle=l%25?'rgba(233,228,216,.12)':'rgba(233,228,216,.34)';q.lineWidth=l%25?.8:1.2;for(let j=0;j<Y;j++)for(let i=0;i<X;i++){const a=z[j*(X+1)+i]-l,b=z[j*(X+1)+i+1]-l,d=z[(j+1)*(X+1)+i]-l,e=z[(j+1)*(X+1)+i+1]-l,p=[];if(a*b<0)p.push([i+a/(a-b),j]);if(b*e<0)p.push([i+1,j+b/(b-e)]);if(d*e<0)p.push([i+d/(d-e),j+1]);if(a*d<0)p.push([i,j+a/(a-d)]);for(let k=0;k+1<p.length;k+=2){q.moveTo(p[k][0]*n,p[k][1]*n);q.lineTo(p[k+1][0]*n,p[k+1][1]*n)}}q.stroke()}
-q.strokeStyle='rgba(15,15,14,.55)';q.lineWidth=1;q.beginPath();for(let i=1;i<8;i++){q.moveTo(w*i/8,0);q.lineTo(w*i/8,h)}const g=w/8;for(let y=g;y<h;y+=g){q.moveTo(0,y);q.lineTo(w,y)}q.stroke()}
-const P=([u,v])=>[base.x+u*base.w,base.y+v*base.h],a=P(A),b=P(Bp);q.strokeStyle='#0f0f0e';q.lineWidth=5;q.beginPath();q.moveTo(...a);q.lineTo(...b);q.stroke();q.strokeStyle='#e0713f';q.lineWidth=2.5;q.stroke();[['ha',a],['hb',b]].forEach(([i,p])=>{$(i).style.left=p[0]+'px';$(i).style.top=p[1]+'px'})}
+function drawMap(){const c=$('cv'),[q,w,h]=fit(c,c.clientHeight);if(img){q.fillStyle='#0e1f1c';q.fillRect(0,0,w,h);const s=Math.min(w/img.width,h/img.height);base={w:img.width*s,h:img.height*s};base.x=(w-base.w)/2;base.y=(h-base.h)/2;q.drawImage(img,base.x,base.y,base.w,base.h)}else{base={x:0,y:0,w,h};q.fillStyle='#0e1f1c';q.fillRect(0,0,w,h);const n=5,X=Math.ceil(w/n),Y=Math.ceil(h/n),z=[];for(let j=0;j<=Y;j++)for(let i=0;i<=X;i++)z.push(ht(i*n/w,j*n/h));
+for(let j=0;j<Y;j++)for(let i=0;i<X;i++){const v=z[j*(X+1)+i],sh=(z[j*(X+1)+i+1]-v)+(z[(j+1)*(X+1)+i]-v),k=Math.max(0,Math.min(1,v/110));q.fillStyle=`rgb(${20+k*28+sh*3},${44+k*36+sh*3},${38+k*30+sh*3})`;q.fillRect(i*n,j*n,n+.5,n+.5)}
+for(let l=-20;l<180;l+=5){q.beginPath();q.strokeStyle=l%25?'rgba(241,246,240,.10)':'rgba(241,246,240,.30)';q.lineWidth=l%25?.8:1.2;for(let j=0;j<Y;j++)for(let i=0;i<X;i++){const a=z[j*(X+1)+i]-l,b=z[j*(X+1)+i+1]-l,d=z[(j+1)*(X+1)+i]-l,e=z[(j+1)*(X+1)+i+1]-l,p=[];if(a*b<0)p.push([i+a/(a-b),j]);if(b*e<0)p.push([i+1,j+b/(b-e)]);if(d*e<0)p.push([i+d/(d-e),j+1]);if(a*d<0)p.push([i,j+a/(a-d)]);for(let k=0;k+1<p.length;k+=2){q.moveTo(p[k][0]*n,p[k][1]*n);q.lineTo(p[k+1][0]*n,p[k+1][1]*n)}}q.stroke()}
+q.strokeStyle='rgba(14,31,28,.6)';q.lineWidth=1;q.beginPath();for(let i=1;i<8;i++){q.moveTo(w*i/8,0);q.lineTo(w*i/8,h)}const g=w/8;for(let y=g;y<h;y+=g){q.moveTo(0,y);q.lineTo(w,y)}q.stroke()}
+const P=([u,v])=>[base.x+u*base.w,base.y+v*base.h],a=P(A),b=P(Bp);q.strokeStyle='#0b1917';q.lineWidth=6;q.beginPath();q.moveTo(...a);q.lineTo(...b);q.stroke();q.strokeStyle='#ff7a5c';q.lineWidth=3;q.stroke();[['ha',a],['hb',b]].forEach(([i,p])=>{$(i).style.left=p[0]+'px';$(i).style.top=p[1]+'px'})}
 let D=0;function ground(){if(!hills)return;const W=img?(+$('mw').value||2000):WM,as=base.h/base.w;D=Math.hypot((A[0]-Bp[0])*W,(A[1]-Bp[1])*W*as);$('md').textContent=f(D,0)+' m from A to B';$('mc').textContent=img?'Your map':'Fig. 3: Practice ground';$('pf').style.display=img?'none':'';if(img){$('ms').innerHTML=`<b>${f(D,0)} m</b>Measured from the picture's width.`;return}if(D<30){$('ms').innerHTML='<b>Too close</b>Move A and B apart.';$('pf').innerHTML='';return}
 const N=160,g=[];for(let i=0;i<=N;i++){const t=i/N;g.push(ht(A[0]+(Bp[0]-A[0])*t,A[1]+(Bp[1]-A[1])*t))}const za=g[0]+2.2,zb=g[N]+1.3,o=solve(D,zb-za),p=[];o&&fly(o.a,D,p);let blk=null,sb=null;for(let i=1;i<N;i++){const t=i/N;if(blk==null&&g[i]>za+(zb-za)*t)blk=t}
 const shY=t=>{const x=t*D,i=p.findIndex(q=>q[0]>=x),q=p[i],r=p[i-1]||[0,0];return za+r[1]+(q[1]-r[1])*(x-r[0])/(q[0]-r[0]||1)};if(o)for(let i=1;i<N;i++)if(g[i]>shY(i/N)){sb=i/N;break}
 $('ms').innerHTML=(blk==null?'<b class="hit">Clear</b>A can see B.':`<b class="miss">Blocked</b>The ground rises into view ${f(blk*D,0)} m from A.`)+(!o?' The shell cannot reach it.':sb==null?' The shell gets there.':blk==null?` The shell clips the ground at ${f(sb*D,0)} m.`:' The shell is stopped too.');
 const w=$('pf').clientWidth,h=170,mn=Math.min(...g)-6,mx=Math.max(...g,za,zb,...p.map(q=>za+q[1]))+5,x=t=>t*w,y=z=>h-(z-mn)/(mx-mn)*(h-14);$('pf').setAttribute('viewBox',`0 0 ${w} ${h}`);$('pf').style.height=h+'px';
-$('pf').innerHTML=`<path d="M0 ${h}L${g.map((z,i)=>x(i/N).toFixed(1)+' '+y(z).toFixed(1)).join('L')}L${w} ${h}Z" fill="rgba(233,228,216,.08)" stroke="#7d786c"/>`+(o?`<path d="M${p.map(q=>x(q[0]/D).toFixed(1)+' '+y(za+q[1]).toFixed(1)).join('L')}" fill="none" stroke="#e0713f" stroke-width="2.5"/>`:'')+`<path d="M0 ${y(za)}L${w} ${y(zb)}" stroke="#a8a397" stroke-dasharray="6 5"/>`+(blk?`<circle cx="${x(blk)}" cy="${y(za+(zb-za)*blk)}" r="5" fill="#e0713f"/>`:'')+el('',12,h-12,'A','start','#e9e4d8')+el('',w-12,h-12,'B','end','#e9e4d8')+el('',w/2,h-12,w<560?'Dashed: sight. Orange: shell':'Dashed: sight line. Orange: shell path','middle','#a8a397')}
+$('pf').innerHTML=`<path d="M0 ${h}L${g.map((z,i)=>x(i/N).toFixed(1)+' '+y(z).toFixed(1)).join('L')}L${w} ${h}Z" fill="rgba(241,246,240,.10)" stroke="#86b0a2"/>`+(o?`<path d="M${p.map(q=>x(q[0]/D).toFixed(1)+' '+y(za+q[1]).toFixed(1)).join('L')}" fill="none" stroke="#ff7a5c" stroke-width="2.5"/>`:'')+`<path d="M0 ${y(za)}L${w} ${y(zb)}" stroke="#f1f6f0" stroke-dasharray="6 5"/>`+(blk?`<circle cx="${x(blk)}" cy="${y(za+(zb-za)*blk)}" r="5" fill="#ff7a5c"/>`:'')+el('',12,h-12,'A','start','#f1f6f0')+el('',w-12,h-12,'B','end','#f1f6f0')+el('',w/2,h-12,w<560?'Dashed: sight. Orange: shell':'Dashed: sight line. Orange: shell path','middle','#c4d8d0')}
 const cl=v=>Math.max(.02,Math.min(.98,v)),both=()=>{drawMap();ground()};
 [['ha',A],['hb',Bp]].forEach(([i,p])=>{const e=$(i);e.onpointerdown=v=>{e.setPointerCapture(v.pointerId);e.onpointermove=m=>{const r=$('cv').getBoundingClientRect();p[0]=cl((m.clientX-r.left-base.x)/base.w);p[1]=cl((m.clientY-r.top-base.y)/base.h);both()}};e.onpointerup=e.onpointercancel=()=>e.onpointermove=null;e.onkeydown=k=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k.key];if(d){k.preventDefault();p[0]=cl(p[0]+d[0]*.01);p[1]=cl(p[1]+d[1]*.01);both()}}});
 $('ng').onclick=()=>{img=null;$('fl').value='';$('wl').hidden=true;terrain();both()};$('mw').oninput=ground;$('fl').onchange=()=>{const F=$('fl').files[0];if(!F)return;const i=new Image,u=URL.createObjectURL(F);i.onload=()=>{img=i;$('wl').hidden=false;both();URL.revokeObjectURL(u)};i.onerror=()=>$('ms').innerHTML='<b class="miss">Not loaded</b>That file is not a picture the browser can open.';i.src=u};
@@ -346,17 +499,17 @@ const th=s.AA*Math.PI/180,ux=-Math.cos(th),uy=-Math.sin(th),maxDy=gy-64,minSpan=
 let tx=txR,span=span0,dy=tanA*span0,full=true;
 if(dy>maxDy){const need=maxDy/tanA;if(need>=minSpan){span=Math.min(span0,need);tx=gx+span;dy=tanA*span}else{dy=maxDy;full=false}}
 const al=Math.atan2(dy,span),Py=gy-dy,arc=Math.min(72,span*.22),L1=Math.max(sm?46:74,Math.min(154,Math.abs(uy)>.25?dy/Math.abs(uy):0)),L2=sm?26:42,a=[tx+ux*L1,gy+uy*L1],b=[tx-ux*L2,gy-uy*L2],mid=(gx+tx)/2,zero=dy<1.5;
-let g=`<defs><marker id="aArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e0713f"/></marker></defs>`;
-g+=`<path d="M${gx} ${gy}H${tx}" stroke="#a8a397" stroke-dasharray="6 6"/>`;
-if(!zero)g+=`<path d="M${tx} ${gy}V${Py.toFixed(1)}" stroke="#e9e4d8" stroke-dasharray="3 4"/>`;
-g+=`<path d="M${gx} ${gy}L${tx} ${Py.toFixed(1)}" stroke="#e0713f" stroke-width="3"/>`;
-g+=`<path d="M${b[0].toFixed(1)} ${b[1].toFixed(1)}L${a[0].toFixed(1)} ${a[1].toFixed(1)}" stroke="#e0713f" stroke-dasharray="5 5" marker-end="url(#aArrow)"/>`;
-if(s.ang>0.05)g+=`<path d="M${(gx+arc).toFixed(1)} ${gy}A${arc} ${arc} 0 0 0 ${(gx+arc*Math.cos(al)).toFixed(1)} ${(gy-arc*Math.sin(al)).toFixed(1)}" fill="none" stroke="#e0713f" stroke-width="2"/>`+el('',gx+arc+7,gy+19,'θ '+f(s.ang,2)+'°','start','#e0713f');
-g+=`<circle cx="${gx}" cy="${gy}" r="4" fill="#e9e4d8"/><circle cx="${tx}" cy="${gy}" r="4" fill="#e9e4d8"/><circle cx="${tx}" cy="${Py.toFixed(1)}" r="6" fill="#e0713f"/><circle cx="${tx}" cy="${Py.toFixed(1)}" r="2.2" fill="#17120f"/>`;
-g+=el('',gx,gy+24,'You','middle','#e9e4d8')+el('',tx,gy+24,sm?'Target':'Target now','end','#e9e4d8')+el('',mid,gy+24,sm?f(s.RR,0)+' m':f(s.RR,0)+' m away','middle');
-if(!zero){const nx=-uy,ny=ux,far=Math.abs(uy)>.9,ox=sm?(far?22:10):(far?20:13),oy=sm?(far?4:10):(far?4:12),bx=sm?a[0]:(tx+a[0])/2,by=sm?a[1]:(gy+a[1])/2;g+=el('',bx+nx*ox,by+ny*oy+5,sm?'path':'flight path','middle','#e0713f')}
-g+=el('',tx,Py-(sm?23:zero||dy<30?30:13),zero?'Aim dead on, 0 m lead':`Aim ${f(s.lead,1)} m ahead${full?'':' (shortened)'}`,'end','#e0713f');
-if(sm&&!zero)g+=el('',tx-11,gy-dy/2+5,f(s.lead,1)+' m','end','#e9e4d8');
+let g=`<defs><marker id="aArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff7a5c"/></marker></defs>`;
+g+=`<path d="M${gx} ${gy}H${tx}" stroke="#86b0a2" stroke-dasharray="6 6"/>`;
+if(!zero)g+=`<path d="M${tx} ${gy}V${Py.toFixed(1)}" stroke="#f1f6f0" stroke-dasharray="3 4"/>`;
+g+=`<path d="M${gx} ${gy}L${tx} ${Py.toFixed(1)}" stroke="#ff7a5c" stroke-width="3"/>`;
+g+=`<path d="M${b[0].toFixed(1)} ${b[1].toFixed(1)}L${a[0].toFixed(1)} ${a[1].toFixed(1)}" stroke="#ff7a5c" stroke-dasharray="5 5" marker-end="url(#aArrow)"/>`;
+if(s.ang>0.05)g+=`<path d="M${(gx+arc).toFixed(1)} ${gy}A${arc} ${arc} 0 0 0 ${(gx+arc*Math.cos(al)).toFixed(1)} ${(gy-arc*Math.sin(al)).toFixed(1)}" fill="none" stroke="#ff7a5c" stroke-width="2"/>`+el('',gx+arc+7,gy+19,'θ '+f(s.ang,2)+'°','start','#ff7a5c');
+g+=`<circle cx="${gx}" cy="${gy}" r="4" fill="#f1f6f0"/><circle cx="${tx}" cy="${gy}" r="4" fill="#f1f6f0"/><circle cx="${tx}" cy="${Py.toFixed(1)}" r="6" fill="#ff7a5c"/><circle cx="${tx}" cy="${Py.toFixed(1)}" r="2.2" fill="#0e1f1c"/>`;
+g+=el('',gx,gy+24,'You','middle','#f1f6f0')+el('',tx,gy+24,sm?'Target':'Target now','end','#f1f6f0')+el('',mid,gy+24,sm?f(s.RR,0)+' m':f(s.RR,0)+' m away','middle');
+if(!zero){const nx=-uy,ny=ux,far=Math.abs(uy)>.9,ox=sm?(far?22:10):(far?20:13),oy=sm?(far?4:10):(far?4:12),bx=sm?a[0]:(tx+a[0])/2,by=sm?a[1]:(gy+a[1])/2;g+=el('',bx+nx*ox,by+ny*oy+5,sm?'path':'flight path','middle','#ff7a5c')}
+g+=el('',tx,Py-(sm?23:zero||dy<30?30:13),zero?'Aim dead on, 0 m lead':`Aim ${f(s.lead,1)} m ahead${full?'':' (shortened)'}`,'end','#ff7a5c');
+if(sm&&!zero)g+=el('',tx-11,gy-dy/2+5,f(s.lead,1)+' m','end','#f1f6f0');
 svg.innerHTML=g}
 function airCalc(){if(!airMode)return;const W=$('aplot').clientWidth;if(!W)return;
 const raw=['av0','av1','aR','as','aa'].map(i=>$(i).value.trim()),[V0,V1,RR,KK,AA]=raw.map(Number);
@@ -371,13 +524,13 @@ let h;if(AA===0)h=`<b>Head-on.</b> It is flying straight at you, so there is no 
 else if(AA===180)h=`<b>Tail-chase.</b> It is flying straight away, so there is no lead — aim dead on. Flight time ${ft}.`;
 else h=`<b>How to use:</b> aim ${fl} ahead of the target, on the side it is flying towards — ${fa} off its current position from your sight${AA===90?', straight along its path':''}. Flight time ${ft}.`;
 show(ft,fl,fa,h);$('ex2').textContent=W<560?'Schematic':'Top-down, schematic';drawAir({W,RR,KK,AA,t,lead,ang},W)}
-function mode(m,focus){airMode=m==='air';[['tab-tank','pane-tank'],['tab-air','pane-air']].forEach(([t,p])=>{const on=(t==='tab-air')===airMode;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on;if(focus&&on)$(t).focus()});$('ex').textContent=airMode?'Fig. 1: Air target lead':'Fig. 1: Shell path';if(airMode){$('ex2').textContent='Top-down, schematic';airCalc()}else calc()}
+function mode(m,focus){airMode=m==='air';[['tab-tank','pane-tank'],['tab-air','pane-air']].forEach(([t,p])=>{const on=(t==='tab-air')===airMode;$(t).setAttribute('aria-selected',on);$(t).tabIndex=on?0:-1;$(p).hidden=!on;if(focus&&on)$(t).focus()});$('tankform').hidden=airMode;$('airform').hidden=!airMode;$('res-tank').hidden=airMode;$('res-air').hidden=!airMode;$('ex').textContent=airMode?'Fig. 1: Air target lead':'Fig. 1: Shell path';if(airMode){$('ex2').textContent='Top-down, schematic';airCalc()}else calc()}
 ['tab-tank','tab-air'].forEach(id=>{$(id).onclick=()=>mode($(id).getAttribute('aria-controls')==='pane-air'?'air':'tank');$(id).onkeydown=e=>{const i=id==='tab-air'?1:0;let j=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=1-i;if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=1-i;if(e.key==='Home')j=0;if(e.key==='End')j=1;if(j!=null){e.preventDefault();mode(j?'air':'tank',true)}}});
 ['av0','av1','aR','as','aa'].forEach(i=>$(i).oninput=()=>{if(i[0]==='a'&&i[1]==='v')$('ash').value='';airCalc()});$('ash').onchange=()=>{const v=$('ash').value;if(v){[$('av0').value,$('av1').value]=v.split(',');airCalc()}};
 const all=()=>{drawMap();calc();airCalc()};terrain();all();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(all,80)});document.fonts.ready.then(all);
 </script>
 <script>
-{const m=document.getElementById('menu'),n=document.getElementById('nav'),set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};m.addEventListener('click',()=>set(!n.classList.contains('open')));n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
+{const m=document.getElementById('menu'),n=document.getElementById('nav'),hd=document.querySelector('header.nav'),set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};m.addEventListener('click',()=>set(!n.classList.contains('open')));n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);m.focus()}});hd.addEventListener('focusout',e=>{if(e.relatedTarget&&!hd.contains(e.relatedTarget))set(false)});const prog=()=>{const h=document.documentElement;hd.style.setProperty('--sp',Math.max(0,Math.min(1,h.scrollTop/(h.scrollHeight-h.clientHeight||1))))};addEventListener('scroll',prog,{passive:true});prog();}
 </script>
 <script src="support.js"></script>
 <img src="https://api.wtassist.net/hit?p=holdover" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none">

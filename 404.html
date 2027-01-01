@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found — WT Assist</title>
+<meta name="description" content="There is no page at this address. Pick a road back to the WT Assist guide, the range card or the forum.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9cbbf">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WT Assist">
+<meta property="og:title" content="Page not found — WT Assist">
+<meta property="og:description" content="There is no page at this address. Pick a road back to the guide, the range card or the forum.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="support.css">
+<link rel="stylesheet" href="support_rs.css">
+<style>
+:root{
+  --enamel:#a9cbbf;--enamel-deep:#86b0a2;--ink:#0e1f1c;--ink-2:#1b3630;--bone:#f1f6f0;--tracer:#d62b0a;--hot:#ff7a5c;
+  --mist:#c4d8d0;--line:#0e1f1c3d;--line-d:#35564d;
+  --display:"Anybody",Impact,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --data:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --pad:clamp(18px,3.4vw,56px);
+  --gap:clamp(72px,8.5vw,140px);
+  --bar:64px;
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 24px);-webkit-text-size-adjust:100%}
+body{background:var(--enamel);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+ul{list-style:none;padding:0}
+h1,h2{font-family:var(--display);font-stretch:130%;font-weight:800;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.035em;font-stretch:112%}
+h2{font-size:clamp(33px,5vw,84px);line-height:.95;font-weight:900}
+section{padding:var(--gap) var(--pad)}
+:focus-visible{outline:3px solid var(--tracer);outline-offset:3px}
+.red :focus-visible{outline-color:#fff}
+::selection{background:var(--tracer);color:#fff}
+.red{background:var(--tracer);color:#fff}
+.lede{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:46ch;text-wrap:pretty}
+.skip{position:fixed;left:12px;top:-90px;z-index:90;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+
+.btn{--bg:var(--tracer);--fill:var(--ink);display:inline-block;background:linear-gradient(var(--fill),var(--fill)) 0 0/0 100% no-repeat var(--bg);color:#fff;font:600 17px/1 var(--body);text-decoration:none;text-align:center;padding:18px 26px;border:0;border-radius:4px;white-space:nowrap;transition:background-size .45s var(--out),transform .35s var(--out),color .2s}
+.btn:hover{background-size:100% 100%}
+.btn:active{transform:translateX(-7px);transition-duration:.45s,.04s,.2s}
+.btn.alt{--bg:var(--ink);--fill:var(--tracer)}
+.red .btn{--fill:var(--bone)}
+.red .btn:hover{color:var(--ink)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;min-height:var(--bar);display:flex;align-items:center;gap:28px;padding:9px var(--pad);background:var(--enamel)}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font:800 19px/1 var(--display);font-stretch:130%;letter-spacing:-.01em}
+.brand svg{width:34px;height:26px;flex:none}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-weight:500;padding:8px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--out)}
+.links a:hover{background-size:100% 2px}
+.nav .btn{padding:14px 18px;font-size:16px}
+.menu{display:none;flex:none;background:none;border:0;width:44px;height:44px;padding:0;position:relative}
+.menu i{position:absolute;left:10px;right:10px;height:3px;background:var(--ink);transition:transform .3s var(--out),top .3s var(--out)}
+.menu i:first-child{top:16px}.menu i:last-child{top:25px}
+.menu[aria-expanded=true] i{top:20px;transform:rotate(45deg)}
+.menu[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
+
+/* footer */
+footer{padding:clamp(64px,8vw,128px) var(--pad) 0;overflow:hidden}
+.last{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:36px}
+.last h2{max-width:12ch;font-size:clamp(35px,6.1vw,104px)}
+.last .btn{--bg:var(--ink);font-size:20px;padding:25px 36px}
+.foot{display:flex;flex-wrap:wrap;gap:20px 44px;justify-content:space-between;margin-top:clamp(56px,7vw,110px);padding-top:22px;border-top:2px solid #ffffff66}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+.foot nav a{font-weight:600;text-underline-offset:4px;padding:6px 0}
+.foot .fine{display:grid;gap:2px;font-size:15px;line-height:1.45}
+.word{display:flex;justify-content:center;font:900 14.7vw/.74 var(--display);font-stretch:100%;letter-spacing:-.03em;color:var(--ink);margin:clamp(44px,6vw,90px) calc(var(--pad)*-1) -.04em;white-space:nowrap;user-select:none}
+
+/* ---------- off the map ---------- */
+.lost{padding:clamp(18px,2vw,32px) var(--pad) 0;overflow-x:clip}
+.sheet{position:relative;background:var(--bone);border:2px solid var(--ink);height:clamp(330px,35vw,600px)}
+.sheet svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet .ct{fill:none;stroke:var(--enamel);stroke-width:2}
+.sheet .gr{stroke:#0e1f1c26;stroke-width:1}
+.sheet .rd{fill:none;stroke:var(--tracer);stroke-width:5;stroke-dasharray:16 11}
+.sheet .ct,.sheet .gr,.sheet .rd{vector-effect:non-scaling-stroke}
+.lost h1{position:absolute;inset:0;font-size:17.6vw;line-height:.8}
+.lost h1 span{position:absolute;white-space:nowrap}
+.lost h1 span:first-child{left:.13em;top:.3em}
+.lost h1 span:last-child{right:.1em;bottom:-.47em;transform:rotate(9deg);transform-origin:0 100%}
+.gone{position:absolute;left:clamp(16px,2vw,32px);bottom:clamp(16px,2vw,32px);display:flex;border-radius:5px;overflow:hidden;font:700 clamp(21px,2vw,31px)/1 var(--data)}
+.gone span{padding:9px 14px 11px;background:var(--ink);color:var(--bone)}
+.gone span:first-child{background:var(--tracer);color:#fff}
+.lost+.back{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px clamp(32px,5vw,88px);padding-top:clamp(140px,17vw,300px)}
+.ways a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px 32px;align-items:center;padding:20px 0 22px;border-top:2px solid var(--ink);text-decoration:none;transition:padding .35s var(--out),background .2s,color .2s}
+.ways li:last-child a{border-bottom:2px solid var(--ink)}
+.ways b{font:900 clamp(33px,3.7vw,64px)/1 var(--display);font-stretch:125%;letter-spacing:-.03em}
+.ways a:hover,.ways a:focus-visible{background:var(--ink);color:var(--bone);padding-inline:22px}
+.ways a:hover span,.ways a:focus-visible span{color:var(--bone)}
+
+@media(max-width:1180px){
+  .links{display:none;position:absolute;inset:100% 0 auto;background:var(--enamel);flex-direction:column;gap:0;padding:8px var(--pad) 28px;border-bottom:3px solid var(--ink);box-shadow:0 18px 30px #0e1f1c26}
+  .links.open{display:flex}
+  .links a{font:800 29px/1 var(--display);font-stretch:125%;padding:15px 0;background-image:none}
+  .links a:hover{color:#a81f05}
+  .menu{display:block;order:3;margin-left:-14px}
+}
+@media(max-width:860px){
+  :root{--bar:62px}
+  .nav{gap:14px}.nav .btn{padding:14px 13px;font-size:15px}.brand{font-size:17px;gap:8px}.brand svg{width:28px}.menu{margin:0 -10px 0 -8px}
+  .last .btn{width:100%}
+  .sheet{height:118vw}
+  .lost h1{font-size:25vw}
+  .lost h1 span:first-child{white-space:normal;width:2.6em;line-height:.84;top:.22em}
+  .lost h1 span:last-child{font-size:1.16em;right:.02em;bottom:-.42em}
+  .gone{bottom:auto;top:55vw}
+  .lost+.back{grid-template-columns:minmax(0,1fr);padding-top:36vw}
+  .ways a{grid-template-columns:minmax(0,1fr)}
+  .foot{gap:18px 32px}
+  .foot .fine{font-size:14px}
+}
+@media(max-width:380px){.nav{gap:10px}.brand{font-size:15px}.brand svg{width:24px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="WT Assist home">
+    <svg viewBox="0 0 34 26" aria-hidden="true"><path fill="currentColor" d="M0 26 9 6C12 1 20-1 25 4l9 8-13 2-7 12z"/><circle cx="19" cy="7.6" r="2.3" fill="#d62b0a"/></svg>
+    WT Assist
+  </a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="index.html#hud">HUD</a>
+    <a href="guide.html">Guide</a>
+    <a href="holdover.html">Tools</a>
+    <a href="status.html">Status</a>
+    <a href="forum.html">Forum</a>
+    <a href="index.html#pricing">Pricing</a>
+  </nav>
+  <a class="btn alt" href="index.html#pricing">Get the app</a>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="lost">
+    <div class="sheet">
+      <svg viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="gr" d="M200 0V520M400 0V520M600 0V520M800 0V520M1000 0V520M0 130H1200M0 260H1200M0 390H1200"/>
+        <path class="ct" d="M0 90C150 40 260 130 400 90S640 10 780 0M0 170C170 120 280 210 430 160S720 60 960 0M0 260C200 200 330 300 500 240S830 130 1200 40M0 360C190 300 380 390 560 330S900 220 1200 140M0 460C220 400 420 480 640 420S960 320 1200 250M260 520C420 480 560 520 720 480S1020 410 1200 360"/>
+        <path class="rd" d="M0 330C120 300 190 420 330 400S560 300 660 380 720 470 760 520"/>
+      </svg>
+      <h1><span>Off the</span> <span>map.</span></h1>
+      <p class="gone"><span>404</span><span>This page, range unknown</span></p>
+    </div>
+  </div>
+  <section class="back" aria-labelledby="h-back">
+    <div>
+      <h2 id="h-back">Pick a road back.</h2>
+      <p class="lede" style="margin-top:20px">There is no page at this address. It may have moved, or the link has a typo.</p>
+    </div>
+    <ul class="ways">
+      <li><a href="guide.html"><b>Guide</b><span>How far to aim above a target, and how far ahead</span></a></li>
+      <li><a href="holdover.html"><b>Range card</b><span>Work out drop and lead for your own gun</span></a></li>
+      <li><a href="forum.html"><b>Forum</b><span>Ask other players, or tell us which link is broken</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="red">
+  <div class="last">
+    <h2>Turn the tank around.</h2>
+    <a class="btn" href="index.html">Back to the landing page</a>
+  </div>
+  <div class="foot">
+    <nav aria-label="Footer">
+      <a href="guide.html">Guide</a>
+      <a href="holdover.html">Holdover</a>
+      <a href="shells.html">Shells</a>
+      <a href="config.html">Config</a>
+      <a href="status.html">Status</a>
+      <a href="download.html">Download</a>
+      <a href="wt-assist-review.html">Review</a>
+      <a href="forum.html">Forum</a>
+      <a href="index.html#pricing">Pricing</a>
+    </nav>
+    <div class="fine">
+      <span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</span>
+      <span>Overlay 1.0.12 · War Thunder 2.53.0.47 · macOS 14+ on Apple silicon</span>
+    </div>
+  </div>
+  <div class="word" aria-hidden="true">WT ASSIST</div>
+</footer>
+
+<script src="support.js"></script>
+<script>
+(() => {
+  const nav = document.getElementById('nav'), links = document.getElementById('links'), m = nav.querySelector('.menu');
+  const set = o => { links.classList.toggle('open', o); m.setAttribute('aria-expanded', String(o)); };
+  m.addEventListener('click', () => set(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  nav.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { set(false); m.focus(); } });
+  nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) set(false); });
+})();
+</script>
+<img src="https://api.wtassist.net/hit?p=404" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none">
+</body>
+</html>

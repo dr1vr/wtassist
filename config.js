@@ -96,6 +96,9 @@
         setPath(cfg, path, Number(el.value));
         out = form.querySelector('output[for="' + el.id + '"]');
         if (out) out.textContent = Number(el.value).toFixed(Number(el.dataset.dec || 0)) + (el.dataset.unit ? " " + el.dataset.unit : "");
+        var lo = Number(el.min), hi = Number(el.max);
+        if (hi > lo) el.style.setProperty("--f", (clamp((Number(el.value) - lo) / (hi - lo), 0, 1) * 100).toFixed(1) + "%");
+        el.setAttribute("aria-valuetext", out ? out.textContent : el.value);
       } else if (kind === "select") {
         setPath(cfg, path, el.dataset.numeric ? Number(el.value) : el.value);
       } else if (kind === "color") {
@@ -124,7 +127,7 @@
       var s = b.spec, visible = on(s.side === "ally" ? cfg.radar.show_allies : cfg.radar.show_enemies);
       b.el.setAttribute("cx", (cx + s.fx * r).toFixed(1));
       b.el.setAttribute("cy", (cy + s.fy * r).toFixed(1));
-      b.el.setAttribute("fill", s.side === "ally" ? "#e9e4d8" : boxCol);
+      b.el.setAttribute("fill", s.side === "ally" ? "#f1f6f0" : boxCol);
       show(b.el, visible);
     });
     show(group, on(cfg.radar.enabled));

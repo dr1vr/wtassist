@@ -51,6 +51,7 @@
     if (!(sp >= 0 && sp <= 300)) return clear('Target speed runs from 0 to 300 km/h.');
     if (!(aa >= 0 && aa <= 180)) return clear('Aspect angle runs from 0° (head-on) to 180° (moving away).');
     $('w').textContent = '';
+    if ($('pvName')) $('pvName').textContent = p.name + ' · ' + p.kind + ' · ' + nf(p.velocity, 0) + ' m/s';
 
     var m = model(p.velocity, R), t = m.t, drop = m.drop;
     var vt = sp / 3.6, lead = vt * t * Math.sin(aa * Math.PI / 180);
@@ -91,6 +92,45 @@
   if (!q || !kinds || !body) return;
   var rows = Array.prototype.slice.call(body.rows);
   var kind = 'all';
+  var sh = document.getElementById('sh');
+
+  rows.forEach(function (r) {
+    var cell = r.cells[0], name = cell.textContent;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = name;
+    cell.textContent = '';
+    cell.appendChild(b);
+  });
+
+  function mark(tr) {
+    rows.forEach(function (r) {
+      var on = r === tr;
+      r.classList.toggle('on', on);
+      if (on) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current');
+    });
+  }
+
+  function sync() {
+    if (!sh) return;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].cells[0].textContent.trim() === sh.value) { mark(rows[i]); return; }
+    }
+    mark(null);
+  }
+
+  body.addEventListener('click', function (e) {
+    var tr = e.target.closest('tr');
+    if (!tr || !sh) return;
+    var name = tr.cells[0].textContent.trim();
+    mark(tr);
+    sh.value = name;
+    sh.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  if (sh) {
+    sh.addEventListener('change', sync);
+    sh.addEventListener('input', sync);
+  }
 
   function apply() {
     var term = q.value.trim().toLowerCase();
@@ -117,4 +157,5 @@
     apply();
   });
   apply();
+  sync();
 })();

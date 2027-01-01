@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Status &amp; Patch Watch — WT Assist</title>
 <meta name="description" content="WT Assist status: undetected, v1.0.12, tested against War Thunder 2.53.0.47 on macOS 14+ Apple Silicon. Patch watch, release history and how launcher updates work.">
-<meta name="theme-color" content="#151514">
+<meta name="theme-color" content="#a9cbbf">
 <link rel="canonical" href="https://wtassist.net/status.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wtassist.net/status.html">
@@ -21,87 +21,262 @@
 <meta name="twitter:image" content="https://wtassist.net/assets/og_status.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="support.css">
 <link rel="stylesheet" href="support_rs.css">
-<link rel="stylesheet" href="ravensight.css">
 <style>
-/* status & patch watch */
-main>section+section{border-top:1px solid var(--line)}
-.sect{padding-block:clamp(40px,6vw,76px)}
-.sect .lede{margin-top:14px;color:var(--dim);max-width:66ch}
-.sect h2{font-size:clamp(26px,2.9vw,36px)}
-.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px)}
-.two>div>p{margin-top:14px;color:var(--dim);max-width:38ch}
-main a:not(.btn):not(.logo){text-decoration:underline;text-decoration-color:#5b5850;text-underline-offset:3px}
-main a:not(.btn):not(.logo):hover{color:var(--ember);text-decoration-color:var(--ember)}
-.phead .lede a{text-decoration:underline;text-underline-offset:3px}
+:root{
+  --enamel:#a9cbbf;--enamel-deep:#86b0a2;--ink:#0e1f1c;--ink-2:#1b3630;--bone:#f1f6f0;--tracer:#d62b0a;--hot:#ff7a5c;
+  --mist:#c4d8d0;--line:#0e1f1c3d;--line-d:#35564d;
+  --display:"Anybody",Impact,sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --data:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --pad:clamp(18px,3.4vw,56px);
+  --gap:clamp(72px,8.5vw,140px);
+  --bar:64px;
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 24px);-webkit-text-size-adjust:100%}
+body{background:var(--enamel);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+ul,ol{list-style:none;padding:0}
+h1,h2,h3{font-family:var(--display);font-stretch:130%;font-weight:800;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+h1{font-weight:900;letter-spacing:-.035em;font-stretch:112%}
+h2{font-size:clamp(33px,5vw,84px);line-height:.95;font-weight:900}
+h3{font-size:24px}
+section{padding:var(--gap) var(--pad)}
+:focus-visible{outline:3px solid var(--tracer);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--enamel)}
+.red :focus-visible{outline-color:#fff}
+::selection{background:var(--tracer);color:#fff}
+.dark{background:var(--ink);color:var(--bone)}
+.red{background:var(--tracer);color:#fff}
+.bone{background:var(--bone)}
+.lede{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:46ch;text-wrap:pretty}
+.skip{position:fixed;left:12px;top:-90px;z-index:90;background:var(--ink);color:#fff;padding:14px 20px;border-radius:4px;font-weight:600}
+.skip:focus{top:12px}
+.num{font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main:focus{outline:none}
 
-/* status summary */
-.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);margin-top:34px;padding:0;overflow:hidden}
-.sum div{background:var(--up);padding:18px 20px}
-.sum dt{font-size:13px;color:var(--dim)}
-.sum dd{margin-top:5px;font-size:18px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
-.sum .ok{display:inline-flex;align-items:center;gap:8px;color:var(--ok)}
-.sum .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.btn{--bg:var(--tracer);--fill:var(--ink);display:inline-block;background:linear-gradient(var(--fill),var(--fill)) 0 0/0 100% no-repeat var(--bg);color:#fff;font:600 17px/1 var(--body);text-decoration:none;text-align:center;padding:18px 26px;border:0;border-radius:4px;white-space:nowrap;transition:background-size .45s var(--out),transform .35s var(--out),color .2s}
+.btn:hover{background-size:100% 100%}
+.btn:active{transform:translateX(-7px);transition-duration:.45s,.04s,.2s}
+.btn.alt{--bg:var(--ink);--fill:var(--tracer)}
+.dark .btn:not(.alt),.red .btn{--fill:var(--bone)}
+.dark .btn:not(.alt):hover,.red .btn:hover{color:var(--ink)}
+.copy{background:none;border:2px solid var(--enamel-deep);border-radius:4px;color:var(--bone);font:600 16px/1 var(--body);padding:14px 20px;min-width:96px;min-height:50px;transition:background .2s,color .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.copy:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
 
-/* what was tested */
-.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px;list-style:none}
-.checks li{display:flex;gap:12px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:4px;background:var(--up);font-size:15px;line-height:1.55;color:var(--dim)}
-.checks li::before{content:"OK";flex:none;margin-top:2px;padding:2px 6px;border:1px solid #3c4a34;border-radius:2px;font-size:11px;font-weight:600;letter-spacing:.08em;line-height:1.3;color:var(--ok)}
-.checks b{color:var(--ink);font-weight:600}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;min-height:var(--bar);display:flex;align-items:center;gap:28px;padding:9px var(--pad);background:var(--enamel)}
+.nav::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:100%;background:var(--tracer);transform:scaleX(var(--sp,0));transform-origin:0 0}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font:800 19px/1 var(--display);font-stretch:130%;letter-spacing:-.01em}
+.brand svg{width:34px;height:26px}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-weight:500;padding:8px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--out)}
+.links a:hover,.links a[aria-current]{background-size:100% 2px}
+.nav .btn{padding:14px 18px;font-size:16px}
+.menu{display:none;flex:none;background:none;border:0;width:44px;height:44px;padding:0;position:relative}
+.menu i{position:absolute;left:10px;right:10px;height:3px;background:var(--ink);transition:transform .3s var(--out),top .3s var(--out)}
+.menu i:first-child{top:16px}.menu i:last-child{top:25px}
+.menu[aria-expanded=true] i{top:20px;transform:rotate(45deg)}
+.menu[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
 
-/* patch watch table */
-.table-wrap{margin-top:26px;border:1px solid var(--line);border-radius:4px;background:var(--up);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.ptable{min-width:700px;font-size:15px;line-height:1.45}
-.ptable caption{text-align:left;padding:13px 16px;color:var(--dim);font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
-.ptable th,.ptable td{padding:13px 16px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
-.ptable thead th{border-top:0;font-size:13px;font-weight:500;color:var(--dim);white-space:nowrap}
-.ptable tbody th{font-weight:500;color:var(--ink);white-space:nowrap}
-.ptable td{color:var(--dim);white-space:nowrap}
-.ptable td:last-child{white-space:normal}
-.ptable tr.row-now th,.ptable tr.row-now td{background:rgba(224,113,63,.07)}
-.ptable tr.row-now td:last-child{color:var(--ok)}
-.now-tag{display:inline-block;margin-left:8px;padding:1px 6px;border:1px solid #5a3a2a;border-radius:2px;font-size:12px;font-weight:500;color:var(--ember);vertical-align:.06em}
-.sub{margin-top:14px;color:var(--dim);font-size:14px;max-width:68ch}
+/* footer */
+footer{padding:clamp(64px,8vw,128px) var(--pad) 0;overflow:hidden}
+.last{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:36px}
+.last h2{max-width:12ch;font-size:clamp(35px,6.1vw,104px)}
+.last .btn{--bg:var(--ink);font-size:20px;padding:25px 36px}
+.foot{display:flex;flex-wrap:wrap;gap:20px 44px;justify-content:space-between;margin-top:clamp(56px,7vw,110px);padding-top:22px;border-top:2px solid #ffffff66}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+.foot nav a{font-weight:600;text-underline-offset:4px;padding:6px 0}
+.foot nav a[aria-current]{text-decoration-thickness:2px}
+.foot>span{max-width:52ch;line-height:1.5}
+.word{display:flex;justify-content:center;font:900 14.7vw/.74 var(--display);font-stretch:100%;letter-spacing:-.03em;color:var(--ink);margin:clamp(44px,6vw,90px) calc(var(--pad)*-1) -.04em;white-space:nowrap}
 
-/* release history */
-.rels{margin-top:26px;list-style:none;border-top:1px solid var(--line)}
-.rels li{display:grid;grid-template-columns:minmax(88px,120px) minmax(0,1fr);gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--dim)}
-.rels .ver{font-weight:500;font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
-.rels li.latest .ver{color:var(--ember)}
-.rels li.latest p{color:var(--ink)}
-.rels b{font-weight:600;color:var(--ink)}
+/* shared bits */
+.head2{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap}
+.head2 h2{max-width:14ch}
+.head2 p{max-width:44ch}
+.head2 p a{font-weight:500;text-underline-offset:3px}
+.kick{font-weight:600;font-size:18px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:13px;height:13px;background:var(--tracer);transform:rotate(45deg)}
+
+/* status hero */
+.s-hero{padding:clamp(28px,3.4vw,52px) var(--pad) clamp(44px,5vw,80px);overflow:hidden}
+.s-hero h1{font-size:12.6vw;line-height:.88;font-stretch:112%;margin-left:-.04em}
+.s-hero h1 span{display:block;white-space:nowrap}
+.pulse{position:relative;display:inline-block;width:.2em;height:.2em;margin-left:.07em;border-radius:50%;background:var(--enamel)}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:.022em solid var(--enamel);animation:ping 3s linear infinite}
+.pulse::after{animation-delay:1.5s}
+@keyframes ping{from{transform:none;opacity:1}to{transform:scale(6);opacity:0}}
+.s-sub{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin-top:clamp(28px,3.4vw,56px)}
+.s-sub p{color:var(--mist)}
+.s-sub .last-c{font:700 clamp(25px,2.2vw,34px)/1.1 var(--data);color:var(--bone)}
+.s-sub .lede{max-width:56ch}
+
+/* facts strip */
+.facts{background:var(--bone);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 var(--pad)}
+.facts>div{display:flex;flex-direction:column-reverse;padding:22px 24px 24px 0;font-size:16px;line-height:1.35}
+.facts>div+div{padding-left:24px;border-left:1px solid #0e1f1c26}
+.facts>div:nth-child(3n+1){padding-left:0;border-left:0}
+.facts>div:nth-child(n+4){border-top:1px solid #0e1f1c26}
+.facts dd{margin:0 0 3px;font:700 clamp(25px,2.3vw,36px)/1.05 var(--data);overflow-wrap:anywhere}
+.facts dt{font-size:16px;line-height:1.35}
+.facts .ok{display:inline-flex;align-items:center;gap:10px;color:#1c6b52}
+.facts .ok::before{content:"";width:12px;height:12px;border-radius:50%;background:#2f7d63;flex:none}
+
+/* cards: what "tested" means */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--ink);gap:2px;margin-top:clamp(36px,4vw,64px)}
+.svc li{background:var(--bone);padding:clamp(20px,2vw,32px);display:flex;flex-direction:column;gap:8px}
+.svc li:first-child{background:var(--ink);color:var(--bone)}
+.svc h3{font-size:clamp(21px,1.8vw,28px)}
+.svc .st{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.svc .st::before{content:"";width:12px;height:12px;border-radius:50%;background:#2f7d63;flex:none}
+.svc li:first-child .st::before{background:var(--enamel)}
+.svc p{line-height:1.45;font-size:16px}
+.svc li:first-child p{color:var(--mist)}
+
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;line-height:1.35}
+th,td{text-align:left;padding:17px 20px 17px 0;border-top:1px solid #0e1f1c4d;vertical-align:middle}
+thead th{border:0;font:800 clamp(15px,1.25vw,19px)/1.1 var(--display);font-stretch:118%;vertical-align:bottom}
+tbody th{font-weight:600}
+
+/* patch watch */
+.tablewrap{margin-top:clamp(32px,4vw,60px);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.patch{table-layout:fixed}
+.patch td,.patch tbody th{font-size:17px;vertical-align:middle}
+.patch .n{font:700 27px/1 var(--data)}
+.patch th:first-child{width:24%}.patch th:nth-child(2){width:18%}.patch th:nth-child(3){width:22%}
+.patch td:last-child,.patch thead th:last-child{background:var(--ink);color:var(--bone);padding-left:24px;border-color:var(--line-d)}
+.patch thead th:last-child{border-radius:14px 14px 0 0;padding-block:22px}
+.patch tbody tr:last-child td:last-child{border-radius:0 0 14px 14px}
+.patch tbody td,.patch tbody th{border-top-color:#0e1f1c4d}
+.patch tr.row-now td:last-child{background:var(--tracer);color:#fff;border-color:var(--tracer)}
+.now-tag{display:inline-block;margin-left:8px;padding:4px 7px 3px;border-radius:3px;background:var(--tracer);color:#fff;font:700 15px/1 var(--data);letter-spacing:.03em;text-transform:uppercase;vertical-align:.18em}
+.sub{margin-top:18px;color:var(--ink);font-size:15px;max-width:72ch}
+.sub a{font-weight:500;text-underline-offset:3px}
+
+/* release log */
+#releases .head2{align-items:center}
+.log-lede{margin-top:18px;color:var(--mist);max-width:56ch}
+.log{margin-top:clamp(36px,4vw,64px)}
+.log>li{--logpad:clamp(22px,2.4vw,44px);display:grid;grid-template-columns:clamp(190px,27vw,410px) minmax(0,1fr);gap:0 clamp(40px,5vw,84px);position:relative;padding-bottom:var(--logpad)}
+.log>li>div:last-child{padding:6px 0 clamp(44px,5vw,76px);position:relative}
+.log>li>div:last-child::before{content:"";position:absolute;left:calc(clamp(40px,5vw,84px)/-2 - 1px);top:14px;bottom:calc(-14px - var(--logpad));width:3px;background:var(--line-d)}
+.log>li:last-child>div:last-child::before{display:none}
+.log>li>div:last-child::after{content:"";position:absolute;left:calc(clamp(40px,5vw,84px)/-2 - 8px);top:14px;width:17px;height:17px;background:var(--enamel);transform:rotate(45deg)}
+.log>li:first-child>div:last-child::after{background:var(--tracer)}
+.log b{font:900 clamp(46px,6.6vw,104px)/.84 var(--display);font-stretch:112%;letter-spacing:-.045em;display:block}
+.log time{display:block;font:600 24px/1 var(--data);color:var(--mist);margin-top:12px}
+.log li li{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line-d);max-width:74ch;align-items:baseline}
+.log li li:first-child{border-top:0}
+.log em{font:700 20px/1.3 var(--data);color:var(--enamel);text-transform:uppercase;letter-spacing:.03em}
+.log em.f{color:var(--hot)}
+.log li li[hidden],.log>li[hidden]{display:none}
+.log>li>div:last-child>ul{border-top:1px solid var(--line-d)}
+.log>li>div:last-child>ul>li:first-child{border-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.seg span{display:block;padding:12px 17px 13px;border:2px solid currentColor;border-radius:4px;font:700 23px/1 var(--data);transition:background .15s,color .15s}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.dark .seg input:checked+span{background:var(--enamel);border-color:var(--enamel);color:var(--ink)}
+.dark .seg span{border-color:var(--enamel-deep)}
+.seg input:focus-visible+span{outline:3px solid var(--tracer);outline-offset:3px}
+.dark .seg input:focus-visible+span{outline-color:var(--bone)}
 
 /* update behaviour rows */
-.opts{margin-top:26px}
-.opts div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.55}
-.opts div:last-child{border-bottom:1px solid var(--line)}
-.opts dt{font-weight:500;color:var(--ink)}
-.opts dd{color:var(--dim)}
-.opts dd b{color:var(--ink);font-weight:500}
+.opts{margin-top:clamp(32px,4vw,60px);border-bottom:2px solid var(--ink)}
+.opts>div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:6px 40px;padding:20px 0;border-top:2px solid var(--ink);align-items:baseline}
+.opts dt{font:800 clamp(20px,1.8vw,28px)/1.1 var(--display);font-stretch:120%;letter-spacing:-.02em}
+.opts dd{max-width:64ch}
+.opts dd b{font-weight:600}
+.opts dd a{font-weight:600;text-underline-offset:3px;text-decoration-color:var(--line)}
+.opts dd a:hover{text-decoration-color:currentColor}
 
-/* questions */
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:12px 0;font-size:17px;font-weight:500;cursor:pointer;list-style:none}
+/* faq */
+details{border-top:2px solid var(--ink);overflow:clip;overflow-clip-margin:8px}
+details:last-child{border-bottom:2px solid var(--ink)}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-weight:600;font-size:clamp(19px,1.5vw,22px);line-height:1.3;cursor:pointer;list-style:none;transition:padding .35s var(--out)}
+summary:hover{padding-left:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--dim);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-details[open] summary::after{transform:rotate(225deg)}
-details p{padding:0 40px 22px 0;color:var(--dim);max-width:66ch}
-details p b{color:var(--ink);font-weight:600}
+summary::after{content:"";flex:none;width:13px;height:13px;margin-right:6px;border:solid var(--tracer);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s var(--out)}
+details[open]:not(.closing) summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{padding:0 48px 24px 0;max-width:72ch}
+details p b{font-weight:600}
+details p a{font-weight:600;text-underline-offset:3px}
+.faq-list{margin-top:clamp(32px,4vw,60px)}
 
-/* closing panel */
-.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding:clamp(24px,3.4vw,40px)}
-.cta>div:first-child{flex:1 1 360px;max-width:62ch}
-.cta h2{font-size:clamp(24px,2.6vw,32px)}
-.cta p{margin-top:14px;color:var(--dim)}
-.cta-acts{display:flex;flex-wrap:wrap;gap:10px}
+/* closing call to action */
+.cta{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px clamp(32px,5vw,88px);align-items:end;padding:clamp(32px,4.5vw,76px);border-radius:24px;overflow:hidden}
+.cta h2{font-size:clamp(30px,3.6vw,58px);max-width:16ch}
+.cta p{color:var(--mist);margin-top:18px;max-width:46ch}
+.cta-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.cta .copy{border-color:var(--enamel-deep)}
 
-@media(max-width:940px){.two{grid-template-columns:minmax(0,1fr)}.two>div>p{max-width:62ch}}
-@media(max-width:760px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.checks{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.opts div{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.sum{grid-template-columns:minmax(0,1fr)}.rels li{grid-template-columns:minmax(0,1fr);gap:2px}.cta-acts{width:100%}.cta-acts .btn{flex:1 1 100%}details p{padding-right:0}}
+@media(max-width:1180px){
+  .links{display:none;position:absolute;inset:100% 0 auto;background:var(--enamel);flex-direction:column;gap:0;padding:8px var(--pad) 28px;border-bottom:3px solid var(--ink)}
+  .links.open{display:flex}
+  .links a{font:800 29px/1 var(--display);font-stretch:125%;padding:15px 0;background-image:none}
+  .links a[aria-current]{color:#a81f05}
+  .menu{display:block;order:3;margin-left:-14px}
+}
+@media(max-width:960px){
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc h3{font-size:20px;font-stretch:115%}
+  .cta{grid-template-columns:minmax(0,1fr)}
+  .cta-acts{justify-content:flex-start}
+}
+@media(max-width:860px){
+  :root{--bar:62px}
+  .nav{gap:14px}.nav .btn{padding:14px 13px;font-size:15px}.brand{font-size:17px;gap:8px}.brand svg{width:28px}.menu{margin:0 -10px 0 -8px}
+  .last .btn{width:100%}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts>div{padding:16px 12px 16px 0}
+  .facts>div:nth-child(3n+1){padding-left:24px;border-left:1px solid #0e1f1c26}
+  .facts>div:nth-child(odd){padding-left:0;border-left:0}
+  .facts>div:nth-child(n+3){border-top:1px solid #0e1f1c26}
+  .head2{align-items:flex-start}
+  .s-hero h1{font-size:13.9vw;font-stretch:100%}
+  .patch,.patch tbody,.patch tr,.patch td,.patch tbody th{display:block}
+  .patch thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .patch tr{border-top:2px solid var(--ink);padding:16px 0 20px;display:grid!important;grid-template-columns:1fr 1fr;gap:10px 16px}
+  .patch td,.patch tbody th{border:0;padding:0;width:auto!important;font-size:16px}
+  .patch td::before,.patch tbody th::before{content:attr(data-l);display:block;font:400 15px/1.4 var(--body);margin-bottom:2px}
+  .patch tbody th{grid-column:1/-1;font:700 30px/1.1 var(--data)}
+  .patch tbody th .now-tag{font-size:15px}
+  .patch td:last-child,.patch tbody tr:last-child td:last-child{border-radius:8px;padding:10px 14px 12px}
+  .patch td:nth-child(4){grid-column:1/-1}
+  .log>li{--logpad:24px;grid-template-columns:minmax(0,1fr);padding-left:30px}
+  .log>li>div:last-child{position:static;padding-top:18px}
+  .log>li>div:last-child::before{left:7px;top:12px;bottom:calc(-12px - var(--logpad))}
+  .log>li>div:last-child::after{left:0;top:12px}
+  .log time{margin-top:8px}
+  .opts>div{grid-template-columns:minmax(0,1fr);gap:6px}
+  details p{padding-right:12px}
+}
+@media(max-width:600px){
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .cta-acts{width:100%}
+  .cta-acts .btn,.cta-acts .copy{flex:1 1 100%}
+}
+@media(max-width:480px){
+  .seg span{padding:11px 14px 12px;font-size:21px}
+  .log li li{grid-template-columns:64px 1fr;gap:10px}
+}
+@media(max-width:380px){.nav{gap:10px}.brand{font-size:15px}.brand svg{width:24px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://wtassist.net/status.html#page","name":"WT Assist Status & Patch Watch","url":"https://wtassist.net/status.html","description":"WT Assist status: undetected, v1.0.12, tested against War Thunder 2.53.0.47 on macOS 14+ Apple Silicon. Patch watch, release history and update FAQ.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"WT Assist","url":"https://wtassist.net/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WT Assist","item":"https://wtassist.net/"},{"@type":"ListItem","position":2,"name":"Status","item":"https://wtassist.net/status.html"}]},{"@type":"FAQPage","@id":"https://wtassist.net/status.html#faq","mainEntity":[{"@type":"Question","name":"Is WT Assist undetected right now?","acceptedAnswer":{"@type":"Answer","text":"The status is UNDETECTED for War Thunder 2.53.0.47 with build v1.0.12, last checked 29 Dec 2026, 21:50 CET. WT Assist is an external, read-only overlay: no injection, no hooks, no writes to the game. Any third-party cheat still carries risk, and nobody can promise otherwise."}},{"@type":"Question","name":"A game patch just landed. Can I still play?","acceptedAnswer":{"@type":"Answer","text":"The status line at the top of the status page is the answer. All systems normal means the current build has been verified on the new patch. If it changes to updating, the ETA and details are posted in Announcements on the forum."}},{"@type":"Question","name":"How do I update WT Assist?","acceptedAnswer":{"@type":"Answer","text":"Nothing to download by hand. The launcher checks, downloads and verifies the current build on every start. No reinstall, and license keys stay valid. The latest version is v1.0.12."}}]}]}
@@ -109,142 +284,300 @@ details p b{color:var(--ink);font-weight:600}
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="raven" viewBox="0 0 64 64">
-    <path fill="currentColor" d="M3 33 13 13 30 7 44 16 62 30 41 30 32 37 37 53 25 44 21 60 11 45Z"/>
-    <path fill="currentColor" d="M42 33.5H56L37 40 35.5 38Z"/>
-    <path fill="#151514" d="M29 19 40 22.5 31.5 25.5Z"/>
-    <path fill="none" stroke="#151514" stroke-width="1.6" d="M13 13 20 31 11 45M20 31 25 44M20 31 32 37"/>
-  </symbol>
-</svg>
 
-<header class="bar"><div class="w">
-  <a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a>
-  <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="forum.html">Forum</a><a href="guide.html">Guides</a><a href="holdover.html">Calculators</a><a href="config.html">Config</a><a href="status.html" aria-current="page">Status</a><a href="download.html">Download</a><a href="index.html#pricing">Pricing</a></nav>
-</div></header>
-<div class="stat"><div class="w"><span><a href="status.html"><b>Overlay 1.0.12</b></a> supports War Thunder 2.53.0.47</span><span>Last checked 30 December 2026</span><span>macOS 14+ Apple Silicon, external read-only</span></div></div>
+<header class="nav" id="nav">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 34 26" aria-hidden="true"><path fill="currentColor" d="M0 26 9 6C12 1 20-1 25 4l9 8-13 2-7 12z"/><circle cx="19" cy="7.6" r="2.3" fill="#d62b0a"/></svg>
+    WT Assist
+  </a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="index.html#hud">HUD</a><a href="guide.html">Guide</a><a href="holdover.html">Tools</a><a href="status.html" aria-current="page">Status</a><a href="forum.html">Forum</a><a href="index.html#pricing">Pricing</a>
+  </nav>
+  <a class="btn alt" href="index.html#pricing">Get the app</a>
+  <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</header>
 
 <main id="main" tabindex="-1">
 
-<section class="phead" aria-labelledby="h1"><div class="w">
-  <p class="kick">Status</p>
-  <h1 id="h1">All systems normal.</h1>
-  <p class="lede">Is the WT Assist cheat overlay working with the current War Thunder build? Yes. The external, read-only overlay is tested against War Thunder 2.53.0.47 on macOS 14+ Apple Silicon, after every game patch, in live Ground Battles.</p>
-  <div class="acts"><a class="btn go" href="index.html#pricing">Get access</a><a class="btn" href="#patches">Patch watch</a></div>
-</div></section>
+<div class="s-hero dark">
+  <h1 id="h1"><span>All systems</span><span>normal<i class="pulse" aria-hidden="true"></i><span class="vh">.</span></span></h1>
+  <div class="s-sub">
+    <p class="lede">Is the WT Assist cheat overlay working with the current War Thunder build? Yes. The external, read-only overlay is tested against War Thunder 2.53.0.47 on macOS 14+ Apple Silicon, after every game patch, in live Ground Battles.</p>
+    <p class="last-c num">Last checked 29 Dec 2026, 21:50 CET</p>
+  </div>
+</div>
 
-<section class="sect" id="summary" aria-label="Current status"><div class="w">
-  <dl class="panel sum">
-    <div><dt>Status</dt><dd class="ok">UNDETECTED</dd></div>
-    <div><dt>Overlay build</dt><dd>v1.0.12</dd></div>
-    <div><dt>Last checked</dt><dd>29 Dec 2026, 21:50 CET</dd></div>
-    <div><dt>War Thunder build</dt><dd>2.53.0.47 — tested</dd></div>
-    <div><dt>Overlay loop</dt><dd class="num">37–40 Hz</dd></div>
-    <div><dt>Camera stream</dt><dd class="num">250 Hz</dd></div>
-  </dl>
-</div></section>
+<dl class="facts" id="summary" aria-label="Current status">
+  <div><dt>Status</dt><dd class="ok">UNDETECTED</dd></div>
+  <div><dt>Overlay build</dt><dd>v1.0.12</dd></div>
+  <div><dt>Last checked</dt><dd>29 Dec 2026, 21:50 CET</dd></div>
+  <div><dt>War Thunder build</dt><dd>2.53.0.47 — tested</dd></div>
+  <div><dt>Overlay loop</dt><dd class="num">37–40 Hz</dd></div>
+  <div><dt>Camera stream</dt><dd class="num">250 Hz</dd></div>
+</dl>
 
-<section class="sect" id="tested"><div class="w">
-  <h2>What "tested" means</h2>
-  <p class="lede">The current build was run in live Ground Battles on the game version above, on Apple Silicon, before this page was stamped.</p>
-  <ul class="checks">
-    <li><span><b>External, read-only overlay.</b> No injection, no hooks, no writes to the game. It reads game state from outside and uses normal macOS mouse events.</span></li>
-    <li><span><b>macOS 14+ Apple Silicon</b> (M1–M4), tested after each game patch. Windowed and fullscreen both work.</span></li>
-    <li><span><b>ESP and timers:</b> every enemy boxed in 3D, range, reload and breech timers, radar and minimap markers.</span></li>
-    <li><span><b>Ballistics and line of sight:</b> drop and lead for the loaded shell, terrain checks from 164 maps.</span></li>
-    <li><span><b>RAGE fire control:</b> lock, hold, turret wait and fire gate inside 0.55 m.</span></li>
-    <li><span><b>Loop rates:</b> overlay 37–40 Hz, camera stream 250 Hz. Read-only means low risk, not zero risk: any third-party cheat carries some.</span></li>
+<section id="tested" aria-labelledby="h-tested">
+  <div class="head2">
+    <h2 id="h-tested">What "tested" means</h2>
+    <p>The current build was run in live Ground Battles on the game version above, on Apple Silicon, before this page was stamped.</p>
+  </div>
+  <ul class="svc">
+    <li><h3>External, read-only overlay</h3><span class="st">Tested</span><p>No injection, no hooks, no writes to the game. It reads game state from outside and uses normal macOS mouse events.</p></li>
+    <li><h3>macOS 14+ Apple Silicon</h3><span class="st">Tested</span><p>M1–M4, tested after each game patch. Windowed and fullscreen both work.</p></li>
+    <li><h3>ESP and timers</h3><span class="st">Tested</span><p>Every enemy boxed in 3D, range, reload and breech timers, radar and minimap markers.</p></li>
+    <li><h3>Ballistics and line of sight</h3><span class="st">Tested</span><p>Drop and lead for the loaded shell, terrain checks from 164 maps.</p></li>
+    <li><h3>RAGE fire control</h3><span class="st">Tested</span><p>Lock, hold, turret wait and fire gate inside 0.55 m.</p></li>
+    <li><h3>Loop rates</h3><span class="st">Tested</span><p>Overlay 37–40 Hz, camera stream 250 Hz. Read-only means low risk, not zero risk: any third-party cheat carries some.</p></li>
   </ul>
-</div></section>
+</section>
 
-<section class="sect" id="patches"><div class="w">
-  <h2>Patch watch</h2>
-  <p class="lede">Every War Thunder patch gets a fresh check. Until it passes, the status at the top of this page reads "updating".</p>
-  <div class="table-wrap" role="region" aria-label="Patch watch" tabindex="0">
-    <table class="ptable">
-      <caption>Game build → WT Assist build</caption>
+<section class="bone" id="patches" aria-labelledby="h-pat">
+  <div class="head2">
+    <h2 id="h-pat">Patch watch</h2>
+    <p>Every War Thunder patch gets a fresh check. Until it passes, the status at the top of this page reads "updating".</p>
+  </div>
+  <div class="tablewrap" role="region" aria-label="Patch watch">
+    <table class="patch">
+      <caption class="vh">Game build → WT Assist build</caption>
       <thead><tr><th scope="col">War Thunder build</th><th scope="col">WT Assist build</th><th scope="col">Verified</th><th scope="col">Result</th></tr></thead>
       <tbody>
-        <tr class="row-now"><th scope="row">2.53.0.47<span class="now-tag">current</span></th><td>v1.0.12</td><td>29 Dec 2026, 21:50 CET</td><td>verified · undetected</td></tr>
-        <tr><th scope="row">earlier 2.53 builds</th><td>v1.0.9 – v1.0.11</td><td>29 Dec 2026</td><td>verified with the build of the day</td></tr>
-        <tr><th scope="row">earlier 2.5x builds</th><td>v1.0.0 – v1.0.8</td><td>29 Dec 2026</td><td>verified with the build of the day</td></tr>
+        <tr class="row-now"><th scope="row" class="n" data-l="War Thunder build">2.53.0.47<span class="now-tag">current</span></th><td data-l="WT Assist build">v1.0.12</td><td data-l="Verified">29 Dec 2026, 21:50 CET</td><td data-l="Result">verified · undetected</td></tr>
+        <tr><th scope="row" class="n" data-l="War Thunder build">earlier 2.53 builds</th><td data-l="WT Assist build">v1.0.9 – v1.0.11</td><td data-l="Verified">29 Dec 2026</td><td data-l="Result">verified with the build of the day</td></tr>
+        <tr><th scope="row" class="n" data-l="War Thunder build">earlier 2.5x builds</th><td data-l="WT Assist build">v1.0.0 – v1.0.8</td><td data-l="Verified">29 Dec 2026</td><td data-l="Result">verified with the build of the day</td></tr>
       </tbody>
     </table>
   </div>
   <p class="sub">Only 2.53.0.47 is named in the current check. Older rows are grouped by build line and list the WT Assist version that was current when that build was tested. Full notes per build are in the <a href="#releases">release history</a> below.</p>
-</div></section>
-
-<section class="sect" id="releases"><div class="w">
-  <h2>Release history</h2>
-  <p class="lede">Latest first. One line per public build; every build below shipped on 29 Dec 2026 and arrives through the launcher.</p>
-  <ol class="rels">
-    <li class="latest"><span class="ver">v1.0.12</span><p><b>29 Dec 2026</b> — faster line of sight in 300+ unit lobbies, missile fire cadence, exact trigger-frame tolerance, cleaner far labels.</p></li>
-    <li><span class="ver">v1.0.11</span><p>projection audit, retina and window-capture safe, tiny far boxes.</p></li>
-    <li><span class="ver">v1.0.10</span><p>smoothed lead velocity, telemetry v2, wreck fix, air aim point.</p></li>
-    <li><span class="ver">v1.0.9</span><p>spawn-protection RAGE, SAM aiming, terminal skin.</p></li>
-    <li><span class="ver">v1.0.7</span><p>reload-aware RAGE, LOCK label, 3D air lead.</p></li>
-    <li><span class="ver">v1.0.6</span><p>far labels: names and ranges stay readable at long distance.</p></li>
-    <li><span class="ver">v1.0.5</span><p>loop guard: the overlay recovers by itself instead of stalling.</p></li>
-    <li><span class="ver">v1.0.4</span><p>crash fix, lock resets when you release the aim key, edge dots for off-screen targets.</p></li>
-    <li><span class="ver">v1.0.3</span><p>launch-day build, superseded the same day by v1.0.4.</p></li>
-    <li><span class="ver">v1.0.2</span><p>launch-day build, superseded the same day by v1.0.3.</p></li>
-    <li><span class="ver">v1.0.1</span><p>first patch to the public release, superseded the same day.</p></li>
-    <li><span class="ver">v1.0.0</span><p>first public release: installer, launcher and license server.</p></li>
+</section>
+<section class="dark" id="releases" aria-labelledby="h-log">
+  <div class="head2">
+    <h2 id="h-log">Release history</h2>
+    <div class="seg" id="logF" role="radiogroup" aria-label="Show">
+      <label><input type="radio" name="logf" value="" checked><span>Everything</span></label>
+      <label><input type="radio" name="logf" value="n"><span>New</span></label>
+      <label><input type="radio" name="logf" value="f"><span>Fixed</span></label>
+    </div>
+  </div>
+  <p class="log-lede">Latest first. One line per public build; every build below shipped on 29 Dec 2026 and arrives through the launcher.</p>
+  <ol class="log" id="log">
+    <li>
+      <div><b>v1.0.12</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em class="f">Fixed</em><span>Faster line of sight in 300+ unit lobbies.</span></li>
+        <li><em>New</em><span>Missile fire cadence.</span></li>
+        <li><em class="f">Fixed</em><span>Exact trigger-frame tolerance.</span></li>
+        <li><em class="f">Fixed</em><span>Cleaner far labels.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.11</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em class="f">Fixed</em><span>Projection audit.</span></li>
+        <li><em class="f">Fixed</em><span>Retina and window-capture safe.</span></li>
+        <li><em class="f">Fixed</em><span>Tiny far boxes.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.10</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em class="f">Fixed</em><span>Smoothed lead velocity.</span></li>
+        <li><em>New</em><span>Telemetry v2.</span></li>
+        <li><em class="f">Fixed</em><span>Wreck fix.</span></li>
+        <li><em>New</em><span>Air aim point.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.9</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em>New</em><span>Spawn-protection RAGE.</span></li>
+        <li><em>New</em><span>SAM aiming.</span></li>
+        <li><em>New</em><span>Terminal skin.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.7</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em>New</em><span>Reload-aware RAGE.</span></li>
+        <li><em>New</em><span>LOCK label.</span></li>
+        <li><em>New</em><span>3D air lead.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.6</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em>New</em><span>Far labels: names and ranges stay readable at long distance.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.5</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em class="f">Fixed</em><span>Loop guard: the overlay recovers by itself instead of stalling.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.4</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em class="f">Fixed</em><span>Crash fix.</span></li>
+        <li><em class="f">Fixed</em><span>Lock resets when you release the aim key.</span></li>
+        <li><em>New</em><span>Edge dots for off-screen targets.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.3</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em>New</em><span>Launch-day build, superseded the same day by v1.0.4.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.2</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em>New</em><span>Launch-day build, superseded the same day by v1.0.3.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.1</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em class="f">Fixed</em><span>First patch to the public release, superseded the same day.</span></li>
+      </ul></div>
+    </li>
+    <li>
+      <div><b>v1.0.0</b><time datetime="2026-12-29">29 Dec 2026</time></div>
+      <div><ul>
+        <li><em>New</em><span>First public release: installer, launcher and license server.</span></li>
+      </ul></div>
+    </li>
   </ol>
-</div></section>
-
-<section class="sect" id="updates"><div class="w">
-  <h2>How updates work</h2>
-  <p class="lede">You install once; after that the launcher keeps you on the current build.</p>
+</section>
+<section id="updates" aria-labelledby="h-upd">
+  <div class="head2">
+    <h2 id="h-upd">How updates work</h2>
+    <p>You install once; after that the launcher keeps you on the current build.</p>
+  </div>
   <dl class="opts">
     <div><dt>On every start</dt><dd>The launcher asks the license server for the current build, <b>downloads it and verifies it</b> before War Thunder launches with it.</dd></div>
     <div><dt>No reinstall</dt><dd>No zip to download again, no manual patches, no config files to edit. The first install is the last one.</dd></div>
     <div><dt>Keys stay valid</dt><dd>Monthly, yearly and lifetime keys carry over to every new build. One key still covers one Mac, with one free device reset.</dd></div>
   </dl>
-</div></section>
+</section>
 
-<section class="sect" id="if-broken"><div class="w">
-  <h2>If a patch breaks something</h2>
-  <p class="lede">The page says so before you buy or play. No silent failures.</p>
+<section class="bone" id="if-broken" aria-labelledby="h-brk">
+  <div class="head2">
+    <h2 id="h-brk">If a patch breaks something</h2>
+    <p>The page says so before you buy or play. No silent failures.</p>
+  </div>
   <dl class="opts">
     <div><dt>Status changes</dt><dd>The status at the top of this page switches from "All systems normal" to <b>updating</b>, with the build being tested and an ETA for the fix.</dd></div>
     <div><dt>ETA posted</dt><dd>The ETA is an honest estimate, not a promise. If it slips, the number is updated here and in the release thread.</dd></div>
     <div><dt>Forum thread</dt><dd>What broke, what is being changed and when the new build is expected are posted in <a href="forum.html?c=announcements">Announcements</a> on the forum. Questions go in <a href="forum.html?c=support">Support &amp; Bug Reports</a>.</dd></div>
   </dl>
-</div></section>
+</section>
 
-<section class="sect" id="faq"><div class="w two">
-  <div><h2>Questions</h2><p>Short answers on detection status, game patches and launcher updates.</p></div>
-  <div>
-    <details open><summary>Is WT Assist undetected right now?</summary><p>Status is <b>UNDETECTED</b> for War Thunder 2.53.0.47 with build v1.0.12, last checked 29 Dec 2026, 21:50 CET. WT Assist is an external, read-only overlay: no injection, no hooks, no writes to the game. Any third-party cheat still carries risk, and nobody can promise otherwise.</p></details>
-    <details><summary>A game patch just landed. Can I still play?</summary><p>The status at the top of this page is the answer. "All systems normal" means the current build has been verified on the new patch. If it changes to "updating", the ETA and details are in <a href="forum.html?c=announcements">Announcements</a> on the forum.</p></details>
-    <details><summary>How do I update?</summary><p>Nothing to download by hand. On every start the launcher checks, downloads and verifies the current build: no reinstall, and your key stays valid. The latest version is <b>v1.0.12</b>.</p></details>
+<section id="faq" aria-labelledby="h-faq">
+  <div class="head2">
+    <h2 id="h-faq">Questions</h2>
+    <p>Short answers on detection status, game patches and launcher updates.</p>
   </div>
-</div></section>
+  <div class="faq-list">
+    <details open>
+      <summary>Is WT Assist undetected right now?</summary>
+      <p>Status is <b>UNDETECTED</b> for War Thunder 2.53.0.47 with build v1.0.12, last checked 29 Dec 2026, 21:50 CET. WT Assist is an external, read-only overlay: no injection, no hooks, no writes to the game. Any third-party cheat still carries risk, and nobody can promise otherwise.</p>
+    </details>
+    <details>
+      <summary>A game patch just landed. Can I still play?</summary>
+      <p>The status at the top of this page is the answer. "All systems normal" means the current build has been verified on the new patch. If it changes to "updating", the ETA and details are in <a href="forum.html?c=announcements">Announcements</a> on the forum.</p>
+    </details>
+    <details>
+      <summary>How do I update?</summary>
+      <p>Nothing to download by hand. On every start the launcher checks, downloads and verifies the current build: no reinstall, and your key stays valid. The latest version is <b>v1.0.12</b>.</p>
+    </details>
+  </div>
+</section>
 
-<section class="sect" id="start"><div class="w">
-  <div class="panel cta">
+<section id="start" aria-labelledby="h-cta">
+  <div class="cta dark">
     <div>
-      <h2>v1.0.12 is verified on War Thunder 2.53.0.47.</h2>
+      <h2 id="h-cta">v1.0.12 is verified on War Thunder 2.53.0.47.</h2>
       <p>Every plan ships the full system, updates arrive through the launcher, and 24-hour trial keys are on request in the forum.</p>
     </div>
     <div class="cta-acts">
-      <a class="btn go" href="index.html#pricing">Get access</a>
-      <a class="btn" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download</a>
-      <a class="btn" href="forum.html">Forum</a>
+      <a class="btn" href="index.html#pricing">Get access</a>
+      <a class="copy" href="https://wtassist.net/download/WTAssist-macOS.zip" target="_blank" rel="noopener">Download</a>
+      <a class="copy" href="forum.html">Forum</a>
     </div>
   </div>
-</div></section>
+</section>
 
 </main>
 
-<footer><div class="w"><a class="logo" href="index.html"><svg aria-hidden="true"><use href="#raven"/></svg>WT ASSIST</a><p>WT Assist — the external cheat overlay for War Thunder ground battles on macOS: ESP boxes, reload timers, shell drop and lead, aimbot fire control. Read-only, external, built for Apple Silicon.<br>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.</p><p><a href="guide.html">Guide</a> · <a href="holdover.html">Holdover</a> · <a href="config.html">Config</a> · <a href="shells.html">Shells</a> · <a href="forum.html">Forum</a> · <a href="status.html">Status</a> · <a href="download.html">Download</a> · <a href="index.html#pricing">Pricing</a></p></div></footer>
+<footer class="red">
+  <div class="last">
+    <h2>Everything works. Go play.</h2>
+    <a class="btn" href="download.html">Download WT Assist 1.0.12</a>
+  </div>
+  <div class="foot">
+    <nav aria-label="Footer">
+      <a href="guide.html">Guide</a><a href="holdover.html">Holdover</a><a href="shells.html">Shells</a><a href="config.html">Config</a><a href="status.html" aria-current="page">Status</a><a href="download.html">Download</a><a href="wt-assist-review.html">Review</a><a href="forum.html">Forum</a><a href="index.html#pricing">Pricing</a>
+    </nav>
+    <span>© 2026 WT Assist. Not affiliated with Gaijin Entertainment.<br>Overlay 1.0.12 · War Thunder 2.53.0.47 · macOS 14+ on Apple silicon</span>
+  </div>
+  <div class="word" aria-hidden="true">WT ASSIST</div>
+</footer>
 
 <script>
-(()=>{const m=document.getElementById('menu'),n=document.getElementById('nav');const set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',String(o))};m.addEventListener('click',()=>set(!n.classList.contains('open')));n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
+(() => {
+  const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* mobile menu */
+  const links = $('links'), menuBtn = $('menu'), nav = $('nav');
+  const setMenu = open => { links.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+  menuBtn.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  nav.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false); });
+
+  /* scroll progress line under the header */
+  let tick = 0;
+  const onScroll = () => {
+    tick = 0;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    nav.style.setProperty('--sp', h > 0 ? clamp(scrollY / h, 0, 1) : 0);
+  };
+  addEventListener('scroll', () => tick ||= requestAnimationFrame(onScroll), { passive: true });
+  onScroll();
+
+  /* FAQ: animate the height both ways, and let a second click reverse it */
+  $$('details').forEach(d => {
+    const sum = d.querySelector('summary'); let an;
+    sum.addEventListener('click', e => {
+      if (RM) return;
+      e.preventDefault();
+      const open = !d.open || d.classList.contains('closing'), from = d.offsetHeight;
+      an?.cancel(); d.classList.toggle('closing', !open); d.open = true;
+      const edge = d.offsetHeight - d.clientHeight, to = open ? d.offsetHeight : sum.offsetHeight + edge;
+      an = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' });
+      an.onfinish = () => { d.open = open; d.classList.remove('closing'); };
+    });
+  });
+
+  /* release log filter */
+  $$('[name=logf]').forEach(r => r.onchange = () => {
+    $$('#log>li').forEach(li => {
+      let any = 0;
+      $$('li', li).forEach(x => {
+        const kind = x.querySelector('em').classList.contains('f') ? 'f' : 'n';
+        x.hidden = !!r.value && r.value !== kind;
+        any += !x.hidden;
+      });
+      li.hidden = !any;
+    });
+  });
+})();
 </script>
 <script src="support.js"></script>
 <img src="https://api.wtassist.net/hit?p=status" alt="" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none">
+</body>
+</html>
 </body>
 </html>
